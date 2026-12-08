@@ -321,7 +321,7 @@ export function PolicyPageView({
                   <Mail className="w-4 h-4 text-[#9B1C1C] shrink-0 mt-0.5" aria-hidden="true" />
                   <div>
                     <p className="font-semibold text-[#1C1917]">Editorial &amp; Compliance Email</p>
-                    <p className="text-[#57534E]">support@rajasthanvacancy.in</p>
+                    <p className="text-[#57534E]">support@rajasthanvacancy.online</p>
                   </div>
                 </div>
                 <div className="flex items-start gap-2.5">
@@ -450,7 +450,7 @@ export function PolicyPageView({
                 Filing a Takedown Notice
               </h2>
               <p>
-                If you believe any content on this portal infringes your copyright, please contact <strong>support@rajasthanvacancy.in</strong> with the exact page URL, proof of ownership, and contact details. Valid takedown requests are processed within 48 hours.
+                If you believe any content on this portal infringes your copyright, please contact <strong>support@rajasthanvacancy.online</strong> with the exact page URL, proof of ownership, and contact details. Valid takedown requests are processed within 48 hours.
               </p>
             </div>
           )}

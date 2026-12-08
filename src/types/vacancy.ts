@@ -4,7 +4,8 @@ export type VacancyCategory =
   | 'jobs'
   | 'answer-key'
   | 'syllabus'
-  | 'admission';
+  | 'admission'
+  | 'yojana';
 
 export type DepartmentKey =
   | 'RPSC'
@@ -13,7 +14,8 @@ export type DepartmentKey =
   | 'High Court'
   | 'Education'
   | 'Medical & Energy'
-  | 'Central / Railway';
+  | 'Central / Railway'
+  | 'State Govt';
 
 export type QualificationLevel =
   | '10th Pass'

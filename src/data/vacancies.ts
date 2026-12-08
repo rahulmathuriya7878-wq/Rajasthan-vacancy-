@@ -1461,4 +1461,228 @@ export const VACANCIES: VacancyRecord[] = [
       { label: 'RBSE Official Portal', actionLabel: 'Click Here', url: 'https://rajeduboard.rajasthan.gov.in', kind: 'official' },
     ],
   },
+
+  // ==================== SARKARI YOJANA (RAJASTHAN GOVT SCHEMES) ====================
+  {
+    id: 'yuva-sambal-yojana-2026',
+    title: 'Mukhyamantri Yuva Sambal Yojana (Berojgari Bhatta) 2026 Online Form',
+    shortTitle: 'Yuva Sambal (Berojgari Bhatta)',
+    isNew: true,
+    category: 'yojana',
+    department: 'State Govt',
+    qualification: 'Graduate',
+    postDate: '05 Dec 2026',
+    lastDate: 'Online Active',
+    totalPosts: '₹4,000 – ₹4,500 / Month',
+    advtNo: 'EMP/RAJ/YS/2026',
+    shortInfo:
+      'Department of Skill, Employment & Entrepreneurship, Rajasthan provides monthly unemployment allowance (Berojgari Bhatta) of ₹4,000 (Male) and ₹4,500 (Female/PwD/Transgender) to eligible graduate youths domiciled in Rajasthan.',
+    importantDates: [
+      { label: 'Online Registration', value: 'Open Year-Round', highlight: true },
+      { label: 'Monthly Allowance Transfer', value: 'DBT via Jan Aadhaar' },
+      { label: 'Max Benefit Duration', value: 'Up to 2 Years (or Employment)' },
+    ],
+    applicationFee: [
+      { category: 'Application Fee (SSO Portal)', amount: 'Free (₹0/-)' },
+    ],
+    ageLimit: {
+      min: 21,
+      max: 30,
+      asOn: '01/01/2027',
+      relaxationNote: 'Upper age 35 years for SC/ST/Women/PwD of Rajasthan; family annual income below ₹2 Lakh.',
+    },
+    vacancyDetails: [
+      {
+        postName: 'Male Graduate Unemployed Youth Allowance',
+        totalPosts: '₹4,000 / Month',
+        eligibility: 'Rajasthan Resident + Graduate Degree + Registered in Employment Exchange + 3-Month Internship',
+      },
+      {
+        postName: 'Female / PwD / Transgender Graduate Allowance',
+        totalPosts: '₹4,500 / Month',
+        eligibility: 'Rajasthan Resident + Graduate + Jan Aadhaar + Family Income < ₹2,00,000',
+      },
+    ],
+    howToApply: [
+      'Log in to sso.rajasthan.gov.in and open the "Employment" application.',
+      'Register as a Job Seeker first, then apply under "Mukhyamantri Yuva Sambal Yojana".',
+      'Upload Graduation Marksheet, Income Certificate (Format I), Bonafide Resident Certificate, and Bank Passbook linked with Jan Aadhaar.',
+    ],
+    importantLinks: [
+      { label: 'Apply Online (SSO Employment)', actionLabel: 'Apply Here', url: 'https://sso.rajasthan.gov.in', kind: 'apply' },
+      { label: 'Employment Dept Official Portal', actionLabel: 'employment.livelihoods.rajasthan.gov.in', url: 'https://employment.livelihoods.rajasthan.gov.in', kind: 'official' },
+    ],
+  },
+  {
+    id: 'lado-protsahan-yojana-2026',
+    title: 'Rajasthan Lado Protsahan Yojana 2026 (₹1,00,000 Girl Child Bond)',
+    shortTitle: 'Lado Protsahan Yojana',
+    isNew: true,
+    category: 'yojana',
+    department: 'State Govt',
+    qualification: '10th Pass',
+    postDate: '03 Dec 2026',
+    lastDate: 'DBT Scheme Active',
+    totalPosts: '₹1,00,000 Savings Bond',
+    advtNo: 'WCD/RAJ/LADO/2026',
+    shortInfo:
+      'Government of Rajasthan Women & Child Development Department issues a ₹1,00,000 Sankalp Patra (Savings Bond) on the birth of a girl child in eligible families, disbursed in 7 educational milestones from birth up to Graduation.',
+    importantDates: [
+      { label: 'Scheme Launch Status', value: 'Active Statewide', highlight: true },
+      { label: 'Final 7th Installment (Age 21 / Grad)', value: '₹50,000 DBT' },
+    ],
+    applicationFee: [
+      { category: 'Registration Fee', amount: 'Free (Hospital / e-Mitra)' },
+    ],
+    ageLimit: {
+      min: 0,
+      max: 21,
+      asOn: '01/01/2027',
+      relaxationNote: 'Applicable for girl children born in Government or Janani Suraksha accredited institutions in Rajasthan.',
+    },
+    vacancyDetails: [
+      {
+        postName: 'Installment 1 to 6 (Birth to Class 12 Admission)',
+        totalPosts: '₹50,000 Total',
+        eligibility: 'Class 1 (₹6,000), Class 6 (₹8,000), Class 9 (₹10,000), Class 10 (₹12,000), Class 12 (₹14,000)',
+      },
+      {
+        postName: 'Installment 7 (Graduation Pass & Age 21)',
+        totalPosts: '₹50,000 Final',
+        eligibility: 'Completion of Bachelor Degree / Diploma + Unmarried / Eligible beneficiary',
+      },
+    ],
+    howToApply: [
+      'Automatic registration at Government Hospital via PCTS / Jan Aadhaar ID at birth.',
+      'Ensure Mother and Girl Child names are updated in family Jan Aadhaar Card for automatic DBT.',
+    ],
+    importantLinks: [
+      { label: 'WCD Rajasthan Official Portal', actionLabel: 'wcd.rajasthan.gov.in', url: 'https://wcd.rajasthan.gov.in', kind: 'official' },
+      { label: 'Jan Aadhaar Status Check', actionLabel: 'Visit Portal', url: 'https://janaadhaar.rajasthan.gov.in', kind: 'apply' },
+    ],
+  },
+  {
+    id: 'kalibai-scooty-yojana-2026',
+    title: 'Kalibai Bheel Medhavi Chhatra Scooty Yojana 2026 Online Form',
+    shortTitle: 'Kalibai Scooty Yojana',
+    isNew: true,
+    category: 'yojana',
+    department: 'Education',
+    qualification: '12th Pass',
+    postDate: '01 Dec 2026',
+    lastDate: '15 Jan 2027',
+    totalPosts: '30,000+ Free Scooties',
+    advtNo: 'HTE/RAJ/SCOOTY/2026',
+    shortInfo:
+      'Department of College Education, Rajasthan invites online applications for free Scooty distribution (plus 1-year insurance & helmet) to meritorious 12th-pass girl students enrolled in Graduation.',
+    importantDates: [
+      { label: 'Online Form Start', value: '20 Nov 2026' },
+      { label: 'Last Date to Apply', value: '15 Jan 2027', highlight: true },
+    ],
+    applicationFee: [
+      { category: 'Application Fee (SSO Scholarship)', amount: 'Free (₹0/-)' },
+    ],
+    ageLimit: {
+      min: 16,
+      max: 25,
+      asOn: '01/01/2027',
+      relaxationNote: 'Family annual income should not exceed ₹2.50 Lakh.',
+    },
+    vacancyDetails: [
+      {
+        postName: 'RBSE 12th Pass Meritorious Girl Students',
+        totalPosts: 'Min 65% Marks',
+        eligibility: 'Regular 1st Year UG student in any Rajasthan Govt/Private College (CBSE students: Min 75%)',
+      },
+    ],
+    howToApply: [
+      'Log in to sso.rajasthan.gov.in -> Scholarship (CE / TAD / Minority) Portal.',
+      'Select Kalibai Bheel Medhavi Chhatra Scooty Yojana, attach College Fee Receipt & 12th Marksheet, and submit.',
+    ],
+    importantLinks: [
+      { label: 'Apply Online (SSO Scholarship)', actionLabel: 'Apply Here', url: 'https://hte.rajasthan.gov.in', kind: 'apply' },
+      { label: 'HTE Rajasthan Official Portal', actionLabel: 'hte.rajasthan.gov.in', url: 'https://hte.rajasthan.gov.in', kind: 'official' },
+    ],
+  },
+  {
+    id: 'gargi-puraskar-yojana-2026',
+    title: 'Rajasthan Gargi Puraskar & Balika Protsahan Yojana 2026 (₹3,000–₹5,000)',
+    shortTitle: 'Gargi Puraskar Yojana',
+    category: 'yojana',
+    department: 'Education',
+    qualification: '10th Pass',
+    postDate: '27 Nov 2026',
+    lastDate: '20 Jan 2027',
+    totalPosts: '₹3,000 / ₹5,000 Award',
+    advtNo: 'BSF/GARGI/2026',
+    shortInfo:
+      'Balika Shiksha Foundation, Jaipur provides financial award on Basant Panchami to girls scoring 75% or above in RBSE Class 10th (Gargi Puraskar ₹3,000) and Class 12th (Balika Protsahan ₹5,000).',
+    importantDates: [
+      { label: 'Application Portal Active', value: '25 Nov 2026' },
+      { label: 'Last Date', value: '20 Jan 2027', highlight: true },
+    ],
+    applicationFee: [{ category: 'Form Fee', amount: 'Free (₹0/-)' }],
+    ageLimit: { min: 14, max: 22, asOn: '01/01/2027', relaxationNote: 'RBSE 75%+ regular female students.' },
+    vacancyDetails: [
+      { postName: 'Gargi Puraskar (Class 10th 75%+)', totalPosts: '₹3,000', eligibility: 'Enrolled in Class 11th/12th in Rajasthan' },
+      { postName: 'Balika Protsahan (Class 12th 75%+)', totalPosts: '₹5,000', eligibility: 'RBSE Class 12th 75% or above' },
+    ],
+    howToApply: ['Apply via Shala Darpan (rajshaladarpan.nic.in) -> Balika Shiksha Protsahan tab using Jan Aadhaar authentication.'],
+    importantLinks: [
+      { label: 'Apply via Shala Darpan', actionLabel: 'rajshaladarpan.nic.in', url: 'https://rajshaladarpan.nic.in', kind: 'apply' },
+    ],
+  },
+  {
+    id: 'palanhar-yojana-rajasthan-2026',
+    title: 'Rajasthan Palanhar Yojana 2026 (₹1,500–₹2,500 Monthly Child Support)',
+    shortTitle: 'Palanhar Yojana',
+    category: 'yojana',
+    department: 'State Govt',
+    qualification: '10th Pass',
+    postDate: '22 Nov 2026',
+    lastDate: 'Always Open',
+    totalPosts: '₹1,500 – ₹2,500 / Month',
+    advtNo: 'SJED/PALANHAR/2026',
+    shortInfo:
+      'Social Justice & Empowerment Department (SJED) supports orphan children and children of widow/divorced/disabled parents raised by guardians (Palanhar) with monthly financial assistance + ₹2,000 annual clothes/books grant.',
+    importantDates: [{ label: 'Online Renewal / New Form', value: 'Open All Year', highlight: true }],
+    applicationFee: [{ category: 'Application Fee', amount: 'Free (SSO / e-Mitra)' }],
+    ageLimit: { min: 0, max: 18, asOn: '01/01/2027', relaxationNote: 'For children up to 18 years enrolled in Anganwadi / School.' },
+    vacancyDetails: [
+      { postName: 'Age 0 to 6 Years (Anganwadi Enrolled)', totalPosts: '₹1,500 / Month', eligibility: 'Orphan / Widow Mother / Eligible Guardian Category' },
+      { postName: 'Age 6 to 18 Years (School Enrolled)', totalPosts: '₹2,500 / Month', eligibility: 'Regular School Attendance Certificate Mandatory' },
+    ],
+    howToApply: ['Apply online via SSO ID -> SJMS App or nearest e-Mitra with Jan Aadhaar, Death/Divorce Certificate, and School Study Certificate.'],
+    importantLinks: [
+      { label: 'SJED Rajasthan Portal', actionLabel: 'sje.rajasthan.gov.in', url: 'https://sje.rajasthan.gov.in', kind: 'official' },
+    ],
+  },
+  {
+    id: 'ayushman-arogya-yojana-2026',
+    title: 'Mukhyamantri Ayushman Arogya (MAA) Yojana Rajasthan ₹25 Lakh Cover',
+    shortTitle: 'MAA Ayushman Yojana',
+    category: 'yojana',
+    department: 'Medical & Energy',
+    qualification: '10th Pass',
+    postDate: '19 Nov 2026',
+    lastDate: 'Registration Open',
+    totalPosts: '₹25 Lakh Health Cover',
+    advtNo: 'SHA/RAJ/MAA/2026',
+    shortInfo:
+      'Cashless treatment up to ₹25 Lakh per family per year and ₹10 Lakh accident insurance across impaneled Government & Private hospitals in Rajasthan.',
+    importantDates: [{ label: 'Policy Registration', value: 'Open via SSO / e-Mitra', highlight: true }],
+    applicationFee: [
+      { category: 'NFSA / SECC / Small Farmer / Contractual', amount: 'Free (₹0/-)' },
+      { category: 'Other Families (Annual Premium)', amount: '₹850 / Year' },
+    ],
+    ageLimit: { min: 0, max: 99, asOn: '01/01/2027', relaxationNote: 'All Rajasthan Jan Aadhaar families eligible.' },
+    vacancyDetails: [
+      { postName: 'Cashless IPD & Day-Care Packages (1,800+ Diseases)', totalPosts: '₹25 Lakh / Year', eligibility: 'Jan Aadhaar e-KYC Completed' },
+    ],
+    howToApply: ['Log in at sso.rajasthan.gov.in -> MAA (Chiranjeevi) App -> Verify Jan Aadhaar family members and download e-Card.'],
+    importantLinks: [
+      { label: 'MAA Yojana Official Portal', actionLabel: 'maa.rajasthan.gov.in', url: 'https://maa.rajasthan.gov.in', kind: 'official' },
+    ],
+  },
 ];
+

@@ -20,6 +20,7 @@ const CATEGORY_NAMES: Record<VacancyCategory, string> = {
   'answer-key': 'Answer Key',
   syllabus: 'Syllabus',
   admission: 'Admission & Services',
+  yojana: 'Sarkari Yojana',
 };
 
 export function VacancyDetailView({

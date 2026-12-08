@@ -2,9 +2,12 @@ import { useEffect, useMemo, useState } from 'react';
 import { VACANCIES } from './data/vacancies';
 import { VacancyCategory } from './types/vacancy';
 import { POLICY_NAV_ITEMS, PolicyPageId } from './types/policy';
-import { Navbar } from './components/Navbar';
+import { Navbar, NavSectionId } from './components/Navbar';
+import { HeaderTicker } from './components/HeaderTicker';
 import { FeaturedGrid } from './components/FeaturedGrid';
 import { DirectoryColumns } from './components/DirectoryColumns';
+import { YojanaSection } from './components/YojanaSection';
+import { PortalTools } from './components/PortalTools';
 import { VacancyDetailView } from './components/VacancyDetailView';
 import { PolicyPageView } from './components/PolicyPageView';
 import { Footer } from './components/Footer';
@@ -57,21 +60,39 @@ export default function App() {
 
   const goHome = () => {
     setRoute({ kind: 'home' });
+    setActiveSection('all');
     window.history.pushState(null, '', window.location.pathname + window.location.search);
     window.scrollTo(0, 0);
   };
 
-  const handleSelectSection = (section: VacancyCategory | 'all') => {
+  const handleSelectSection = (section: NavSectionId) => {
     setRoute({ kind: 'home' });
-    setActiveSection(section);
     if (window.location.hash) {
       window.history.pushState(null, '', window.location.pathname + window.location.search);
     }
+    if (section === 'tools') {
+      setActiveSection('all');
+      setTimeout(() => {
+        document.getElementById('tools-section')?.scrollIntoView({ behavior: 'smooth' });
+      }, 60);
+      return;
+    }
+    setActiveSection(section);
     window.scrollTo(0, 0);
   };
 
   const featuredItems = useMemo(
     () => VACANCIES.filter((v) => v.isFeatured),
+    []
+  );
+
+  const tickerItems = useMemo(
+    () => VACANCIES.filter((v) => v.isNew).slice(0, 8),
+    []
+  );
+
+  const yojanaItems = useMemo(
+    () => VACANCIES.filter((v) => v.category === 'yojana'),
     []
   );
 
@@ -97,6 +118,8 @@ export default function App() {
         onSelectSection={handleSelectSection}
       />
 
+      <HeaderTicker items={tickerItems} onOpenVacancy={openVacancy} />
+
       {route.kind === 'vacancy' && selectedVacancy ? (
         <div className="flex-1">
           <VacancyDetailView
@@ -118,7 +141,7 @@ export default function App() {
       ) : (
         <main id="top" className="flex-1">
           <h1 className="sr-only">
-            Rajasthan Vacancy — Sarkari Job, Admit Card &amp; Result Portal
+            Rajasthan Vacancy — Sarkari Job, Admit Card, Result &amp; Sarkari Yojana Portal
           </h1>
 
           {activeSection === 'all' && (
@@ -130,6 +153,13 @@ export default function App() {
             activeSection={activeSection}
             onOpenVacancy={openVacancy}
           />
+
+          {activeSection === 'all' && (
+            <>
+              <YojanaSection items={yojanaItems} onOpenVacancy={openVacancy} />
+              <PortalTools />
+            </>
+          )}
 
           {/* Rajasthan Aspirant Reference Guide Strip */}
           <section className="max-w-[1400px] mx-auto px-2.5 sm:px-4 pb-4">

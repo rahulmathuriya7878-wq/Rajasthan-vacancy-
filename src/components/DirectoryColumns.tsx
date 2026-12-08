@@ -128,7 +128,16 @@ export function DirectoryColumns({
     vacancies.filter((v) => v.category === cat);
 
   if (activeSection !== 'all') {
-    const targetConfig = ALL_COLUMNS.find((c) => c.category === activeSection) || ALL_COLUMNS[2];
+    const yojanaConfig: ColumnConfig = {
+      category: 'yojana',
+      title: 'Sarkari Yojana',
+      hindiLabel: 'सरकारी योजनाएं एवं छात्रवृत्तियां',
+      headerBg: 'bg-[#14532D]',
+    };
+    const targetConfig =
+      activeSection === 'yojana'
+        ? yojanaConfig
+        : ALL_COLUMNS.find((c) => c.category === activeSection) || ALL_COLUMNS[2];
     const items = byCategory(activeSection);
 
     return (
