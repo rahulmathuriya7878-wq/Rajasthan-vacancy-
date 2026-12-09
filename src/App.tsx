@@ -160,36 +160,6 @@ export default function App() {
               <PortalTools />
             </>
           )}
-
-          {/* Rajasthan Aspirant Reference Guide Strip */}
-          <section className="max-w-[1400px] mx-auto px-2.5 sm:px-4 pb-4">
-            <div className="bg-white border border-[#D6D0C4] rounded-lg p-5 sm:p-6 grid grid-cols-1 md:grid-cols-3 gap-6">
-              <div>
-                <h2 className="font-display text-base font-bold text-[#9B1C1C]">
-                  Rajasthan OTR Fee System
-                </h2>
-                <p className="text-xs sm:text-sm text-[#57534E] mt-1.5 leading-relaxed">
-                  Under SSO One Time Registration (OTR), candidates pay ₹600 (General/OBC-CL) or ₹400 (Reserved/EWS/PwD) once for unlimited RPSC &amp; RSSB applications.
-                </p>
-              </div>
-              <div>
-                <h2 className="font-display text-base font-bold text-[#1E3A5F]">
-                  CET &amp; 5th OMR Option Rule
-                </h2>
-                <p className="text-xs sm:text-sm text-[#57534E] mt-1.5 leading-relaxed">
-                  Rajasthan CET (12th &amp; Graduation) scores remain valid for 1 year. All RPSC &amp; RSSB OMR exams enforce mandatory Option E for unattempted questions.
-                </p>
-              </div>
-              <div>
-                <h2 className="font-display text-base font-bold text-[#1C1917]">
-                  Essential Documents Checklist
-                </h2>
-                <p className="text-xs sm:text-sm text-[#57534E] mt-1.5 leading-relaxed">
-                  Keep SSO ID, Aadhaar / Jan Aadhaar e-KYC, Digital Caste &amp; Bonafide (Mool Niwas) certificate, and RS-CIT / Computer certificate updated before applying.
-                </p>
-              </div>
-            </div>
-          </section>
         </main>
       )}
 

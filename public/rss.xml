@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Rajasthan Vacancy — Latest Sarkari Jobs, Admit Card &amp; Results</title>
+    <link>https://rajasthanvacancy.online/</link>
+    <description>Official Rajasthan Government Recruitment, Admit Card, Answer Key, Syllabus, and Sarkari Yojana portal.</description>
+    <language>en-IN</language>
+    <lastBuildDate>Wed, 09 Dec 2026 00:00:00 +0530</lastBuildDate>
+    <atom:link href="https://rajasthanvacancy.online/rss.xml" rel="self" type="application/rss+xml" />
+    
+    <item>
+      <title>Rajasthan Police Sub Inspector Recruitment 2027 Online Form (859 Posts)</title>
+      <link>https://rajasthanvacancy.online/#vacancy=rajasthan-police-si-2027</link>
+      <guid isPermaLink="true">https://rajasthanvacancy.online/#vacancy=rajasthan-police-si-2027</guid>
+      <pubDate>Mon, 08 Dec 2026 10:00:00 +0530</pubDate>
+      <description>Rajasthan Public Service Commission (RPSC) Ajmer &amp; Police Headquarters Jaipur have released notification for 859 SI posts.</description>
+    </item>
+    
+    <item>
+      <title>RSSB Rajasthan Patwari Recruitment 2026 Online Form (3,705 Posts)</title>
+      <link>https://rajasthanvacancy.online/#vacancy=rssb-patwari-2026</link>
+      <guid isPermaLink="true">https://rajasthanvacancy.online/#vacancy=rssb-patwari-2026</guid>
+      <pubDate>Thu, 04 Dec 2026 10:00:00 +0530</pubDate>
+      <description>Rajasthan Staff Selection Board released official notification for 3,705 Patwari posts across 50 revenue districts.</description>
+    </item>
+  </channel>
+</rss>
