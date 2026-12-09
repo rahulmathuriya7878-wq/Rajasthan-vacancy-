@@ -3,6 +3,96 @@ import { VacancyRecord } from '../types/vacancy';
 export const VACANCIES: VacancyRecord[] = [
   // ==================== 8 FEATURED + LATEST JOBS ====================
   {
+    id: 'rssb-sanganak-recruitment-2026',
+    title: 'RSSB Rajasthan Sanganak (Computor) Recruitment 2026 Online Form (475 Posts) – राजस्थान संगणक भर्ती 2026',
+    shortTitle: 'Rajasthan Sanganak 2026 (475 Posts)',
+    featuredSubtitle: '475 Posts · RSSB Computor',
+    featuredColor: '#9B1C1C',
+    isFeatured: true,
+    isNew: true,
+    category: 'jobs',
+    department: 'RSSB',
+    qualification: 'Graduate',
+    postDate: 'December 9, 2026 03:35 PM',
+    lastDate: 'Notify Soon',
+    totalPosts: '475',
+    advtNo: 'RSSB/Sanganak/2026',
+    shortInfo:
+      'Rajasthan Staff Selection Board (RSSB), Jaipur is set to conduct direct recruitment for 475 Sanganak (Computor) posts under the Directorate of Economics and Statistics, Rajasthan. Requisition for 475 posts has been received by RSSB. Eligible Graduate candidates with Mathematics, Statistics, or Economics along with RS-CIT / Computer qualification will be able to apply online through Rajasthan SSO Portal.',
+    importantDates: [
+      { label: 'Requisition / Short Notice Update', value: '09 December 2026', highlight: true },
+      { label: 'Online Apply Start Date', value: 'Notify Soon', yellowHighlight: true },
+      { label: 'Online Apply Last Date', value: 'Notify Soon', highlight: true },
+      { label: 'Exam Date', value: 'Will Be Updated After Detailed Notification' },
+      { label: 'Admit Card', value: 'Before Exam' },
+    ],
+    applicationFee: [
+      { category: 'For General / Creamy Layer OBC / EBC', amount: '₹ 600/-' },
+      { category: 'For OBC / EBC (Non-Creamy) / EWS / SC / ST / PwD', amount: '₹ 400/-' },
+    ],
+    paymentModes: ['Debit Card', 'Credit Card', 'Net Banking', 'UPI', 'E-Mitra Kiosk'],
+    feeNote:
+      'Candidates who have already paid the One Time Registration (OTR) fee on Rajasthan SSO ID do not need to pay the application fee again.',
+    ageLimit: {
+      min: 18,
+      max: 40,
+      asOn: '01 January 2027',
+      relaxationNote:
+        'Upper age relaxation of 5 Years for SC/ST/OBC/EWS Male and General Female; 10 Years for SC/ST/OBC/EWS Female candidates as per Rajasthan Government rules.',
+    },
+    eligibilitySummary: {
+      postLabel: 'RSSB Sanganak (Computor) — 475 Posts',
+      bullets: [
+        "Bachelor's Degree (Graduation) from a recognized university with at least one subject among Mathematics, Statistics, or Economics; OR Certificate of Part-I (ABC) of Indian Statistical Institute, Kolkata.",
+        'Computer Qualification: RS-CIT (VMOU Kota), OR "O" / Higher Level Certificate from DOEACC/NIELIT, OR COPA / DPCS Certificate, OR Degree / Diploma / Certificate in Computer Science / Computer Application / IT, OR 12th with Computer Science / Application.',
+        'Working knowledge of Hindi written in Devnagari Script and knowledge of Rajasthani Culture.',
+      ],
+      importantPoints: [
+        'Rajasthan Sanganak Recruitment does NOT require CET qualification (direct RSSB examination as per previous guidelines; confirm in final notification).',
+        'Verify your Aadhaar / Jan Aadhaar details in Rajasthan SSO One Time Registration (OTR) profile before applying.',
+      ],
+    },
+    vacancyDetails: [
+      {
+        postName: 'Sanganak (Computor) — Directorate of Economics & Statistics (Non-TSP & TSP)',
+        totalPosts: '475',
+        eligibility: 'Graduate (Maths / Statistics / Economics) + RS-CIT / Computer Qualification',
+      },
+    ],
+    selectionMode: [
+      'Written Competitive Examination (100 Marks / 100 Objective Questions — Part A: General Knowledge 30 Marks, Part B: Statistics, Economics & Mathematics 70 Marks)',
+      'Minimum 40% Qualifying Marks Required (1/3rd Negative Marking Applicable)',
+      'Document Verification (DV)',
+      'Final Merit List & Medical Examination',
+    ],
+    howToApply: [
+      'Visit Rajasthan SSO Portal (sso.rajasthan.gov.in) and login using your SSO ID and Password.',
+      'Open the "Recruitment Portal" app and complete One Time Registration (OTR) if not done already.',
+      'Once the detailed RSSB Sanganak 2026 notification link activates, click "Apply Now" against Sanganak Direct Recruitment 2026.',
+      'Verify Graduation (Maths/Statistics/Economics) and RS-CIT/Computer details, upload photo & signature, and submit the form.',
+      'Download and save a printout of the final submitted application form for future reference.',
+    ],
+    importantLinks: [
+      { label: 'Apply Online (SSO Rajasthan Portal)', actionLabel: 'Click Here', url: 'https://sso.rajasthan.gov.in', kind: 'apply' },
+      { label: 'RSSB Official Website (Notification)', actionLabel: 'Click Here', url: 'https://rssb.rajasthan.gov.in', kind: 'notification' },
+      { label: 'Check Sanganak Syllabus & Pattern', actionLabel: 'Click Here', url: 'https://rssb.rajasthan.gov.in/syllabus', kind: 'syllabus' },
+    ],
+    faqs: [
+      {
+        question: 'राजस्थान संगणक भर्ती 2026 कितने पदों पर आयोजित की जाएगी?',
+        answer: 'राजस्थान कर्मचारी चयन बोर्ड (RSSB) द्वारा संगणक (Computor) के 475 पदों पर भर्ती आयोजित की जाएगी।',
+      },
+      {
+        question: 'राजस्थान संगणक भर्ती 2026 के लिए शैक्षणिक योग्यता क्या है?',
+        answer: 'अभ्यर्थी के पास गणित, सांख्यिकी या अर्थशास्त्र में से किसी एक विषय के साथ स्नातक (Graduation) डिग्री तथा RS-CIT या समकक्ष कंप्यूटर कोर्स प्रमाण पत्र होना आवश्यक है।',
+      },
+      {
+        question: 'राजस्थान संगणक भर्ती के लिए आयु सीमा क्या है?',
+        answer: 'अभ्यर्थी की न्यूनतम आयु 18 वर्ष और अधिकतम आयु 40 वर्ष निर्धारित है (आरक्षित वर्गों को नियमानुसार ऊपरी आयु सीमा में छूट देय है)।',
+      },
+    ],
+  },
+  {
     id: 'rajasthan-police-si-2027',
     title: 'Rajasthan Police Sub Inspector (SI) / Platoon Commander Recruitment 2027 Online Form (859 Posts)',
     shortTitle: 'Rajasthan Police SI 2027',
