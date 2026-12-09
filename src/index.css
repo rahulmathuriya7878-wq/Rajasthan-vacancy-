@@ -33,7 +33,7 @@
 .ticker-track {
   display: flex;
   width: max-content;
-  animation: ticker-scroll 38s linear infinite;
+  animation: ticker-scroll 85s linear infinite;
 }
 
 .ticker-container:hover .ticker-track,

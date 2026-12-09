@@ -4,52 +4,96 @@ interface FooterProps {
   onOpenPolicy: (pageId: PolicyPageId) => void;
 }
 
+const BOARD_LINKS = [
+  { label: 'RPSC Ajmer', url: 'https://rpsc.rajasthan.gov.in' },
+  { label: 'RSSB Jaipur', url: 'https://rssb.rajasthan.gov.in' },
+  { label: 'SSO Rajasthan (OTR)', url: 'https://sso.rajasthan.gov.in' },
+  { label: 'Rajasthan Police', url: 'https://police.rajasthan.gov.in' },
+  { label: 'Rajasthan High Court', url: 'https://hcraj.nic.in' },
+  { label: 'RBSE / REET Ajmer', url: 'https://rajeduboard.rajasthan.gov.in' },
+  { label: 'SJED Scholarship', url: 'https://sje.rajasthan.gov.in' },
+  { label: 'Jan Aadhaar', url: 'https://janaadhaar.rajasthan.gov.in' },
+  { label: 'SSC Portal', url: 'https://ssc.gov.in' },
+  { label: 'RRB Ajmer', url: 'https://rrbajmer.gov.in' },
+];
+
 export function Footer({ onOpenPolicy }: FooterProps) {
   return (
-    <footer className="bg-white border-t border-[#E5E0D8] mt-10">
-      <div className="max-w-[1400px] mx-auto px-2.5 sm:px-4 py-6 space-y-4">
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-[#EFECE6]">
+    <footer className="bg-white border-t-2 border-[#D2691E] mt-8">
+      <div className="max-w-[1400px] mx-auto px-3 sm:px-6 py-7 space-y-6">
+        {/* Classic Sarkari Result 2-Column Footer Grid */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 pb-6 border-b border-[#E5E0D8]">
+          {/* Column 1: Quick Links */}
           <div>
-            <p className="font-display text-base font-bold text-[#1C1917]">
-              Rajasthan Vacancy
-            </p>
-            <p className="text-xs text-[#57534E] mt-0.5">
-              Official Portal:{' '}
-              <a
-                href="https://rajasthanvacancy.online/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-[#1E3A5F] font-semibold hover:underline"
-              >
-                https://rajasthanvacancy.online/
-              </a>
-            </p>
+            <h3 className="font-display text-base font-bold text-[#1C1917] mb-3">
+              Quick Links
+            </h3>
+            <ul className="space-y-1.5 text-xs sm:text-sm">
+              <li>
+                <a
+                  href="https://rajasthanvacancy.online/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-[#0000CC] hover:text-[#AB183D] hover:underline font-medium"
+                >
+                  Rajasthan Vacancy Home
+                </a>
+              </li>
+              {POLICY_NAV_ITEMS.map((item) => (
+                <li key={item.id}>
+                  <button
+                    type="button"
+                    onClick={() => onOpenPolicy(item.id)}
+                    className="text-[#0000CC] hover:text-[#AB183D] hover:underline font-medium cursor-pointer text-left"
+                  >
+                    {item.label}
+                  </button>
+                </li>
+              ))}
+            </ul>
           </div>
 
-          <nav
-            aria-label="Legal policy links"
-            className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs font-medium text-[#1E3A5F]"
-          >
-            {POLICY_NAV_ITEMS.map((item) => (
-              <button
-                key={item.id}
-                type="button"
-                onClick={() => onOpenPolicy(item.id)}
-                className="hover:text-[#9B1C1C] hover:underline whitespace-nowrap shrink-0 cursor-pointer"
-              >
-                {item.label}
-              </button>
-            ))}
-          </nav>
+          {/* Column 2: More (Official Boards & Portals) */}
+          <div>
+            <h3 className="font-display text-base font-bold text-[#1C1917] mb-3">
+              More Boards &amp; Portals
+            </h3>
+            <ul className="grid grid-cols-2 gap-x-4 gap-y-1.5 text-xs sm:text-sm">
+              {BOARD_LINKS.map((board) => (
+                <li key={board.label}>
+                  <a
+                    href={board.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-[#0000CC] hover:text-[#AB183D] hover:underline font-medium"
+                  >
+                    {board.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
 
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs text-[#78716C]">
-          <p>
-            Disclaimer: Verify final dates, fee schedules, and eligibility criteria on the respective official board websites before submitting applications.
+        {/* Bottom Copyright & Official Disclaimer */}
+        <div className="text-center space-y-2 text-xs text-[#57534E]">
+          <p className="font-semibold text-[#1C1917]">
+            Official Website:{' '}
+            <a
+              href="https://rajasthanvacancy.online/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-[#AB183D] hover:underline"
+            >
+              https://rajasthanvacancy.online/
+            </a>
           </p>
-          <span className="whitespace-nowrap shrink-0">
-            © 2026 Rajasthan Vacancy (rajasthanvacancy.online)
-          </span>
+          <p className="max-w-[900px] mx-auto leading-relaxed">
+            <strong>Disclaimer:</strong> Information published on Rajasthan Vacancy regarding exam forms, admit cards, results, answer keys, and syllabus is for immediate reference only. Candidates must verify final dates, fee schedules, and eligibility criteria on the respective official government websites before applying.
+          </p>
+          <p className="font-medium text-[#78716C] pt-1">
+            © 2026 Rajasthan Vacancy (rajasthanvacancy.online) · All Rights Reserved
+          </p>
         </div>
       </div>
     </footer>

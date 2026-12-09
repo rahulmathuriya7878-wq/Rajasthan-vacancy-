@@ -8,9 +8,23 @@ import { FeaturedGrid } from './components/FeaturedGrid';
 import { DirectoryColumns } from './components/DirectoryColumns';
 import { YojanaSection } from './components/YojanaSection';
 import { PortalTools } from './components/PortalTools';
+import { HomeFaqSection } from './components/HomeFaqSection';
 import { VacancyDetailView } from './components/VacancyDetailView';
 import { PolicyPageView } from './components/PolicyPageView';
+import { NotificationPrompt, NotifyStatus } from './components/NotificationPrompt';
 import { Footer } from './components/Footer';
+
+const NOTIFY_STORAGE_KEY = 'rajasthan_vacancy_notify_status_v1';
+
+function readInitialNotifyStatus(): NotifyStatus {
+  try {
+    const saved = localStorage.getItem(NOTIFY_STORAGE_KEY);
+    if (saved === 'allowed' || saved === 'denied') return saved;
+  } catch {
+    // Ignore storage error
+  }
+  return 'unset';
+}
 
 type ActiveRoute =
   | { kind: 'home' }
@@ -37,6 +51,11 @@ function readInitialRoute(): ActiveRoute {
 export default function App() {
   const [route, setRoute] = useState<ActiveRoute>(readInitialRoute);
   const [activeSection, setActiveSection] = useState<VacancyCategory | 'all'>('all');
+  const [notifyStatus, setNotifyStatus] = useState<NotifyStatus>(readInitialNotifyStatus);
+  const [notifyPromptOpen, setNotifyPromptOpen] = useState<boolean>(
+    () => readInitialNotifyStatus() === 'unset'
+  );
+  const [notifyToast, setNotifyToast] = useState<string | null>(null);
 
   useEffect(() => {
     const handleHashChange = () => {
@@ -45,6 +64,62 @@ export default function App() {
     window.addEventListener('hashchange', handleHashChange);
     return () => window.removeEventListener('hashchange', handleHashChange);
   }, []);
+
+  useEffect(() => {
+    if (!notifyToast) return;
+    const timer = window.setTimeout(() => setNotifyToast(null), 3500);
+    return () => window.clearTimeout(timer);
+  }, [notifyToast]);
+
+  const saveNotifyStatus = (next: NotifyStatus) => {
+    setNotifyStatus(next);
+    try {
+      if (next === 'unset') {
+        localStorage.removeItem(NOTIFY_STORAGE_KEY);
+      } else {
+        localStorage.setItem(NOTIFY_STORAGE_KEY, next);
+      }
+    } catch {
+      // Ignore storage error
+    }
+  };
+
+  const handleAllowNotifications = async () => {
+    setNotifyPromptOpen(false);
+    saveNotifyStatus('allowed');
+
+    try {
+      if (typeof window !== 'undefined' && 'Notification' in window) {
+        const perm =
+          Notification.permission === 'granted'
+            ? 'granted'
+            : await Notification.requestPermission();
+        if (perm === 'granted') {
+          const topPost = VACANCIES[0];
+          new Notification('Rajasthan Vacancy Alerts Enabled', {
+            body: topPost
+              ? `Latest: ${topPost.title}`
+              : 'You will receive latest Rajasthan job & result alerts.',
+          });
+        }
+      }
+    } catch {
+      // Ignore restricted iframe Notification errors
+    }
+
+    setNotifyToast('Notifications enabled for Rajasthan Vacancy updates.');
+  };
+
+  const handleDenyNotifications = () => {
+    setNotifyPromptOpen(false);
+    saveNotifyStatus('denied');
+  };
+
+  const handleUnsubscribeNotifications = () => {
+    setNotifyPromptOpen(false);
+    saveNotifyStatus('denied');
+    setNotifyToast('You have unsubscribed from notifications.');
+  };
 
   const openVacancy = (id: string) => {
     setRoute({ kind: 'vacancy', id });
@@ -116,6 +191,10 @@ export default function App() {
       <Navbar
         activeSection={route.kind === 'home' ? activeSection : 'all'}
         onSelectSection={handleSelectSection}
+        vacancies={VACANCIES}
+        onOpenVacancy={openVacancy}
+        notifyStatus={notifyStatus}
+        onOpenNotifyPrompt={() => setNotifyPromptOpen(true)}
       />
 
       <HeaderTicker items={tickerItems} onOpenVacancy={openVacancy} />
@@ -124,9 +203,8 @@ export default function App() {
         <div className="flex-1">
           <VacancyDetailView
             vacancy={selectedVacancy}
-            onBack={goHome}
-            onSelectCategory={(cat) => handleSelectSection(cat)}
             relatedVacancies={relatedVacancies}
+            latestVacancies={VACANCIES}
             onOpenVacancy={openVacancy}
           />
         </div>
@@ -158,12 +236,32 @@ export default function App() {
             <>
               <YojanaSection items={yojanaItems} onOpenVacancy={openVacancy} />
               <PortalTools />
+              <HomeFaqSection />
             </>
           )}
         </main>
       )}
 
       <Footer onOpenPolicy={openPolicy} />
+
+      <NotificationPrompt
+        open={notifyPromptOpen}
+        status={notifyStatus}
+        latestVacancy={VACANCIES[0]}
+        onAllow={handleAllowNotifications}
+        onDeny={handleDenyNotifications}
+        onUnsubscribe={handleUnsubscribeNotifications}
+        onClose={() => setNotifyPromptOpen(false)}
+      />
+
+      {notifyToast && (
+        <div
+          role="status"
+          className="fixed bottom-4 left-1/2 -translate-x-1/2 z-50 bg-[#18181B] text-white text-xs sm:text-sm font-medium px-4 py-2.5 rounded-lg shadow-lg"
+        >
+          {notifyToast}
+        </div>
+      )}
     </div>
   );
 }

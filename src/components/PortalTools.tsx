@@ -118,7 +118,7 @@ export function PortalTools() {
     <section
       id="tools-section"
       aria-labelledby="tools-heading"
-      className="max-w-[1400px] mx-auto px-2.5 sm:px-4 pb-6"
+      className="max-w-[1400px] mx-auto px-2 sm:px-4 pb-6"
     >
       <div className="bg-white border border-[#D6D0C4] rounded-lg overflow-hidden">
         <div className="bg-[#1E3A5F] text-white px-4 py-3 flex items-center gap-2">

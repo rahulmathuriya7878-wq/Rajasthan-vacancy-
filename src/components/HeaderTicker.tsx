@@ -18,24 +18,30 @@ export function HeaderTicker({ items, onOpenVacancy }: HeaderTickerProps) {
       className="bg-white border-b border-[#E5E0D8]"
     >
       <div className="max-w-[1400px] mx-auto px-2.5 sm:px-4 h-10 flex items-center gap-3">
-        <span className="bg-[#9B1C1C] text-white text-[11px] sm:text-xs font-semibold px-2.5 py-1 rounded whitespace-nowrap shrink-0">
+        <span className="bg-[#AB183D] text-white text-[11px] sm:text-xs font-bold px-2.5 py-1 rounded-sm whitespace-nowrap shrink-0">
           Latest Updates
         </span>
 
         <div className="ticker-container flex-1 overflow-hidden relative">
-          <div className={`ticker-track items-center gap-6 ${paused ? 'ticker-paused' : ''}`}>
+          <div className={`ticker-track items-center gap-4 ${paused ? 'ticker-paused' : ''}`}>
             {[0, 1].map((dup) => (
-              <div key={dup} className="flex items-center gap-6 pr-6" aria-hidden={dup === 1}>
-                {items.map((item) => (
-                  <button
-                    key={`${dup}-${item.id}`}
-                    type="button"
-                    tabIndex={dup === 1 ? -1 : 0}
-                    onClick={() => onOpenVacancy(item.id)}
-                    className="text-xs sm:text-sm font-medium text-[#1E3A5F] hover:text-[#9B1C1C] hover:underline whitespace-nowrap shrink-0 cursor-pointer"
-                  >
-                    {item.title}
-                  </button>
+              <div key={dup} className="flex items-center gap-4 pr-4" aria-hidden={dup === 1}>
+                {items.map((item, idx) => (
+                  <span key={`${dup}-${item.id}`} className="inline-flex items-center gap-4 shrink-0">
+                    <button
+                      type="button"
+                      tabIndex={dup === 1 ? -1 : 0}
+                      onClick={() => onOpenVacancy(item.id)}
+                      className="text-xs sm:text-sm font-bold text-[#0000CC] hover:text-[#AB183D] underline whitespace-nowrap shrink-0 cursor-pointer"
+                    >
+                      {item.title}
+                    </button>
+                    {idx < items.length && (
+                      <span className="text-[#1C1917] font-bold text-xs" aria-hidden="true">
+                        ||
+                      </span>
+                    )}
+                  </span>
                 ))}
               </div>
             ))}

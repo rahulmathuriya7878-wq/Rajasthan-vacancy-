@@ -28,6 +28,7 @@ export interface DateEntry {
   label: string;
   value: string;
   highlight?: boolean;
+  yellowHighlight?: boolean;
 }
 
 export interface FeeEntry {
@@ -48,6 +49,29 @@ export interface ImportantLinkItem {
   kind: 'apply' | 'admit' | 'result' | 'notification' | 'syllabus' | 'official';
 }
 
+export interface PhysicalStandardMaleRow {
+  category: string;
+  height: string;
+  chest: string;
+}
+
+export interface PhysicalStandardFemaleRow {
+  category: string;
+  height: string;
+  minWeight: string;
+}
+
+export interface PhysicalEfficiencyRow {
+  category: string;
+  raceDistance: string;
+  timeDuration: string;
+}
+
+export interface VacancyFaqItem {
+  question: string;
+  answer: string;
+}
+
 export interface VacancyRecord {
   id: string;
   title: string;
@@ -66,6 +90,7 @@ export interface VacancyRecord {
   shortInfo: string;
   importantDates: DateEntry[];
   applicationFee: FeeEntry[];
+  paymentModes?: string[];
   feeNote?: string;
   ageLimit: {
     min: number;
@@ -73,7 +98,20 @@ export interface VacancyRecord {
     asOn: string;
     relaxationNote: string;
   };
+  eligibilitySummary?: {
+    postLabel: string;
+    bullets: string[];
+    importantPoints?: string[];
+    preferencePoints?: string[];
+  };
   vacancyDetails: VacancyPostRow[];
+  physicalStandards?: {
+    male?: PhysicalStandardMaleRow[];
+    female?: PhysicalStandardFemaleRow[];
+  };
+  physicalEfficiency?: PhysicalEfficiencyRow[];
+  selectionMode?: string[];
   howToApply: string[];
   importantLinks: ImportantLinkItem[];
+  faqs?: VacancyFaqItem[];
 }

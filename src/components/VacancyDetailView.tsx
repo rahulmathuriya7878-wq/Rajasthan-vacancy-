@@ -1,360 +1,554 @@
 import {
-  ChevronRight,
-  ExternalLink,
-  ArrowLeft,
+  MessageCircle,
+  Send,
 } from 'lucide-react';
-import { VacancyCategory, VacancyRecord } from '../types/vacancy';
+import { VacancyRecord } from '../types/vacancy';
 
 interface VacancyDetailViewProps {
   vacancy: VacancyRecord;
-  onBack: () => void;
-  onSelectCategory: (cat: VacancyCategory) => void;
   relatedVacancies: VacancyRecord[];
+  latestVacancies: VacancyRecord[];
   onOpenVacancy: (id: string) => void;
 }
 
-const CATEGORY_NAMES: Record<VacancyCategory, string> = {
-  jobs: 'Latest Jobs',
-  'admit-card': 'Admit Card',
-  result: 'Result',
-  'answer-key': 'Answer Key',
-  syllabus: 'Syllabus',
-  admission: 'Admission & Services',
-  yojana: 'Sarkari Yojana',
-};
-
 export function VacancyDetailView({
   vacancy,
-  onBack,
-  onSelectCategory,
   relatedVacancies,
+  latestVacancies,
   onOpenVacancy,
 }: VacancyDetailViewProps) {
-  const categoryLabel = CATEGORY_NAMES[vacancy.category];
+
+  const displayFaqs = vacancy.faqs && vacancy.faqs.length > 0
+    ? vacancy.faqs
+    : [
+        {
+          question: `When Is The Last Date / Status For ${vacancy.shortTitle}?`,
+          answer: `The Important Date / Status For ${vacancy.shortTitle} Is ${vacancy.lastDate}.`,
+        },
+        {
+          question: `What Is The Eligibility For ${vacancy.shortTitle}?`,
+          answer: `Minimum Qualification Required Is ${vacancy.qualification}. Check The Post Wise Eligibility Table Above For Complete Rules.`,
+        },
+        {
+          question: `How Can I Apply / Check ${vacancy.shortTitle}?`,
+          answer: `Eligible Candidates Can Apply Or Check Official Details Using The Important Links Provided In The Yellow Links Table Above At RajasthanVacancy.Online.`,
+        },
+      ];
+
+  const bottomLatest = latestVacancies.filter((v) => v.id !== vacancy.id).slice(0, 6);
+  const bottomRelated = relatedVacancies.length > 0 ? relatedVacancies : bottomLatest;
 
   return (
     <div className="bg-white border-b border-[#E5E0D8]">
-      {/* Full-Page Breadcrumb Bar */}
-      <div className="bg-[#FAF8F5] border-b border-[#E5E0D8]">
-        <div className="max-w-[1400px] mx-auto px-2.5 sm:px-4 py-2.5 flex items-center justify-between gap-2">
-          <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-xs text-[#57534E] min-w-0">
-            <button
-              type="button"
-              onClick={onBack}
-              className="hover:text-[#9B1C1C] font-medium cursor-pointer shrink-0"
-            >
-              Home
-            </button>
-            <ChevronRight className="w-3.5 h-3.5 shrink-0 text-[#A8A29E]" aria-hidden="true" />
-            <button
-              type="button"
-              onClick={() => onSelectCategory(vacancy.category)}
-              className="hover:text-[#9B1C1C] font-medium cursor-pointer shrink-0"
-            >
-              {categoryLabel}
-            </button>
-            <ChevronRight className="w-3.5 h-3.5 shrink-0 text-[#A8A29E]" aria-hidden="true" />
-            <span className="text-[#1C1917] font-semibold truncate">
-              {vacancy.shortTitle}
-            </span>
-          </nav>
-        </div>
-      </div>
 
-      {/* Main Full-Page Post Layout */}
-      <main className="max-w-[1400px] mx-auto px-2.5 sm:px-4 py-6 sm:py-8">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          {/* Left / Main Full Post Content */}
-          <article className="lg:col-span-8 space-y-7">
-            {/* Post Header */}
-            <header className="pb-5 border-b border-[#E5E0D8]">
-              <h1 className="font-display text-2xl sm:text-3xl font-bold text-[#9B1C1C] leading-tight [text-wrap:balance]">
-                {vacancy.title}
-              </h1>
-
-              {/* Classic Sarkari Result Post Key-Value Meta Table */}
-              <dl className="mt-4 border border-[#E5E0D8] divide-y divide-[#E5E0D8] text-sm">
-                <div className="grid grid-cols-1 sm:grid-cols-12">
-                  <dt className="sm:col-span-4 px-3.5 py-2.5 bg-[#FAF8F5] font-semibold text-[#1C1917] sm:border-r border-[#E5E0D8]">
-                    Name of Post:
-                  </dt>
-                  <dd className="sm:col-span-8 px-3.5 py-2.5 font-medium text-[#1E3A5F]">
+      {/* Main Centered Sarkari Result Broadsheet Post */}
+      <main className="max-w-[1000px] mx-auto px-2.5 sm:px-4 py-4 sm:py-6">
+        {/* Classic 2-Column Top Info Table */}
+        <header className="mb-5">
+          <table className="w-full border-collapse">
+            <tbody>
+              <tr>
+                <td className="w-[95px] sm:w-[165px] align-top text-center pr-2 sm:pr-4 pb-4 font-serif font-bold text-[#FF0000] text-[13px] sm:text-[15px] leading-snug">
+                  Name Of Post :
+                </td>
+                <td className="align-top pb-4">
+                  <h1 className="font-serif text-[21px] sm:text-[26px] font-bold text-[#FF0000] leading-tight">
                     {vacancy.title}
-                  </dd>
-                </div>
-                <div className="grid grid-cols-1 sm:grid-cols-12">
-                  <dt className="sm:col-span-4 px-3.5 py-2.5 bg-[#FAF8F5] font-semibold text-[#1C1917] sm:border-r border-[#E5E0D8]">
-                    Post Date / Update:
-                  </dt>
-                  <dd className="sm:col-span-8 px-3.5 py-2.5 text-[#44403C] tabular-nums">
-                    {vacancy.postDate} · Advt. No: {vacancy.advtNo}
-                  </dd>
-                </div>
-                <div className="grid grid-cols-1 sm:grid-cols-12">
-                  <dt className="sm:col-span-4 px-3.5 py-2.5 bg-[#FAF8F5] font-semibold text-[#1C1917] sm:border-r border-[#E5E0D8]">
-                    Short Information:
-                  </dt>
-                  <dd className="sm:col-span-8 px-3.5 py-2.5 text-[#44403C] leading-relaxed">
-                    {vacancy.shortInfo}
-                  </dd>
-                </div>
-              </dl>
-            </header>
+                  </h1>
+                </td>
+              </tr>
+              <tr>
+                <td className="w-[95px] sm:w-[165px] align-top text-center pr-2 sm:pr-4 pb-4 font-serif font-bold text-[#FF0000] text-[13px] sm:text-[15px] leading-snug">
+                  Post Date / Update :
+                </td>
+                <td className="align-top pb-4 font-serif text-sm sm:text-[15px] text-[#1C1917] tabular-nums leading-snug">
+                  {vacancy.postDate.replace(/^(.+?\d{4})\s+(\d{1,2}:\d{2}\s*[AP]M)$/i, '$1 | $2')}
+                </td>
+              </tr>
+              <tr>
+                <td className="w-[95px] sm:w-[165px] align-top text-center pr-2 sm:pr-4 font-serif font-bold text-[#FF0000] text-[13px] sm:text-[15px] leading-snug">
+                  Short Information
+                </td>
+                <td className="align-top font-serif text-[14px] sm:text-[15.5px] text-[#1C1917] leading-relaxed">
+                  {vacancy.shortInfo}{' '}
+                  <span className="font-bold text-[#1C1917]">(Advt. No. {vacancy.advtNo})</span>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </header>
 
-            {/* Full Broadsheet Specification Table */}
-            <section aria-label="Dates and Application Fee">
-              <div className="bg-[#9B1C1C] text-white text-center px-4 py-3">
-                <h2 className="font-display text-base sm:text-lg font-bold">
-                  {vacancy.department} — {vacancy.shortTitle}
-                </h2>
-                <p className="text-xs text-white/90 mt-0.5 tabular-nums">
-                  Advt. {vacancy.advtNo} · Short Details of Notification
+        {/* ==================== CLASSIC OUTER BORDER BOX ==================== */}
+        <article className="border-2 border-[#333333] bg-white text-[#1C1917] shadow-sm">
+          {/* Box Top Branded Header */}
+          <div className="px-3 py-3 text-center border-b border-[#333333]">
+            <h2 className="font-display text-base sm:text-lg font-bold text-[#D32F2F]">
+              {vacancy.shortTitle} ({vacancy.totalPosts} Posts)
+            </h2>
+            <p className="text-sm sm:text-base font-bold text-[#008000] mt-0.5">
+              {vacancy.title} : Short Details
+            </p>
+            <p className="text-sm font-bold text-[#000080] mt-0.5">
+              RajasthanVacancy.Online
+            </p>
+          </div>
+
+          {/* MAROON BAR: Important Dates */}
+          <section className="border-b border-[#333333]">
+            <div className="bg-[#660018] text-white text-center font-bold text-sm sm:text-base py-1.5 px-3">
+              Important Dates
+            </div>
+            <div className="p-3 sm:px-5 sm:py-3.5">
+              <ul className="list-disc pl-5 space-y-1.5 text-sm">
+                {vacancy.importantDates.map((item) => (
+                  <li key={item.label} className="leading-snug">
+                    <span>{item.label} : </span>
+                    <span
+                      className={
+                        item.yellowHighlight
+                          ? 'bg-[#FFFF00] text-black font-bold px-1'
+                          : item.highlight
+                          ? 'text-[#D32F2F] font-bold'
+                          : 'font-bold text-black'
+                      }
+                    >
+                      {item.value}
+                    </span>
+                  </li>
+                ))}
+                <li className="text-[#1C1917]">
+                  Candidates Are Advised To Confirm From The <strong>{vacancy.department}</strong> Official Website.
+                </li>
+              </ul>
+            </div>
+          </section>
+
+          {/* MAROON BAR: Application Fee */}
+          <section className="border-b border-[#333333]">
+            <div className="bg-[#660018] text-white text-center font-bold text-sm sm:text-base py-1.5 px-3">
+              Application Fee
+            </div>
+            <div className="p-3 sm:px-5 sm:py-3.5 text-sm space-y-2">
+              <ul className="list-disc pl-5 space-y-1">
+                {vacancy.applicationFee.map((fee) => (
+                  <li key={fee.category}>
+                    <span>{fee.category} : </span>
+                    <strong className="text-[#D32F2F] tabular-nums">{fee.amount}</strong>
+                  </li>
+                ))}
+                {vacancy.paymentModes && vacancy.paymentModes.length > 0 && (
+                  <li>
+                    <strong>Payment Mode (Online):</strong> You Can Make The Payment Using The Following Methods:
+                    <ul className="list-[circle] pl-5 mt-1 space-y-0.5 text-[#333]">
+                      {vacancy.paymentModes.map((mode) => (
+                        <li key={mode}>{mode}</li>
+                      ))}
+                    </ul>
+                  </li>
+                )}
+              </ul>
+              {vacancy.feeNote && (
+                <p className="text-xs sm:text-sm text-[#444] pt-1 border-t border-dashed border-[#CCC]">
+                  <strong>Note:</strong> {vacancy.feeNote}
                 </p>
-              </div>
+              )}
+            </div>
+          </section>
 
-              <div className="grid grid-cols-1 md:grid-cols-2 border-x border-b border-[#D6D0C4] divide-y md:divide-y-0 md:divide-x divide-[#D6D0C4]">
-                <div className="p-4 sm:p-5">
-                  <h3 className="font-display text-base font-bold text-[#9B1C1C] mb-3 pb-2 border-b border-[#EFECE6] text-center">
-                    Important Dates
-                  </h3>
-                  <ul className="space-y-2 text-sm">
-                    {vacancy.importantDates.map((item) => (
-                      <li key={item.label} className="flex items-baseline justify-between gap-3">
-                        <span className="text-[#44403C]">{item.label}</span>
-                        <span
-                          className={`text-right tabular-nums ${
-                            item.highlight
-                              ? 'text-[#9B1C1C] font-bold'
-                              : 'text-[#1C1917] font-medium'
-                          }`}
-                        >
-                          {item.value}
-                        </span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
+          {/* DARK GREEN BAR: Age Limits */}
+          <section className="border-b border-[#333333]">
+            <div className="bg-[#004D00] text-white text-center font-bold text-sm sm:text-base py-1.5 px-3">
+              {vacancy.shortTitle} : Age Limits As On {vacancy.ageLimit.asOn}
+            </div>
+            <div className="p-3 sm:px-5 sm:py-3.5 text-sm">
+              <ul className="list-disc pl-5 space-y-1">
+                <li>
+                  Minimum Age : <strong>{vacancy.ageLimit.min} Years</strong>
+                </li>
+                <li>
+                  Maximum Age : <strong>{vacancy.ageLimit.max} Years</strong>
+                </li>
+                <li>{vacancy.ageLimit.relaxationNote}</li>
+              </ul>
+            </div>
+          </section>
 
-                <div className="p-4 sm:p-5">
-                  <h3 className="font-display text-base font-bold text-[#1E3A5F] mb-3 pb-2 border-b border-[#EFECE6] text-center">
-                    Application Fee
-                  </h3>
-                  <ul className="space-y-2 text-sm">
-                    {vacancy.applicationFee.map((fee) => (
-                      <li key={fee.category} className="flex items-baseline justify-between gap-3">
-                        <span className="text-[#44403C]">{fee.category}</span>
-                        <span className="font-semibold text-[#1C1917] text-right tabular-nums">
-                          {fee.amount}
-                        </span>
-                      </li>
-                    ))}
-                  </ul>
-                  {vacancy.feeNote && (
-                    <p className="mt-3 pt-2.5 border-t border-[#EFECE6] text-xs text-[#57534E] leading-relaxed">
-                      {vacancy.feeNote}
-                    </p>
-                  )}
-                </div>
-              </div>
-            </section>
+          {/* ORANGE-RED BAR: Total Post */}
+          <section className="border-b border-[#333333]">
+            <div className="bg-[#E64A19] text-white text-center font-bold text-sm sm:text-base py-1.5 px-3">
+              Total Post
+            </div>
+            <div className="py-2.5 px-4 text-center font-display text-lg sm:text-xl font-bold text-black tabular-nums">
+              {vacancy.totalPosts} Posts
+            </div>
+          </section>
 
-            {/* Age Limit Section */}
-            <section className="border border-[#D6D0C4]">
-              <div className="bg-[#FAF8F5] px-4 py-2.5 border-b border-[#D6D0C4] text-center">
-                <h2 className="font-display text-base font-bold text-[#1E3A5F]">
-                  Age Limit as on {vacancy.ageLimit.asOn}
-                </h2>
+          {/* NAVY BLUE BAR: Vacancy Details / Eligibility Criteria */}
+          {vacancy.eligibilitySummary && (
+            <section className="border-b border-[#333333]">
+              <div className="bg-[#000080] text-white text-center font-bold text-sm sm:text-base py-1.5 px-3">
+                {vacancy.shortTitle} : Vacancy Details
               </div>
-              <div className="p-4 sm:p-5 text-sm text-[#44403C] space-y-1.5">
-                <p className="tabular-nums">
-                  Minimum Age: <strong className="text-[#1C1917]">{vacancy.ageLimit.min} Years</strong> · Maximum Age:{' '}
-                  <strong className="text-[#1C1917]">{vacancy.ageLimit.max} Years</strong>
-                </p>
-                <p className="text-xs sm:text-sm text-[#57534E] leading-relaxed">
-                  {vacancy.ageLimit.relaxationNote}
-                </p>
-              </div>
-            </section>
-
-            {/* Vacancy & Eligibility Table */}
-            <section>
-              <div className="bg-[#FAF8F5] px-4 py-2.5 border-x border-t border-[#D6D0C4] text-center">
-                <h2 className="font-display text-base font-bold text-[#9B1C1C]">
-                  Vacancy &amp; Eligibility Details — Total: <span className="tabular-nums">{vacancy.totalPosts}</span>
-                </h2>
-              </div>
-              <div className="overflow-x-auto border border-[#D6D0C4]">
-                <table className="w-full text-left text-sm border-collapse">
+              <div className="overflow-x-auto">
+                <table className="w-full text-sm border-collapse">
                   <thead>
-                    <tr className="bg-[#FAF8F5] border-b border-[#D6D0C4] text-xs font-semibold text-[#1C1917]">
-                      <th className="py-2.5 px-4 border-r border-[#E5E0D8]">Post / Exam Name</th>
-                      <th className="py-2.5 px-4 w-32 text-right border-r border-[#E5E0D8]">Total Post</th>
-                      <th className="py-2.5 px-4">Eligibility &amp; Qualification</th>
+                    <tr className="border-b border-[#333333] bg-[#FAF8F5] text-center font-bold">
+                      <th className="py-2 px-3 w-1/3 border-r border-[#333333]">Post Name</th>
+                      <th className="py-2 px-3">Eligibility Criteria</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-[#E5E0D8]">
-                    {vacancy.vacancyDetails.map((row) => (
-                      <tr key={row.postName} className="align-top">
-                        <td className="py-3 px-4 font-medium text-[#1C1917] border-r border-[#EFECE6]">
-                          {row.postName}
-                        </td>
-                        <td className="py-3 px-4 text-right font-mono font-semibold text-[#9B1C1C] tabular-nums whitespace-nowrap border-r border-[#EFECE6]">
-                          {row.totalPosts}
-                        </td>
-                        <td className="py-3 px-4 text-[#44403C] leading-relaxed">
-                          {row.eligibility}
-                        </td>
-                      </tr>
-                    ))}
+                  <tbody>
+                    <tr>
+                      <td className="py-3 px-3 border-r border-[#333333] text-center font-semibold align-middle">
+                        {vacancy.eligibilitySummary.postLabel}
+                      </td>
+                      <td className="py-3 px-4">
+                        <ul className="list-disc pl-4 space-y-1.5 leading-relaxed">
+                          {vacancy.eligibilitySummary.bullets.map((b, i) => (
+                            <li key={i}>{b}</li>
+                          ))}
+                          {vacancy.eligibilitySummary.importantPoints && vacancy.eligibilitySummary.importantPoints.length > 0 && (
+                            <li className="list-none pt-1">
+                              <strong>Important Points :</strong>
+                              <ul className="list-disc pl-5 mt-1 space-y-1">
+                                {vacancy.eligibilitySummary.importantPoints.map((pt, i) => (
+                                  <li key={i}>{pt}</li>
+                                ))}
+                              </ul>
+                            </li>
+                          )}
+                          {vacancy.eligibilitySummary.preferencePoints && vacancy.eligibilitySummary.preferencePoints.length > 0 && (
+                            <li className="list-none pt-1">
+                              <strong>Preference Qualification (Not Mandatory) :</strong>
+                              <ul className="list-disc pl-5 mt-1 space-y-1">
+                                {vacancy.eligibilitySummary.preferencePoints.map((pt, i) => (
+                                  <li key={i}>{pt}</li>
+                                ))}
+                              </ul>
+                            </li>
+                          )}
+                        </ul>
+                      </td>
+                    </tr>
                   </tbody>
                 </table>
               </div>
             </section>
+          )}
 
-            {/* How to Apply / Download Instructions */}
-            <section className="border border-[#D6D0C4]">
-              <div className="bg-[#FAF8F5] px-4 py-2.5 border-b border-[#D6D0C4]">
-                <h2 className="font-display text-base font-bold text-[#1E3A5F]">
-                  How to Apply / Check {vacancy.shortTitle}
-                </h2>
+          {/* NAVY BLUE BAR: Post Wise Vacancy Details */}
+          <section className="border-b border-[#333333]">
+            <div className="bg-[#000080] text-white text-center font-bold text-sm sm:text-base py-1.5 px-3">
+              {vacancy.shortTitle} : Post Wise Vacancy Details
+            </div>
+            <div className="overflow-x-auto">
+              <table className="w-full text-sm border-collapse text-center">
+                <thead>
+                  <tr className="border-b border-[#333333] bg-[#FAF8F5] font-bold">
+                    <th className="py-2 px-3 border-r border-[#333333]">Post Name</th>
+                    <th className="py-2 px-3 border-r border-[#333333]">No. Of Post</th>
+                    {!vacancy.eligibilitySummary && (
+                      <th className="py-2 px-3">Eligibility</th>
+                    )}
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-[#333333]">
+                  {vacancy.vacancyDetails.map((row) => (
+                    <tr key={row.postName}>
+                      <td className="py-2.5 px-3 border-r border-[#333333] font-medium">
+                        {row.postName}
+                      </td>
+                      <td className="py-2.5 px-3 border-r border-[#333333] font-bold tabular-nums">
+                        {row.totalPosts}
+                      </td>
+                      {!vacancy.eligibilitySummary && (
+                        <td className="py-2.5 px-3 text-left">
+                          {row.eligibility}
+                        </td>
+                      )}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          {/* NAVY BLUE BAR: Physical Standard Test (PST) */}
+          {vacancy.physicalStandards && (
+            <section className="border-b border-[#333333]">
+              <div className="bg-[#000080] text-white text-center font-bold text-sm sm:text-base py-1.5 px-3">
+                {vacancy.shortTitle} : Physical Standard Test
               </div>
-              <ol className="p-4 sm:p-5 space-y-2.5 text-sm text-[#44403C] list-decimal list-inside leading-relaxed">
+              {vacancy.physicalStandards.male && (
+                <div>
+                  <div className="py-1.5 text-center font-bold text-[#006400] text-sm border-b border-[#333333]">
+                    For Male Candidates
+                  </div>
+                  <table className="w-full text-sm border-collapse text-center">
+                    <thead>
+                      <tr className="border-b border-[#333333] font-bold bg-[#FAF8F5]">
+                        <th className="py-2 px-3 border-r border-[#333333]">Category</th>
+                        <th className="py-2 px-3 border-r border-[#333333]">Height</th>
+                        <th className="py-2 px-3">Chest</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-[#333333]">
+                      {vacancy.physicalStandards.male.map((m) => (
+                        <tr key={m.category}>
+                          <td className="py-2 px-3 border-r border-[#333333] font-medium">{m.category}</td>
+                          <td className="py-2 px-3 border-r border-[#333333] tabular-nums">{m.height}</td>
+                          <td className="py-2 px-3 tabular-nums">{m.chest}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              )}
+              {vacancy.physicalStandards.female && (
+                <div className="border-t border-[#333333]">
+                  <div className="py-1.5 text-center font-bold text-[#006400] text-sm border-b border-[#333333]">
+                    For Female Candidates
+                  </div>
+                  <table className="w-full text-sm border-collapse text-center">
+                    <thead>
+                      <tr className="border-b border-[#333333] font-bold bg-[#FAF8F5]">
+                        <th className="py-2 px-3 border-r border-[#333333]">Category</th>
+                        <th className="py-2 px-3 border-r border-[#333333]">Height</th>
+                        <th className="py-2 px-3">Min. Weight</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-[#333333]">
+                      {vacancy.physicalStandards.female.map((f) => (
+                        <tr key={f.category}>
+                          <td className="py-2 px-3 border-r border-[#333333] font-medium">{f.category}</td>
+                          <td className="py-2 px-3 border-r border-[#333333] tabular-nums">{f.height}</td>
+                          <td className="py-2 px-3 tabular-nums">{f.minWeight}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              )}
+            </section>
+          )}
+
+          {/* NAVY BLUE BAR: Physical Efficiency Test (PET) */}
+          {vacancy.physicalEfficiency && (
+            <section className="border-b border-[#333333]">
+              <div className="bg-[#000080] text-white text-center font-bold text-sm sm:text-base py-1.5 px-3">
+                {vacancy.shortTitle} : Physical Efficiency Test
+              </div>
+              <table className="w-full text-sm border-collapse text-center">
+                <thead>
+                  <tr className="border-b border-[#333333] font-bold bg-[#FAF8F5]">
+                    <th className="py-2 px-3 border-r border-[#333333]">Category</th>
+                    <th className="py-2 px-3 border-r border-[#333333]">Event / Distance</th>
+                    <th className="py-2 px-3">Time / Marks</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-[#333333]">
+                  {vacancy.physicalEfficiency.map((p) => (
+                    <tr key={p.category}>
+                      <td className="py-2 px-3 border-r border-[#333333] font-medium">{p.category}</td>
+                      <td className="py-2 px-3 border-r border-[#333333]">{p.raceDistance}</td>
+                      <td className="py-2 px-3 tabular-nums font-medium">{p.timeDuration}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </section>
+          )}
+
+          {/* NAVY BLUE BAR: Mode of Selection */}
+          {vacancy.selectionMode && vacancy.selectionMode.length > 0 && (
+            <section className="border-b border-[#333333]">
+              <div className="bg-[#000080] text-white text-center font-bold text-sm sm:text-base py-1.5 px-3">
+                {vacancy.shortTitle} : Mode of Selection
+              </div>
+              <div className="p-3 sm:px-5 sm:py-3.5 text-sm">
+                <ul className="list-disc pl-5 space-y-1 font-semibold">
+                  {vacancy.selectionMode.map((stage) => (
+                    <li key={stage}>{stage}</li>
+                  ))}
+                </ul>
+              </div>
+            </section>
+          )}
+
+          {/* NAVY BLUE BAR: How to Apply */}
+          <section className="border-b border-[#333333]">
+            <div className="bg-[#000080] text-white text-center font-bold text-sm sm:text-base py-1.5 px-3">
+              How to Apply / Check {vacancy.shortTitle}
+            </div>
+            <div className="p-3 sm:px-5 sm:py-3.5 text-sm">
+              <ul className="list-disc pl-5 space-y-1.5 leading-relaxed">
                 {vacancy.howToApply.map((step, idx) => (
                   <li key={idx}>{step}</li>
                 ))}
-              </ol>
-            </section>
+              </ul>
+            </div>
+          </section>
 
-            {/* Classic Sarkari Result "Some Useful Important Links" Table */}
-            <section>
-              <div className="bg-[#1E3A5F] text-white px-4 py-3 text-center">
-                <h2 className="font-display text-base sm:text-lg font-bold">
-                  Some Useful Important Links
-                </h2>
+          {/* Join WhatsApp / Telegram 2-Column Channel Table */}
+          <section className="border-b border-[#333333]">
+            <div className="grid grid-cols-2 border-b border-[#333333] text-center font-bold text-sm">
+              <div className="py-2.5 px-3 text-[#D32F2F] border-r border-[#333333]">
+                Join Our WhatsApp Channel
               </div>
-              <div className="border-x border-b border-[#D6D0C4] divide-y divide-[#D6D0C4]">
-                {vacancy.importantLinks.map((link) => (
-                  <div
-                    key={link.label}
-                    className="grid grid-cols-1 sm:grid-cols-2 items-center bg-white hover:bg-[#FAF8F5] transition-colors"
-                  >
-                    <div className="px-4 py-3 text-sm font-semibold text-[#9B1C1C] sm:border-r border-[#D6D0C4] text-center sm:text-left">
-                      {link.label}
-                    </div>
-                    <div className="px-4 py-3 flex justify-center">
-                      <a
-                        href={link.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 text-sm font-bold text-[#1E3A5F] hover:text-[#9B1C1C] hover:underline"
-                      >
-                        <span>{link.actionLabel}</span>
-                        <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
-                      </a>
-                    </div>
+              <div className="py-2.5 px-3">
+                <a
+                  href="https://whatsapp.com"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-[#0000CC] hover:underline"
+                >
+                  Follow Now
+                </a>
+              </div>
+            </div>
+            <div className="grid grid-cols-2 text-center font-bold text-sm">
+              <div className="py-2.5 px-3 text-[#D32F2F] border-r border-[#333333]">
+                Join Our Telegram Channel
+              </div>
+              <div className="py-2.5 px-3">
+                <a
+                  href="https://telegram.org"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-[#0000CC] hover:underline"
+                >
+                  Follow Now
+                </a>
+              </div>
+            </div>
+          </section>
+
+          {/* SOME USEFUL IMPORTANT LINKS (Yellow Table) */}
+          <section className="border-b border-[#333333]">
+            <div className="py-2 px-3 text-center font-bold text-sm sm:text-base text-[#D32F2F] border-b border-[#333333]">
+              SOME USEFUL IMPORTANT LINKS
+            </div>
+            <div className="divide-y divide-[#333333] bg-[#FFF59D]">
+              {vacancy.importantLinks.map((link) => (
+                <div key={link.label} className="grid grid-cols-2 text-center font-bold text-sm items-center">
+                  <div className="py-3 px-3 border-r border-[#333333] text-black">
+                    {link.label}
                   </div>
+                  <div className="py-3 px-3">
+                    <a
+                      href={link.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-[#0000CC] hover:text-[#9B1C1C] hover:underline"
+                    >
+                      {link.actionLabel}
+                    </a>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </section>
+
+          {/* NAVY BLUE BAR: Important Question (FAQs) */}
+          <section className="border-b border-[#333333]">
+            <div className="bg-[#000080] text-white text-center font-bold text-sm sm:text-base py-1.5 px-3">
+              {vacancy.shortTitle} : Important Question
+            </div>
+            <div className="p-3 sm:px-5 sm:py-3.5 text-sm">
+              <ul className="list-disc pl-5 space-y-2.5">
+                {displayFaqs.map((faq, idx) => (
+                  <li key={idx} className="space-y-1">
+                    <div>
+                      <strong>Question:</strong> {faq.question}
+                    </div>
+                    <div className="text-[#222]">
+                      <strong>Answer:</strong> {faq.answer}
+                    </div>
+                  </li>
                 ))}
-              </div>
-            </section>
-
-            {/* Exam FAQs */}
-            <section className="border border-[#D6D0C4]">
-              <div className="bg-[#FAF8F5] px-4 py-2.5 border-b border-[#D6D0C4]">
-                <h2 className="font-display text-base font-bold text-[#1C1917]">
-                  Frequently Asked Questions (FAQs)
-                </h2>
-              </div>
-              <div className="p-4 sm:p-5 space-y-4 text-sm">
-                <div>
-                  <h3 className="font-semibold text-[#1C1917]">
-                    1. What is the last date / status for {vacancy.shortTitle}?
-                  </h3>
-                  <p className="text-[#57534E] mt-1 tabular-nums">
-                    The important date / current status for {vacancy.shortTitle} is <strong>{vacancy.lastDate}</strong> (updated {vacancy.postDate}).
-                  </p>
-                </div>
-                <div>
-                  <h3 className="font-semibold text-[#1C1917]">
-                    2. What is the required qualification for this recruitment?
-                  </h3>
-                  <p className="text-[#57534E] mt-1">
-                    Minimum qualification category is <strong>{vacancy.qualification}</strong>. Check the post-wise eligibility table above for full details.
-                  </p>
-                </div>
-                <div>
-                  <h3 className="font-semibold text-[#1C1917]">
-                    3. Which board conducts {vacancy.shortTitle}?
-                  </h3>
-                  <p className="text-[#57534E] mt-1">
-                    This notice is issued under <strong>{vacancy.department}</strong> (Advertisement No. {vacancy.advtNo}).
-                  </p>
-                </div>
-              </div>
-            </section>
-
-            <div className="pt-2">
-              <button
-                type="button"
-                onClick={onBack}
-                className="inline-flex items-center gap-2 px-4 py-2.5 text-sm font-semibold text-[#1C1917] bg-[#FAF8F5] hover:bg-[#EFECE6] border border-[#D6D0C4] rounded-lg transition-colors cursor-pointer"
-              >
-                <ArrowLeft className="w-4 h-4" aria-hidden="true" />
-                <span>Back to All Rajasthan Vacancies</span>
-              </button>
+              </ul>
             </div>
-          </article>
+          </section>
 
-          {/* Right Sidebar: Quick Summary & Related Posts */}
-          <aside className="lg:col-span-4 space-y-5 lg:sticky lg:top-20">
-            <div className="border border-[#D6D0C4] bg-[#FAF8F5]">
-              <div className="bg-[#1C1917] text-white px-4 py-2.5">
-                <h2 className="font-display text-sm font-bold">
-                  Post Quick Overview
-                </h2>
-              </div>
-              <dl className="divide-y divide-[#E5E0D8] text-xs sm:text-sm bg-white">
-                <div className="px-4 py-2.5 flex justify-between gap-3">
-                  <dt className="text-[#57534E]">Board / Dept</dt>
-                  <dd className="font-semibold text-[#1C1917] text-right">{vacancy.department}</dd>
-                </div>
-                <div className="px-4 py-2.5 flex justify-between gap-3">
-                  <dt className="text-[#57534E]">Total Posts</dt>
-                  <dd className="font-semibold text-[#9B1C1C] tabular-nums text-right">{vacancy.totalPosts}</dd>
-                </div>
-                <div className="px-4 py-2.5 flex justify-between gap-3">
-                  <dt className="text-[#57534E]">Qualification</dt>
-                  <dd className="font-semibold text-[#1C1917] text-right">{vacancy.qualification}</dd>
-                </div>
-                <div className="px-4 py-2.5 flex justify-between gap-3">
-                  <dt className="text-[#57534E]">Last Date / Status</dt>
-                  <dd className="font-semibold text-[#9B1C1C] tabular-nums text-right">{vacancy.lastDate}</dd>
-                </div>
-              </dl>
+          {/* Branded Summary Strip */}
+          <section className="border-b border-[#333333] text-center">
+            <div className="bg-black text-[#FFFF00] font-bold text-sm sm:text-base py-2 px-3">
+              {vacancy.shortTitle} · Total Posts: {vacancy.totalPosts}
             </div>
+            <div className="bg-[#9B1C1C] text-white font-bold text-xs sm:text-sm py-2 px-3">
+              RajasthanVacancy.Online — Official Portal For Rajasthan Govt Jobs, Admit Cards &amp; Results
+            </div>
+          </section>
 
-            {relatedVacancies.length > 0 && (
-              <div className="border border-[#D6D0C4] bg-white">
-                <div className="bg-[#1E3A5F] text-white px-4 py-2.5">
-                  <h2 className="font-display text-sm font-bold">
-                    Related {vacancy.department} Posts
-                  </h2>
-                </div>
-                <ul className="divide-y divide-[#EFECE6]">
-                  {relatedVacancies.map((rel) => (
-                    <li key={rel.id}>
+          {/* Dual Column Footer Table: Latest Posts | Related Posts */}
+          <section>
+            <div className="grid grid-cols-1 sm:grid-cols-2 divide-y sm:divide-y-0 sm:divide-x divide-[#333333]">
+              <div className="p-3 sm:p-4 text-center">
+                <h3 className="font-display text-base font-bold text-[#1C1917] mb-2.5 pb-1.5 border-b border-[#E5E0D8]">
+                  Latest Posts
+                </h3>
+                <ul className="space-y-2 text-xs sm:text-sm">
+                  {bottomLatest.map((item) => (
+                    <li key={item.id}>
                       <button
                         type="button"
-                        onClick={() => onOpenVacancy(rel.id)}
-                        className="w-full text-left px-4 py-3 hover:bg-[#FAF8F5] text-xs sm:text-sm font-medium text-[#1E3A5F] hover:text-[#9B1C1C] hover:underline leading-snug cursor-pointer"
+                        onClick={() => onOpenVacancy(item.id)}
+                        className="text-[#0000CC] hover:text-[#9B1C1C] hover:underline font-medium cursor-pointer"
                       >
-                        {rel.title}
+                        {item.title}
                       </button>
                     </li>
                   ))}
                 </ul>
               </div>
-            )}
-          </aside>
+              <div className="p-3 sm:p-4 text-center">
+                <h3 className="font-display text-base font-bold text-[#1C1917] mb-2.5 pb-1.5 border-b border-[#E5E0D8]">
+                  Related Posts
+                </h3>
+                <ul className="space-y-2 text-xs sm:text-sm">
+                  {bottomRelated.map((item) => (
+                    <li key={item.id}>
+                      <button
+                        type="button"
+                        onClick={() => onOpenVacancy(item.id)}
+                        className="text-[#0000CC] hover:text-[#9B1C1C] hover:underline font-medium cursor-pointer"
+                      >
+                        {item.title}
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          </section>
+        </article>
+
+        {/* Bottom Portal Social Buttons + Disclaimer */}
+        <div className="mt-6 text-center space-y-4">
+          <div className="flex flex-wrap justify-center gap-3">
+            <a
+              href="https://whatsapp.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 px-4 py-2 rounded bg-[#25D366] text-white font-bold text-xs sm:text-sm hover:opacity-90"
+            >
+              <MessageCircle className="w-4 h-4 fill-current" />
+              <span>WhatsApp</span>
+            </a>
+            <a
+              href="https://telegram.org"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 px-4 py-2 rounded bg-[#0088cc] text-white font-bold text-xs sm:text-sm hover:opacity-90"
+            >
+              <Send className="w-4 h-4 fill-current" />
+              <span>Telegram</span>
+            </a>
+          </div>
+
+          <p className="text-xs text-[#57534E] max-w-[850px] mx-auto leading-relaxed">
+            <strong>Disclaimer:</strong> Information Regarding Any Exam Form, Results/Marks, Answer Key Published On RajasthanVacancy.Online Are Provided For Immediate Reference Of Examinees. Candidates Must Verify All Details On Official Government Portals (RPSC / RSSB / SSO Rajasthan).
+          </p>
         </div>
       </main>
     </div>
