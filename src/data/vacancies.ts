@@ -3,6 +3,90 @@ import { VacancyRecord } from '../types/vacancy';
 export const VACANCIES: VacancyRecord[] = [
   // ==================== 8 FEATURED + LATEST JOBS ====================
   {
+    id: 'rajasthan-anganwadi-recruitment-2026',
+    title: 'Rajasthan Anganwadi Recruitment 2026 Online Form for 10th & 12th Pass (Worker, Helper & Supervisor Posts) – राजस्थान आंगनवाड़ी भर्ती 2026',
+    shortTitle: 'Rajasthan Anganwadi 2026 (10th/12th Pass)',
+    featuredSubtitle: '3,500+ Posts · Anganwadi & Helper',
+    featuredColor: '#1E3A5F',
+    isFeatured: true,
+    isNew: true,
+    category: 'jobs',
+    department: 'State Govt',
+    qualification: '10th Pass',
+    postDate: 'December 9, 2026 04:25 PM',
+    lastDate: '15 January 2027',
+    totalPosts: '3,500+',
+    advtNo: 'WCD/Anganwadi/2026/02',
+    shortInfo:
+      'Women and Child Development Department (WCD), Rajasthan has released official notification for Rajasthan Anganwadi Recruitment 2026. Applications are invited from eligible female candidates for Anganwadi Worker, Mini Anganwadi Worker, Anganwadi Helper, and Supervisor positions across various districts of Rajasthan. Minimum qualification is 10th / 12th Pass.',
+    importantDates: [
+      { label: 'Online Apply Start Date', value: '10 December 2026' },
+      { label: 'Online Apply Last Date', value: '15 January 2027', highlight: true },
+      { label: 'Document Verification / Merit Date', value: 'February 2027', yellowHighlight: true },
+    ],
+    applicationFee: [
+      { category: 'For General / OBC / Creamy Layer', amount: '₹ 100/-' },
+      { category: 'For SC / ST / EWS / PwD / Female', amount: 'Free (₹ 0/-)' },
+    ],
+    paymentModes: ['Net Banking', 'Debit Card', 'Credit Card', 'UPI', 'E-Mitra Portal'],
+    feeNote: 'No application fee for female candidates belonging to SC, ST, EWS and reserved categories.',
+    ageLimit: {
+      min: 18,
+      max: 35,
+      asOn: '01 January 2027',
+      relaxationNote: 'Upper age relaxation up to 40-45 years for widows, divorced women and reserved categories as per WCD Rajasthan rules.',
+    },
+    eligibilitySummary: {
+      postLabel: 'Rajasthan Anganwadi Worker, Helper & Supervisor',
+      bullets: [
+        'Anganwadi Worker / Mini Worker: 10th Pass (Secondary) from any recognized board in India.',
+        'Anganwadi Helper: 8th or 10th Pass as per district norms.',
+        'Supervisor / Coordinator: Graduation Degree with experience in women & child welfare.',
+        'Applicant must be a local resident (Gram Panchayat / Ward) of the respective project area.',
+      ],
+      importantPoints: [
+        'Only female candidates are eligible for Anganwadi Worker, Helper, and Sahayika posts.',
+        'Local Gram Panchayat / Urban Ward residency proof (Jan Aadhaar / Domicile) is mandatory.',
+      ],
+    },
+    vacancyDetails: [
+      { postName: 'Anganwadi Worker (कार्यकर्ता)', totalPosts: '1,240+', eligibility: '10th / 12th Pass + Local Domicile' },
+      { postName: 'Mini Anganwadi Worker', totalPosts: '480+', eligibility: '10th Pass + Local Resident' },
+      { postName: 'Anganwadi Helper / Sahayika (सहायिका)', totalPosts: '1,810+', eligibility: '8th / 10th Pass' },
+    ],
+    selectionMode: [
+      'District-wise Merit List based on Academic Qualifications (10th & 12th percentage)',
+      'Document Verification & Local Resident Verification',
+      'Medical Examination',
+    ],
+    howToApply: [
+      'Eligible female candidates can apply online through Rajasthan SSO Portal (sso.rajasthan.gov.in) or via District Women and Child Development (WCD) office / E-Mitra.',
+      'Upload 10th/12th marksheet, Jan Aadhaar card, local resident domicile certificate, caste certificate, and passport size photo.',
+      'Submit the district-wise application form before 15 January 2027 and keep a printout.',
+    ],
+    importantLinks: [
+      { label: 'Apply Online (SSO Portal / WCD)', actionLabel: 'Click Here', url: 'https://sso.rajasthan.gov.in', kind: 'apply' },
+      { label: 'WCD Rajasthan Official Website', actionLabel: 'Click Here', url: 'https://wcd.rajasthan.gov.in', kind: 'official' },
+      { label: 'Download Anganwadi Notification PDF', actionLabel: 'Click Here', url: 'https://wcd.rajasthan.gov.in/recruitment', kind: 'notification' },
+    ],
+    faqs: [
+      {
+        question: 'राजस्थान आंगनवाड़ी भर्ती 2026 के लिए क्या योग्यता चाहिए?',
+        answer: 'सहायिका के लिए 8वीं/10वीं पास तथा कार्यकर्ता और मिनी वर्कर के लिए 10वीं या 12वीं पास होना अनिवार्य है।',
+      },
+      (
+        {
+          question: 'क्या इस भर्ती में पुरुष आवेदन कर सकते हैं?',
+          answer: 'नहीं, आंगनवाड़ी कार्यकर्ता, सहायिका और मिनी वर्कर के पद केवल महिला अभ्यर्थियों के लिए आरक्षित हैं।',
+        }
+      ),
+      {
+        question: 'आवेदन करने की अंतिम तिथि क्या है?',
+        answer: 'ऑनलाइन आवेदन 15 जनवरी 2027 तक स्वीकार किए जाएंगे।',
+      },
+    ],
+  },
+  {
     id: 'rssb-sanganak-recruitment-2026',
     title: 'RSSB Rajasthan Sanganak (Computor) Recruitment 2026 Online Form (475 Posts) – राजस्थान संगणक भर्ती 2026',
     shortTitle: 'Rajasthan Sanganak 2026 (475 Posts)',

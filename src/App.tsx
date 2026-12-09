@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { lazy, Suspense, useEffect, useMemo, useState } from 'react';
 import { VACANCIES } from './data/vacancies';
 import { VacancyCategory } from './types/vacancy';
 import { POLICY_NAV_ITEMS, PolicyPageId } from './types/policy';
@@ -8,12 +8,20 @@ import { FeaturedGrid } from './components/FeaturedGrid';
 import { DirectoryColumns } from './components/DirectoryColumns';
 import { YojanaSection } from './components/YojanaSection';
 import { HomeFaqSection } from './components/HomeFaqSection';
-import { VacancyDetailView } from './components/VacancyDetailView';
-import { PolicyPageView } from './components/PolicyPageView';
-import { NotificationPrompt, NotifyStatus } from './components/NotificationPrompt';
+import type { NotifyStatus } from './components/NotificationPrompt';
 import { AdSenseUnit } from './components/AdSenseUnit';
 import { Footer } from './components/Footer';
 import { applyHomeSeo, applyPolicySeo, applyVacancySeo } from './utils/seo';
+
+const VacancyDetailView = lazy(() =>
+  import('./components/VacancyDetailView').then((m) => ({ default: m.VacancyDetailView }))
+);
+const PolicyPageView = lazy(() =>
+  import('./components/PolicyPageView').then((m) => ({ default: m.PolicyPageView }))
+);
+const NotificationPrompt = lazy(() =>
+  import('./components/NotificationPrompt').then((m) => ({ default: m.NotificationPrompt }))
+);
 
 const NOTIFY_STORAGE_KEY = 'rajasthan_vacancy_notify_status_v1';
 
@@ -82,10 +90,14 @@ export default function App() {
   const [route, setRoute] = useState<ActiveRoute>(readInitialRoute);
   const [activeSection, setActiveSection] = useState<VacancyCategory | 'all'>(readInitialSection);
   const [notifyStatus, setNotifyStatus] = useState<NotifyStatus>(readInitialNotifyStatus);
-  const [notifyPromptOpen, setNotifyPromptOpen] = useState<boolean>(
-    () => readInitialNotifyStatus() === 'unset'
-  );
+  const [notifyPromptOpen, setNotifyPromptOpen] = useState<boolean>(false);
   const [notifyToast, setNotifyToast] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (notifyStatus !== 'unset') return;
+    const timer = window.setTimeout(() => setNotifyPromptOpen(true), 8000);
+    return () => window.clearTimeout(timer);
+  }, [notifyStatus]);
 
   useEffect(() => {
     const syncFromUrl = () => {
@@ -241,20 +253,36 @@ export default function App() {
 
       {route.kind === 'vacancy' && selectedVacancy ? (
         <div className="flex-1">
-          <VacancyDetailView
-            vacancy={selectedVacancy}
-            relatedVacancies={relatedVacancies}
-            latestVacancies={VACANCIES}
-            onOpenVacancy={openVacancy}
-          />
+          <Suspense
+            fallback={
+              <div className="max-w-[1000px] mx-auto px-4 py-10 text-center text-sm text-[#57534E]">
+                Loading details...
+              </div>
+            }
+          >
+            <VacancyDetailView
+              vacancy={selectedVacancy}
+              relatedVacancies={relatedVacancies}
+              latestVacancies={VACANCIES}
+              onOpenVacancy={openVacancy}
+            />
+          </Suspense>
         </div>
       ) : route.kind === 'policy' ? (
         <div className="flex-1">
-          <PolicyPageView
-            pageId={route.pageId}
-            onSelectPage={openPolicy}
-            onBack={goHome}
-          />
+          <Suspense
+            fallback={
+              <div className="max-w-[1000px] mx-auto px-4 py-10 text-center text-sm text-[#57534E]">
+                Loading page...
+              </div>
+            }
+          >
+            <PolicyPageView
+              pageId={route.pageId}
+              onSelectPage={openPolicy}
+              onBack={goHome}
+            />
+          </Suspense>
         </div>
       ) : (
         <main id="top" className="flex-1">
@@ -308,15 +336,19 @@ export default function App() {
 
       <Footer onOpenPolicy={openPolicy} />
 
-      <NotificationPrompt
-        open={notifyPromptOpen}
-        status={notifyStatus}
-        latestVacancy={VACANCIES[0]}
-        onAllow={handleAllowNotifications}
-        onDeny={handleDenyNotifications}
-        onUnsubscribe={handleUnsubscribeNotifications}
-        onClose={() => setNotifyPromptOpen(false)}
-      />
+      {notifyPromptOpen && (
+        <Suspense fallback={null}>
+          <NotificationPrompt
+            open={notifyPromptOpen}
+            status={notifyStatus}
+            latestVacancy={VACANCIES[0]}
+            onAllow={handleAllowNotifications}
+            onDeny={handleDenyNotifications}
+            onUnsubscribe={handleUnsubscribeNotifications}
+            onClose={() => setNotifyPromptOpen(false)}
+          />
+        </Suspense>
+      )}
 
       {notifyToast && (
         <div

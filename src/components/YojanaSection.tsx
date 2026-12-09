@@ -41,6 +41,7 @@ function BlogThumbnail({
       height={img.height}
       loading="lazy"
       decoding="async"
+      fetchPriority="low"
       referrerPolicy="no-referrer"
       onError={() => setFailed(true)}
       className={`w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-300 ${className}`}
@@ -102,7 +103,7 @@ export function YojanaSection({
     <section
       aria-labelledby="yojana-heading"
       lang="hi"
-      className={`max-w-[1400px] mx-auto px-2.5 sm:px-4 ${fullView ? 'pt-4 pb-10' : 'pb-6'}`}
+      className={`max-w-[1400px] mx-auto px-2.5 sm:px-4 ${fullView ? 'pt-4 pb-10' : 'pb-6 cv-auto'}`}
     >
       <div className="bg-white border border-[#D6D0C4] rounded-lg overflow-hidden">
         {/* Editorial Masthead Bar */}

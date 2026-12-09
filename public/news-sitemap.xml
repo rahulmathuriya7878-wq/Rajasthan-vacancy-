@@ -2,6 +2,28 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
   <url>
+    <loc>https://rajasthanvacancy.online/?vacancy=rajasthan-anganwadi-recruitment-2026</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Rajasthan Vacancy</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-09T16:25:00Z</news:publication_date>
+      <news:title>Rajasthan Anganwadi Recruitment 2026 Online Form for 10th &amp; 12th Pass (3,500+ Posts)</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://rajasthanvacancy.online/?vacancy=rssb-sanganak-recruitment-2026</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Rajasthan Vacancy</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-09T10:05:00Z</news:publication_date>
+      <news:title>RSSB Rajasthan Sanganak (Computor) Recruitment 2026 Online Form (475 Posts)</news:title>
+    </news:news>
+  </url>
+  <url>
     <loc>https://rajasthanvacancy.online/?vacancy=rajasthan-police-si-2027</loc>
     <news:news>
       <news:publication>

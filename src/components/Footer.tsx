@@ -20,7 +20,7 @@ const BOARD_LINKS = [
 
 export function Footer({ onOpenPolicy }: FooterProps) {
   return (
-    <footer className="bg-white border-t-2 border-[#D2691E] mt-8">
+    <footer className="bg-white border-t-2 border-[#D2691E] mt-8 cv-auto">
       <div className="max-w-[1400px] mx-auto px-3 sm:px-6 py-7 space-y-6">
         {/* Short About Rajasthan Vacancy Block (Above Quick Links) */}
         <div lang="hi" className="pb-5 border-b border-[#E5E0D8] space-y-3">

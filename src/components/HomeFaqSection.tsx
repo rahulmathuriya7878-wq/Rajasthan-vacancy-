@@ -30,7 +30,7 @@ export function HomeFaqSection() {
   return (
     <section
       aria-labelledby="home-faq-heading"
-      className="max-w-[1400px] mx-auto px-2 sm:px-4 pb-6"
+      className="max-w-[1400px] mx-auto px-2 sm:px-4 pb-6 cv-auto"
     >
       <div className="bg-white border-2 border-[#D2691E]">
         <div className="bg-[#AB183D] text-white px-4 py-2.5 text-center">

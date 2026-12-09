@@ -30,9 +30,15 @@
   }
 }
 
+.cv-auto {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 420px;
+}
+
 .ticker-track {
   display: flex;
   width: max-content;
+  will-change: transform;
   animation: ticker-scroll 85s linear infinite;
 }
 
