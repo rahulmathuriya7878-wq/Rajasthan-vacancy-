@@ -35,8 +35,12 @@ export function Navbar({
   onOpenNotifyPrompt,
 }: NavbarProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [searchOpen, setSearchOpen] = useState(false);
-  const [searchQuery, setSearchQuery] = useState('');
+  const [searchOpen, setSearchOpen] = useState<boolean>(() =>
+    Boolean(new URLSearchParams(window.location.search).get('q')?.trim())
+  );
+  const [searchQuery, setSearchQuery] = useState<string>(
+    () => new URLSearchParams(window.location.search).get('q')?.trim() || ''
+  );
 
   const handleNavClick = (id: NavSectionId) => {
     onSelectSection(id);

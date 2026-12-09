@@ -130,6 +130,8 @@ export function applyHomeSeo(
   vacancies: VacancyRecord[]
 ) {
   const baseUrl = `${window.location.origin}${window.location.pathname}`;
+  const canonicalUrl =
+    activeSection === 'all' ? baseUrl : `${baseUrl}?category=${encodeURIComponent(activeSection)}`;
   const meta =
     activeSection === 'all'
       ? { title: DEFAULT_TITLE, description: DEFAULT_DESCRIPTION }
@@ -140,11 +142,11 @@ export function applyHomeSeo(
   setMetaTag('property', 'og:type', 'website');
   setMetaTag('property', 'og:title', meta.title);
   setMetaTag('property', 'og:description', meta.description);
-  setMetaTag('property', 'og:url', baseUrl);
+  setMetaTag('property', 'og:url', canonicalUrl);
   setMetaTag('property', 'og:site_name', SITE_NAME);
   setMetaTag('name', 'twitter:title', meta.title);
   setMetaTag('name', 'twitter:description', meta.description);
-  setCanonical(baseUrl);
+  setCanonical(canonicalUrl);
 
   const visibleList =
     activeSection === 'all'
@@ -177,7 +179,7 @@ export function applyHomeSeo(
           '@type': 'ListItem',
           position: idx + 1,
           name: v.title,
-          url: `${baseUrl}#vacancy=${v.id}`,
+          url: `${baseUrl}?vacancy=${v.id}`,
         })),
       },
       ...(activeSection === 'all'
@@ -201,7 +203,7 @@ export function applyHomeSeo(
 
 export function applyVacancySeo(vacancy: VacancyRecord) {
   const baseUrl = `${window.location.origin}${window.location.pathname}`;
-  const canonicalUrl = `${baseUrl}#vacancy=${vacancy.id}`;
+  const canonicalUrl = `${baseUrl}?vacancy=${vacancy.id}`;
   const title = `${vacancy.shortTitle} (${vacancy.totalPosts}) | ${SITE_NAME}`;
   const description = clampDescription(vacancy.shortInfo);
 
@@ -280,7 +282,12 @@ export function applyVacancySeo(vacancy: VacancyRecord) {
         '@type': 'BreadcrumbList',
         itemListElement: [
           { '@type': 'ListItem', position: 1, name: 'Home', item: baseUrl },
-          { '@type': 'ListItem', position: 2, name: categoryName, item: baseUrl },
+          {
+            '@type': 'ListItem',
+            position: 2,
+            name: categoryName,
+            item: `${baseUrl}?category=${vacancy.category}`,
+          },
           { '@type': 'ListItem', position: 3, name: vacancy.shortTitle, item: canonicalUrl },
         ],
       },
@@ -301,7 +308,7 @@ export function applyVacancySeo(vacancy: VacancyRecord) {
 
 export function applyPolicySeo(pageId: PolicyPageId) {
   const baseUrl = `${window.location.origin}${window.location.pathname}`;
-  const canonicalUrl = `${baseUrl}#page=${pageId}`;
+  const canonicalUrl = `${baseUrl}?page=${pageId}`;
   const meta = POLICY_SEO[pageId];
 
   document.title = meta.title;

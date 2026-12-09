@@ -32,7 +32,7 @@ export function FeaturedGrid({ items, onOpenVacancy }: FeaturedGridProps) {
           return (
             <a
               key={item.id}
-              href={`#vacancy=${item.id}`}
+              href={`?vacancy=${item.id}`}
               onClick={(e) => {
                 e.preventDefault();
                 onOpenVacancy(item.id);

@@ -33,7 +33,27 @@ type ActiveRoute =
   | { kind: 'vacancy'; id: string }
   | { kind: 'policy'; pageId: PolicyPageId };
 
+const VALID_CATEGORIES: VacancyCategory[] = [
+  'jobs',
+  'result',
+  'admit-card',
+  'answer-key',
+  'syllabus',
+  'admission',
+  'yojana',
+];
+
 function readInitialRoute(): ActiveRoute {
+  const params = new URLSearchParams(window.location.search);
+  const queryVacancy = params.get('vacancy');
+  if (queryVacancy && VACANCIES.some((v) => v.id === queryVacancy)) {
+    return { kind: 'vacancy', id: queryVacancy };
+  }
+  const queryPage = params.get('page') as PolicyPageId | null;
+  if (queryPage && POLICY_NAV_ITEMS.some((p) => p.id === queryPage)) {
+    return { kind: 'policy', pageId: queryPage };
+  }
+
   const hash = window.location.hash;
   if (hash.startsWith('#vacancy=')) {
     const id = hash.slice('#vacancy='.length);
@@ -50,9 +70,18 @@ function readInitialRoute(): ActiveRoute {
   return { kind: 'home' };
 }
 
+function readInitialSection(): VacancyCategory | 'all' {
+  const params = new URLSearchParams(window.location.search);
+  const cat = params.get('category') as VacancyCategory | null;
+  if (cat && VALID_CATEGORIES.includes(cat)) {
+    return cat;
+  }
+  return 'all';
+}
+
 export default function App() {
   const [route, setRoute] = useState<ActiveRoute>(readInitialRoute);
-  const [activeSection, setActiveSection] = useState<VacancyCategory | 'all'>('all');
+  const [activeSection, setActiveSection] = useState<VacancyCategory | 'all'>(readInitialSection);
   const [notifyStatus, setNotifyStatus] = useState<NotifyStatus>(readInitialNotifyStatus);
   const [notifyPromptOpen, setNotifyPromptOpen] = useState<boolean>(
     () => readInitialNotifyStatus() === 'unset'
@@ -60,11 +89,16 @@ export default function App() {
   const [notifyToast, setNotifyToast] = useState<string | null>(null);
 
   useEffect(() => {
-    const handleHashChange = () => {
+    const syncFromUrl = () => {
       setRoute(readInitialRoute());
+      setActiveSection(readInitialSection());
     };
-    window.addEventListener('hashchange', handleHashChange);
-    return () => window.removeEventListener('hashchange', handleHashChange);
+    window.addEventListener('hashchange', syncFromUrl);
+    window.addEventListener('popstate', syncFromUrl);
+    return () => {
+      window.removeEventListener('hashchange', syncFromUrl);
+      window.removeEventListener('popstate', syncFromUrl);
+    };
   }, []);
 
   useEffect(() => {
@@ -125,36 +159,39 @@ export default function App() {
 
   const openVacancy = (id: string) => {
     setRoute({ kind: 'vacancy', id });
-    window.history.pushState(null, '', `#vacancy=${id}`);
+    window.history.pushState(null, '', `${window.location.pathname}?vacancy=${encodeURIComponent(id)}`);
     window.scrollTo(0, 0);
   };
 
   const openPolicy = (pageId: PolicyPageId) => {
     setRoute({ kind: 'policy', pageId });
-    window.history.pushState(null, '', `#page=${pageId}`);
+    window.history.pushState(null, '', `${window.location.pathname}?page=${encodeURIComponent(pageId)}`);
     window.scrollTo(0, 0);
   };
 
   const goHome = () => {
     setRoute({ kind: 'home' });
     setActiveSection('all');
-    window.history.pushState(null, '', window.location.pathname + window.location.search);
+    window.history.pushState(null, '', window.location.pathname);
     window.scrollTo(0, 0);
   };
 
   const handleSelectSection = (section: NavSectionId) => {
     setRoute({ kind: 'home' });
-    if (window.location.hash) {
-      window.history.pushState(null, '', window.location.pathname + window.location.search);
-    }
     if (section === 'tools') {
       setActiveSection('all');
+      window.history.pushState(null, '', window.location.pathname);
       setTimeout(() => {
         document.getElementById('tools-section')?.scrollIntoView({ behavior: 'smooth' });
       }, 60);
       return;
     }
     setActiveSection(section);
+    const nextUrl =
+      section === 'all'
+        ? window.location.pathname
+        : `${window.location.pathname}?category=${encodeURIComponent(section)}`;
+    window.history.pushState(null, '', nextUrl);
     window.scrollTo(0, 0);
   };
 
@@ -249,11 +286,16 @@ export default function App() {
             vacancies={VACANCIES}
             activeSection={activeSection}
             onOpenVacancy={openVacancy}
+            onSelectCategory={handleSelectSection}
           />
 
           {activeSection === 'all' && (
             <>
-              <YojanaSection items={yojanaItems} onOpenVacancy={openVacancy} />
+              <YojanaSection
+                items={yojanaItems}
+                onOpenVacancy={openVacancy}
+                onSelectCategory={handleSelectSection}
+              />
               <PortalTools />
               <HomeFaqSection />
               <AdSenseUnit

@@ -5,12 +5,15 @@ interface DirectoryColumnsProps {
   vacancies: VacancyRecord[];
   activeSection: VacancyCategory | 'all';
   onOpenVacancy: (id: string) => void;
+  onSelectCategory?: (category: VacancyCategory) => void;
 }
 
 interface ColumnConfig {
   category: VacancyCategory;
   title: string;
 }
+
+const MAX_HOME_POSTS = 30;
 
 const ALL_COLUMNS: ColumnConfig[] = [
   { category: 'result', title: 'Result' },
@@ -25,16 +28,19 @@ function DirectoryBox({
   config,
   items,
   onOpenVacancy,
+  onSelectCategory,
   forceExpanded,
 }: {
   config: ColumnConfig;
   items: VacancyRecord[];
   onOpenVacancy: (id: string) => void;
+  onSelectCategory?: (category: VacancyCategory) => void;
   forceExpanded: boolean;
 }) {
   const [expanded, setExpanded] = useState(false);
   const showAll = forceExpanded || expanded;
-  const visibleItems = showAll ? items : items.slice(0, 10);
+  const visibleItems = showAll ? items : items.slice(0, MAX_HOME_POSTS);
+  const hasOverflow = items.length > MAX_HOME_POSTS;
 
   return (
     <div className="bg-white border-2 border-[#D2691E] flex flex-col">
@@ -53,7 +59,7 @@ function DirectoryBox({
           {visibleItems.map((item) => (
             <li key={item.id} className="text-[#1C1917] leading-snug">
               <a
-                href={`#vacancy=${item.id}`}
+                href={`?vacancy=${item.id}`}
                 onClick={(e) => {
                   e.preventDefault();
                   onOpenVacancy(item.id);
@@ -69,14 +75,20 @@ function DirectoryBox({
         </ul>
       )}
 
-      {!forceExpanded && items.length > 10 && (
-        <div className="px-3 pb-2.5 flex justify-end">
+      {!forceExpanded && items.length > 0 && (
+        <div className="px-3 pb-2.5 pt-1 flex justify-end">
           <button
             type="button"
-            onClick={() => setExpanded((prev) => !prev)}
-            className="text-xs font-bold text-[#0000CC] hover:text-[#AB183D] underline cursor-pointer"
+            onClick={() => {
+              if (hasOverflow) {
+                setExpanded((prev) => !prev);
+              } else {
+                onSelectCategory?.(config.category);
+              }
+            }}
+            className="text-xs sm:text-sm font-bold text-[#0000CC] hover:text-[#AB183D] underline cursor-pointer"
           >
-            {expanded ? 'Show Less' : 'View More'}
+            {hasOverflow && expanded ? 'Show Less' : 'View More'}
           </button>
         </div>
       )}
@@ -88,6 +100,7 @@ export function DirectoryColumns({
   vacancies,
   activeSection,
   onOpenVacancy,
+  onSelectCategory,
 }: DirectoryColumnsProps) {
   const byCategory = (cat: VacancyCategory) =>
     vacancies.filter((v) => v.category === cat);
@@ -109,6 +122,7 @@ export function DirectoryColumns({
           config={targetConfig}
           items={items}
           onOpenVacancy={onOpenVacancy}
+          onSelectCategory={onSelectCategory}
           forceExpanded={true}
         />
       </section>
@@ -124,6 +138,7 @@ export function DirectoryColumns({
             config={col}
             items={byCategory(col.category)}
             onOpenVacancy={onOpenVacancy}
+            onSelectCategory={onSelectCategory}
             forceExpanded={false}
           />
         ))}

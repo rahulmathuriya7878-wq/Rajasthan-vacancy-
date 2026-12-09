@@ -741,8 +741,8 @@ export const VACANCIES: VacancyRecord[] = [
   // ==================== YOJANA ====================
   {
     id: 'yuva-sambal-yojana-2026',
-    title: 'Mukhyamantri Yuva Sambal Yojana (Unemployment Allowance) 2026 Online Form',
-    shortTitle: 'Yuva Sambal Allowance',
+    title: 'मुख्यमंत्री युवा संबल योजना (बेरोजगारी भत्ता) 2026 ऑनलाइन फॉर्म - Mukhyamantri Yuva Sambal Yojana',
+    shortTitle: 'मुख्यमंत्री युवा संबल योजना (बेरोजगारी भत्ता)',
     isNew: true,
     category: 'yojana',
     department: 'State Govt',
@@ -761,8 +761,8 @@ export const VACANCIES: VacancyRecord[] = [
   },
   {
     id: 'lado-protsahan-yojana-2026',
-    title: 'Rajasthan Lado Protsahan Yojana 2026 (₹1,00,000 Girl Child Savings Bond)',
-    shortTitle: 'Lado Protsahan Yojana',
+    title: 'राजस्थान लाडो प्रोत्साहन योजना 2026 (₹1,00,000 बालिका बचत बॉन्ड) - Lado Protsahan Yojana',
+    shortTitle: 'लाडो प्रोत्साहन योजना (₹1 लाख बॉन्ड)',
     isNew: true,
     category: 'yojana',
     department: 'State Govt',
@@ -781,8 +781,8 @@ export const VACANCIES: VacancyRecord[] = [
   },
   {
     id: 'kalibai-scooty-yojana-2026',
-    title: 'Kalibai Bheel Medhavi Chhatra Scooty Yojana 2026 Online Form',
-    shortTitle: 'Kalibai Scooty Yojana',
+    title: 'कालीबाई भील मेधावी छात्रा स्कूटी योजना 2026 ऑनलाइन फॉर्म - Kalibai Scooty Yojana',
+    shortTitle: 'कालीबाई मेधावी छात्रा स्कूटी योजना',
     isNew: true,
     category: 'yojana',
     department: 'Education',

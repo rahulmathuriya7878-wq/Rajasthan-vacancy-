@@ -5,22 +5,39 @@
     <link>https://rajasthanvacancy.online/</link>
     <description>Official Rajasthan Government Recruitment, Admit Card, Answer Key, Syllabus, and Sarkari Yojana portal.</description>
     <language>en-IN</language>
-    <lastBuildDate>Wed, 09 Dec 2026 00:00:00 +0530</lastBuildDate>
+    <lastBuildDate>Wed, 09 Dec 2026 09:00:00 +0530</lastBuildDate>
     <atom:link href="https://rajasthanvacancy.online/rss.xml" rel="self" type="application/rss+xml" />
-    
+    <atom:link href="https://pubsubhubbub.appspot.com/" rel="hub" />
+
     <item>
       <title>Rajasthan Police Sub Inspector Recruitment 2027 Online Form (859 Posts)</title>
-      <link>https://rajasthanvacancy.online/#vacancy=rajasthan-police-si-2027</link>
-      <guid isPermaLink="true">https://rajasthanvacancy.online/#vacancy=rajasthan-police-si-2027</guid>
-      <pubDate>Mon, 08 Dec 2026 10:00:00 +0530</pubDate>
-      <description>Rajasthan Public Service Commission (RPSC) Ajmer &amp; Police Headquarters Jaipur have released notification for 859 SI posts.</description>
+      <link>https://rajasthanvacancy.online/?vacancy=rajasthan-police-si-2027</link>
+      <guid isPermaLink="true">https://rajasthanvacancy.online/?vacancy=rajasthan-police-si-2027</guid>
+      <pubDate>Wed, 09 Dec 2026 11:10:00 +0530</pubDate>
+      <description>Rajasthan Public Service Commission (RPSC) Ajmer &amp; Police Headquarters Jaipur have released notification for 859 SI &amp; Platoon Commander posts.</description>
     </item>
-    
+
+    <item>
+      <title>RPSC RAS Prelims Result 2026 Scorecard &amp; Cutoff</title>
+      <link>https://rajasthanvacancy.online/?vacancy=rpsc-ras-pre-result-2026</link>
+      <guid isPermaLink="true">https://rajasthanvacancy.online/?vacancy=rpsc-ras-pre-result-2026</guid>
+      <pubDate>Mon, 07 Dec 2026 10:00:00 +0530</pubDate>
+      <description>RPSC RAS Prelims Result 2026 has been declared along with category-wise cut-off marks and Mains exam qualification status.</description>
+    </item>
+
+    <item>
+      <title>RSSB Pashu Parichar Admit Card 2026 Download</title>
+      <link>https://rajasthanvacancy.online/?vacancy=rssb-pashu-parichar-admit-2026</link>
+      <guid isPermaLink="true">https://rajasthanvacancy.online/?vacancy=rssb-pashu-parichar-admit-2026</guid>
+      <pubDate>Sun, 06 Dec 2026 10:00:00 +0530</pubDate>
+      <description>RSSB Animal Attendant (Pashu Parichar) Admit Card and Exam City Intimation Slip for 5,934 posts released on SSO Rajasthan.</description>
+    </item>
+
     <item>
       <title>RSSB Rajasthan Patwari Recruitment 2026 Online Form (3,705 Posts)</title>
-      <link>https://rajasthanvacancy.online/#vacancy=rssb-patwari-2026</link>
-      <guid isPermaLink="true">https://rajasthanvacancy.online/#vacancy=rssb-patwari-2026</guid>
-      <pubDate>Thu, 04 Dec 2026 10:00:00 +0530</pubDate>
+      <link>https://rajasthanvacancy.online/?vacancy=rssb-patwari-2026</link>
+      <guid isPermaLink="true">https://rajasthanvacancy.online/?vacancy=rssb-patwari-2026</guid>
+      <pubDate>Fri, 04 Dec 2026 10:30:00 +0530</pubDate>
       <description>Rajasthan Staff Selection Board released official notification for 3,705 Patwari posts across 50 revenue districts.</description>
     </item>
   </channel>

@@ -2,25 +2,36 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
   <url>
-    <loc>https://rajasthanvacancy.online/#vacancy=rajasthan-police-si-2027</loc>
+    <loc>https://rajasthanvacancy.online/?vacancy=rajasthan-police-si-2027</loc>
     <news:news>
       <news:publication>
         <news:name>Rajasthan Vacancy</news:name>
         <news:language>en</news:language>
       </news:publication>
-      <news:publication_date>2026-12-08T08:00:00Z</news:publication_date>
-      <news:title>Rajasthan Police Sub Inspector Recruitment 2027 Online Form for 859 Posts</news:title>
+      <news:publication_date>2026-12-09T08:00:00Z</news:publication_date>
+      <news:title>Rajasthan Police Sub Inspector Recruitment 2027 Online Form (859 Posts)</news:title>
     </news:news>
   </url>
   <url>
-    <loc>https://rajasthanvacancy.online/#vacancy=rssb-patwari-2026</loc>
+    <loc>https://rajasthanvacancy.online/?vacancy=rpsc-ras-pre-result-2026</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Rajasthan Vacancy</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-07T08:00:00Z</news:publication_date>
+      <news:title>RPSC RAS Prelims Result 2026 Out – Scorecard &amp; Mains Cutoff</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://rajasthanvacancy.online/?vacancy=rssb-patwari-2026</loc>
     <news:news>
       <news:publication>
         <news:name>Rajasthan Vacancy</news:name>
         <news:language>en</news:language>
       </news:publication>
       <news:publication_date>2026-12-04T08:00:00Z</news:publication_date>
-      <news:title>RSSB Rajasthan Patwari Recruitment 2026 Online Form for 3,705 Posts</news:title>
+      <news:title>RSSB Rajasthan Patwari Recruitment 2026 Online Form (3,705 Posts)</news:title>
     </news:news>
   </url>
 </urlset>
