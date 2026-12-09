@@ -289,7 +289,7 @@ export function YojanaSection({
               onClick={() => onSelectCategory('yojana')}
               className="inline-flex items-center gap-1 text-xs sm:text-sm font-bold text-[#14532D] hover:text-[#1C1917] cursor-pointer whitespace-nowrap shrink-0"
             >
-              <span>पूरा योजना ब्लॉग खोलें</span>
+              <span>सभी योजना देखें</span>
               <ArrowRight className="w-4 h-4" aria-hidden="true" />
             </button>
           </div>

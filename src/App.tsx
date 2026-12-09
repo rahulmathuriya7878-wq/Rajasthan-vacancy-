@@ -7,7 +7,6 @@ import { HeaderTicker } from './components/HeaderTicker';
 import { FeaturedGrid } from './components/FeaturedGrid';
 import { DirectoryColumns } from './components/DirectoryColumns';
 import { YojanaSection } from './components/YojanaSection';
-import { PortalTools } from './components/PortalTools';
 import { HomeFaqSection } from './components/HomeFaqSection';
 import { VacancyDetailView } from './components/VacancyDetailView';
 import { PolicyPageView } from './components/PolicyPageView';
@@ -178,14 +177,6 @@ export default function App() {
 
   const handleSelectSection = (section: NavSectionId) => {
     setRoute({ kind: 'home' });
-    if (section === 'tools') {
-      setActiveSection('all');
-      window.history.pushState(null, '', window.location.pathname);
-      setTimeout(() => {
-        document.getElementById('tools-section')?.scrollIntoView({ behavior: 'smooth' });
-      }, 60);
-      return;
-    }
     setActiveSection(section);
     const nextUrl =
       section === 'all'
@@ -304,7 +295,6 @@ export default function App() {
                 onOpenVacancy={openVacancy}
                 onSelectCategory={handleSelectSection}
               />
-              <PortalTools />
               <HomeFaqSection />
               <AdSenseUnit
                 slotId={import.meta.env.VITE_ADSENSE_SLOT_HOME_BOTTOM}

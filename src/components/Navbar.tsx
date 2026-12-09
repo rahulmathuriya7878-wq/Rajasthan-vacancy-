@@ -3,7 +3,7 @@ import { Bell, Menu, Search, X } from 'lucide-react';
 import { VacancyCategory, VacancyRecord } from '../types/vacancy';
 import { NotifyStatus } from './NotificationPrompt';
 
-export type NavSectionId = VacancyCategory | 'all' | 'tools';
+export type NavSectionId = VacancyCategory | 'all';
 
 interface NavbarProps {
   activeSection: NavSectionId;
@@ -23,7 +23,6 @@ const NAV_ITEMS: { id: NavSectionId; label: string }[] = [
   { id: 'syllabus', label: 'Syllabus' },
   { id: 'admission', label: 'Admission' },
   { id: 'yojana', label: 'Yojana' },
-  { id: 'tools', label: 'Tools' },
 ];
 
 export function Navbar({
