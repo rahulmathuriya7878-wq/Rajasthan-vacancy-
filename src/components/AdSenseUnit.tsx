@@ -15,12 +15,14 @@ interface AdSenseUnitProps {
   className?: string;
 }
 
+const DEFAULT_ADSENSE_CLIENT = 'ca-pub-3176571184961509';
+
 function getConfiguredClientId(): string {
   const raw = (import.meta.env.VITE_ADSENSE_CLIENT_ID as string | undefined)?.trim() || '';
   if (/^ca-pub-\d{10,20}$/.test(raw) && !/^ca-pub-0+$/.test(raw)) {
     return raw;
   }
-  return '';
+  return DEFAULT_ADSENSE_CLIENT;
 }
 
 function ensureAdSenseScript(clientId: string) {
@@ -33,7 +35,11 @@ function ensureAdSenseScript(clientId: string) {
     document.head.appendChild(meta);
   }
 
-  if (!document.getElementById(SCRIPT_ID)) {
+  const hasExistingScript =
+    document.getElementById(SCRIPT_ID) ||
+    document.querySelector('script[src*="pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"]');
+
+  if (!hasExistingScript) {
     const script = document.createElement('script');
     script.id = SCRIPT_ID;
     script.async = true;
