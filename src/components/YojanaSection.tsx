@@ -112,7 +112,7 @@ export function YojanaSection({
             id="yojana-heading"
             className="font-display text-lg sm:text-xl font-bold leading-snug tracking-tight"
           >
-            राजस्थान सरकारी योजना ब्लॉग
+            राजस्थान सरकारी योजना
           </h2>
         </div>
 

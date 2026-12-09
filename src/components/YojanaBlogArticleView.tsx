@@ -41,7 +41,7 @@ export function YojanaBlogArticleView({
         {/* Clean Editorial Breadcrumb & Unboxed Metadata */}
         <header className="space-y-4 pb-6 border-b border-[#E5E0D8]">
           <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs sm:text-[13px] text-[#57534E]">
-            <span className="font-semibold text-[#14532D]">राजस्थान सरकारी योजना ब्लॉग</span>
+            <span className="font-semibold text-[#14532D]">राजस्थान सरकारी योजना</span>
             <span aria-hidden="true">/</span>
             <span>{meta?.categoryLabel || 'सरकारी योजना'}</span>
             <span aria-hidden="true">·</span>
