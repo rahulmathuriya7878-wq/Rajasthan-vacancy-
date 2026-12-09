@@ -30,15 +30,18 @@ export function FeaturedGrid({ items, onOpenVacancy }: FeaturedGridProps) {
               : `${item.shortTitle} Apply Online`;
 
           return (
-            <button
+            <a
               key={item.id}
-              type="button"
-              onClick={() => onOpenVacancy(item.id)}
+              href={`#vacancy=${item.id}`}
+              onClick={(e) => {
+                e.preventDefault();
+                onOpenVacancy(item.id);
+              }}
               style={{ backgroundColor: CLASSIC_BOX_COLORS[idx % CLASSIC_BOX_COLORS.length] }}
               className="min-h-[54px] sm:min-h-[62px] px-2.5 py-2 text-center flex items-center justify-center text-white font-bold text-xs sm:text-sm leading-snug hover:opacity-90 transition-opacity cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black"
             >
               <span>{label}</span>
-            </button>
+            </a>
           );
         })}
       </div>

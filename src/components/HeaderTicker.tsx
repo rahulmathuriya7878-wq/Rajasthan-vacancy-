@@ -28,14 +28,17 @@ export function HeaderTicker({ items, onOpenVacancy }: HeaderTickerProps) {
               <div key={dup} className="flex items-center gap-4 pr-4" aria-hidden={dup === 1}>
                 {items.map((item, idx) => (
                   <span key={`${dup}-${item.id}`} className="inline-flex items-center gap-4 shrink-0">
-                    <button
-                      type="button"
+                    <a
+                      href={`#vacancy=${item.id}`}
                       tabIndex={dup === 1 ? -1 : 0}
-                      onClick={() => onOpenVacancy(item.id)}
+                      onClick={(e) => {
+                        e.preventDefault();
+                        onOpenVacancy(item.id);
+                      }}
                       className="text-xs sm:text-sm font-bold text-[#0000CC] hover:text-[#AB183D] underline whitespace-nowrap shrink-0 cursor-pointer"
                     >
                       {item.title}
-                    </button>
+                    </a>
                     {idx < items.length && (
                       <span className="text-[#1C1917] font-bold text-xs" aria-hidden="true">
                         ||

@@ -4,7 +4,11 @@ Allow: /
 User-agent: Googlebot
 Allow: /
 
+User-agent: Bingbot
+Allow: /
+
 User-agent: *
 Allow: /
 
+Sitemap: https://rajasthanvacancy.online/sitemap_index.xml
 Sitemap: https://rajasthanvacancy.online/sitemap.xml

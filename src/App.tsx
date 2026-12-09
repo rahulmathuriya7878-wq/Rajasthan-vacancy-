@@ -14,6 +14,7 @@ import { PolicyPageView } from './components/PolicyPageView';
 import { NotificationPrompt, NotifyStatus } from './components/NotificationPrompt';
 import { AdSenseUnit } from './components/AdSenseUnit';
 import { Footer } from './components/Footer';
+import { applyHomeSeo, applyPolicySeo, applyVacancySeo } from './utils/seo';
 
 const NOTIFY_STORAGE_KEY = 'rajasthan_vacancy_notify_status_v1';
 
@@ -186,6 +187,16 @@ export default function App() {
       (v) => v.id !== selectedVacancy.id && v.department === selectedVacancy.department
     ).slice(0, 4);
   }, [selectedVacancy]);
+
+  useEffect(() => {
+    if (route.kind === 'vacancy' && selectedVacancy) {
+      applyVacancySeo(selectedVacancy);
+    } else if (route.kind === 'policy') {
+      applyPolicySeo(route.pageId);
+    } else {
+      applyHomeSeo(activeSection, VACANCIES);
+    }
+  }, [route, activeSection, selectedVacancy]);
 
   return (
     <div className="min-h-screen flex flex-col bg-[#F8F7F4] text-[#1C1917]">

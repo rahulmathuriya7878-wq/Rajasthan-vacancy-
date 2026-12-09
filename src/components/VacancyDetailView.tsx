@@ -497,13 +497,16 @@ export function VacancyDetailView({
                 <ul className="space-y-2 text-xs sm:text-sm">
                   {bottomLatest.map((item) => (
                     <li key={item.id}>
-                      <button
-                        type="button"
-                        onClick={() => onOpenVacancy(item.id)}
+                      <a
+                        href={`#vacancy=${item.id}`}
+                        onClick={(e) => {
+                          e.preventDefault();
+                          onOpenVacancy(item.id);
+                        }}
                         className="text-[#0000CC] hover:text-[#9B1C1C] hover:underline font-medium cursor-pointer"
                       >
                         {item.title}
-                      </button>
+                      </a>
                     </li>
                   ))}
                 </ul>
@@ -515,13 +518,16 @@ export function VacancyDetailView({
                 <ul className="space-y-2 text-xs sm:text-sm">
                   {bottomRelated.map((item) => (
                     <li key={item.id}>
-                      <button
-                        type="button"
-                        onClick={() => onOpenVacancy(item.id)}
+                      <a
+                        href={`#vacancy=${item.id}`}
+                        onClick={(e) => {
+                          e.preventDefault();
+                          onOpenVacancy(item.id);
+                        }}
                         className="text-[#0000CC] hover:text-[#9B1C1C] hover:underline font-medium cursor-pointer"
                       >
                         {item.title}
-                      </button>
+                      </a>
                     </li>
                   ))}
                 </ul>

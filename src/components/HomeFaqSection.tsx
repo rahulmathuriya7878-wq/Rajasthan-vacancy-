@@ -1,4 +1,4 @@
-const HOME_FAQS = [
+export const HOME_FAQS = [
   {
     question: '1. What is Rajasthan Vacancy (rajasthanvacancy.online)?',
     answer:
@@ -15,9 +15,9 @@ const HOME_FAQS = [
       'Click any notification link on the home page to open its full broadsheet post, then scroll to the "SOME USEFUL IMPORTANT LINKS" yellow table for direct Apply Online, Official Notification PDF, and Official Website links.',
   },
   {
-    question: '4. Is there any charge to use the Photo Resizer or Age Calculator?',
+    question: '4. Is there any charge to use the Photo & Signature Resizer tool?',
     answer:
-      'No. All portal tools including the Photo & Signature Resizer and Recruitment Age Calculator run 100% free inside your browser without uploading your personal images to any server.',
+      'No. The Photo & Signature Resizer runs 100% free inside your browser for SSO, RPSC, and RSSB form uploads without sending your personal photos to any server.',
   },
   {
     question: '5. Are updates verified against official government websites?',

@@ -28,10 +28,13 @@ export function YojanaSection({ items, onOpenVacancy }: YojanaSectionProps) {
 
         <div className="p-3 sm:p-5 grid grid-cols-2 lg:grid-cols-3 gap-2.5 sm:gap-4">
           {items.map((scheme) => (
-            <button
+            <a
               key={scheme.id}
-              type="button"
-              onClick={() => onOpenVacancy(scheme.id)}
+              href={`#vacancy=${scheme.id}`}
+              onClick={(e) => {
+                e.preventDefault();
+                onOpenVacancy(scheme.id);
+              }}
               className="group text-left p-3 sm:p-4 bg-[#FAF8F5] hover:bg-white border border-[#E5E0D8] hover:border-[#14532D] rounded-lg transition-colors duration-150 cursor-pointer flex flex-col justify-between gap-2"
             >
               <div className="flex items-start justify-between gap-1.5">
@@ -46,7 +49,7 @@ export function YojanaSection({ items, onOpenVacancy }: YojanaSectionProps) {
               <p className="text-[11px] sm:text-xs font-medium text-[#14532D] tabular-nums">
                 {scheme.totalPosts}
               </p>
-            </button>
+            </a>
           ))}
         </div>
       </div>

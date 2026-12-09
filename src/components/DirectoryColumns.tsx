@@ -52,15 +52,18 @@ function DirectoryBox({
         <ul className="list-disc pl-6 pr-2.5 sm:pl-7 sm:pr-4 py-3 space-y-2.5 flex-1">
           {visibleItems.map((item) => (
             <li key={item.id} className="text-[#1C1917] leading-snug">
-              <button
-                type="button"
-                onClick={() => onOpenVacancy(item.id)}
-                className="text-left w-full cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#AB183D]"
+              <a
+                href={`#vacancy=${item.id}`}
+                onClick={(e) => {
+                  e.preventDefault();
+                  onOpenVacancy(item.id);
+                }}
+                className="block text-left w-full cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#AB183D]"
               >
                 <span className="text-xs sm:text-sm font-medium text-[#0000CC] hover:text-[#AB183D] underline leading-snug break-words">
                   {item.title}
                 </span>
-              </button>
+              </a>
             </li>
           ))}
         </ul>
