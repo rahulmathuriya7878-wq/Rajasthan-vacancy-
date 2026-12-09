@@ -12,6 +12,7 @@ import { HomeFaqSection } from './components/HomeFaqSection';
 import { VacancyDetailView } from './components/VacancyDetailView';
 import { PolicyPageView } from './components/PolicyPageView';
 import { NotificationPrompt, NotifyStatus } from './components/NotificationPrompt';
+import { AdSenseUnit } from './components/AdSenseUnit';
 import { Footer } from './components/Footer';
 
 const NOTIFY_STORAGE_KEY = 'rajasthan_vacancy_notify_status_v1';
@@ -223,7 +224,14 @@ export default function App() {
           </h1>
 
           {activeSection === 'all' && (
-            <FeaturedGrid items={featuredItems} onOpenVacancy={openVacancy} />
+            <>
+              <FeaturedGrid items={featuredItems} onOpenVacancy={openVacancy} />
+              <AdSenseUnit
+                slotId={import.meta.env.VITE_ADSENSE_SLOT_HOME}
+                slotName="Homepage Top Banner"
+                className="pt-4"
+              />
+            </>
           )}
 
           <DirectoryColumns
@@ -237,6 +245,11 @@ export default function App() {
               <YojanaSection items={yojanaItems} onOpenVacancy={openVacancy} />
               <PortalTools />
               <HomeFaqSection />
+              <AdSenseUnit
+                slotId={import.meta.env.VITE_ADSENSE_SLOT_HOME_BOTTOM}
+                slotName="Homepage Bottom Banner"
+                className="pt-4"
+              />
             </>
           )}
         </main>

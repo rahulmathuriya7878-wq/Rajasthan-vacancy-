@@ -3,6 +3,7 @@ import {
   Send,
 } from 'lucide-react';
 import { VacancyRecord } from '../types/vacancy';
+import { AdSenseUnit } from './AdSenseUnit';
 
 interface VacancyDetailViewProps {
   vacancy: VacancyRecord;
@@ -77,6 +78,12 @@ export function VacancyDetailView({
             </tbody>
           </table>
         </header>
+
+        <AdSenseUnit
+          slotId={import.meta.env.VITE_ADSENSE_SLOT_POST_TOP}
+          slotName="Post Header Banner"
+          className="!px-0 mb-5"
+        />
 
         {/* ==================== CLASSIC OUTER BORDER BOX ==================== */}
         <article className="border-2 border-[#333333] bg-white text-[#1C1917] shadow-sm">
@@ -545,6 +552,12 @@ export function VacancyDetailView({
               <span>Telegram</span>
             </a>
           </div>
+
+          <AdSenseUnit
+            slotId={import.meta.env.VITE_ADSENSE_SLOT_POST_BOTTOM}
+            slotName="Post Footer Banner"
+            className="!px-0"
+          />
 
           <p className="text-xs text-[#57534E] max-w-[850px] mx-auto leading-relaxed">
             <strong>Disclaimer:</strong> Information Regarding Any Exam Form, Results/Marks, Answer Key Published On RajasthanVacancy.Online Are Provided For Immediate Reference Of Examinees. Candidates Must Verify All Details On Official Government Portals (RPSC / RSSB / SSO Rajasthan).
