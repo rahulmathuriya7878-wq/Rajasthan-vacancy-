@@ -1,10 +1,13 @@
-import {
-  MessageCircle,
-  Send,
-} from 'lucide-react';
 import { VacancyRecord } from '../types/vacancy';
 import { AdSenseUnit } from './AdSenseUnit';
 import { YojanaBlogArticleView } from './YojanaBlogArticleView';
+import {
+  SocialJoinStrip,
+  TELEGRAM_CHANNEL_URL,
+  TelegramIcon,
+  WHATSAPP_CHANNEL_URL,
+  WhatsAppIcon,
+} from './SocialJoinStrip';
 
 interface VacancyDetailViewProps {
   vacancy: VacancyRecord;
@@ -407,37 +410,42 @@ export function VacancyDetailView({
             </div>
           </section>
 
-          {/* Join WhatsApp / Telegram 2-Column Channel Table */}
-          <section className="border-b border-[#333333]">
-            <div className="grid grid-cols-2 border-b border-[#333333] text-center font-bold text-sm">
-              <div className="py-2.5 px-3 text-[#D32F2F] border-r border-[#333333]">
-                Join Our WhatsApp Channel
-              </div>
-              <div className="py-2.5 px-3">
-                <a
-                  href="https://whatsapp.com"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-[#0000CC] hover:underline"
-                >
+          {/* Attractive WhatsApp & Telegram Channel Strip */}
+          <section className="border-b border-[#333333] p-3 sm:p-4 bg-[#FAF8F5]">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <a
+                href={WHATSAPP_CHANNEL_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group flex items-center justify-between gap-3 px-4 py-2.5 rounded-lg bg-gradient-to-r from-[#15803D] to-[#22C55E] text-white shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all duration-150"
+              >
+                <div className="flex items-center gap-2.5 min-w-0">
+                  <WhatsAppIcon className="w-5 h-5 shrink-0" />
+                  <span className="font-bold text-xs sm:text-sm truncate">
+                    Join Our WhatsApp Channel
+                  </span>
+                </div>
+                <span className="px-2.5 py-1 rounded bg-white text-[#14532D] font-bold text-xs whitespace-nowrap shrink-0">
                   Follow Now
-                </a>
-              </div>
-            </div>
-            <div className="grid grid-cols-2 text-center font-bold text-sm">
-              <div className="py-2.5 px-3 text-[#D32F2F] border-r border-[#333333]">
-                Join Our Telegram Channel
-              </div>
-              <div className="py-2.5 px-3">
-                <a
-                  href="https://telegram.org"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-[#0000CC] hover:underline"
-                >
-                  Follow Now
-                </a>
-              </div>
+                </span>
+              </a>
+
+              <a
+                href={TELEGRAM_CHANNEL_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group flex items-center justify-between gap-3 px-4 py-2.5 rounded-lg bg-gradient-to-r from-[#0369A1] to-[#0088CC] text-white shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all duration-150"
+              >
+                <div className="flex items-center gap-2.5 min-w-0">
+                  <TelegramIcon className="w-5 h-5 shrink-0" />
+                  <span className="font-bold text-xs sm:text-sm truncate">
+                    Join Our Telegram Channel
+                  </span>
+                </div>
+                <span className="px-2.5 py-1 rounded bg-white text-[#075985] font-bold text-xs whitespace-nowrap shrink-0">
+                  Join Now
+                </span>
+              </a>
             </div>
           </section>
 
@@ -549,26 +557,7 @@ export function VacancyDetailView({
 
         {/* Bottom Portal Social Buttons + Disclaimer */}
         <div className="mt-6 text-center space-y-4">
-          <div className="flex flex-wrap justify-center gap-3">
-            <a
-              href="https://whatsapp.com"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-4 py-2 rounded bg-[#25D366] text-white font-bold text-xs sm:text-sm hover:opacity-90"
-            >
-              <MessageCircle className="w-4 h-4 fill-current" />
-              <span>WhatsApp</span>
-            </a>
-            <a
-              href="https://telegram.org"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-4 py-2 rounded bg-[#0088cc] text-white font-bold text-xs sm:text-sm hover:opacity-90"
-            >
-              <Send className="w-4 h-4 fill-current" />
-              <span>Telegram</span>
-            </a>
-          </div>
+          <SocialJoinStrip lang="en" variant="compact" className="justify-center" />
 
           <AdSenseUnit
             slotId={import.meta.env.VITE_ADSENSE_SLOT_POST_BOTTOM}

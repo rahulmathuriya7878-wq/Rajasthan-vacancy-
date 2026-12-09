@@ -1,4 +1,5 @@
 import { POLICY_NAV_ITEMS, PolicyPageId } from '../types/policy';
+import { SocialJoinStrip } from './SocialJoinStrip';
 
 interface FooterProps {
   onOpenPolicy: (pageId: PolicyPageId) => void;
@@ -22,13 +23,16 @@ export function Footer({ onOpenPolicy }: FooterProps) {
     <footer className="bg-white border-t-2 border-[#D2691E] mt-8">
       <div className="max-w-[1400px] mx-auto px-3 sm:px-6 py-7 space-y-6">
         {/* Short About Rajasthan Vacancy Block (Above Quick Links) */}
-        <div lang="hi" className="pb-5 border-b border-[#E5E0D8] space-y-1.5">
-          <h3 className="font-display text-base sm:text-lg font-bold text-[#1C1917]">
-            Rajasthan Vacancy के बारे में
-          </h3>
-          <p className="text-xs sm:text-sm text-[#44403C] leading-relaxed max-w-[95ch]">
-            <strong>Rajasthan Vacancy (rajasthanvacancy.online)</strong> राजस्थान के अभ्यर्थियों और नागरिकों के लिए समर्पित एक विश्वसनीय सूचना पोर्टल है। यहाँ आपको राजस्थान और केंद्र सरकार की सभी नवीनतम सरकारी भर्तियाँ, एडमिट कार्ड, रिजल्ट, आंसर-की, सिलेबस और राजस्थान सरकारी योजनाओं की सटीक व ताज़ा जानकारी सबसे पहले और सरल भाषा में उपलब्ध कराई जाती है।
-          </p>
+        <div lang="hi" className="pb-5 border-b border-[#E5E0D8] space-y-3">
+          <div className="space-y-1.5">
+            <h3 className="font-display text-base sm:text-lg font-bold text-[#1C1917]">
+              Rajasthan Vacancy के बारे में
+            </h3>
+            <p className="text-xs sm:text-sm text-[#44403C] leading-relaxed max-w-[95ch]">
+              <strong>Rajasthan Vacancy (rajasthanvacancy.online)</strong> राजस्थान के अभ्यर्थियों और नागरिकों के लिए समर्पित एक विश्वसनीय सूचना पोर्टल है। यहाँ आपको राजस्थान और केंद्र सरकार की सभी नवीनतम सरकारी भर्तियाँ, एडमिट कार्ड, रिजल्ट, आंसर-की, सिलेबस और राजस्थान सरकारी योजनाओं की सटीक व ताज़ा जानकारी सबसे पहले और सरल भाषा में उपलब्ध कराई जाती है।
+            </p>
+          </div>
+          <SocialJoinStrip lang="hi" variant="compact" />
         </div>
 
         {/* Classic Sarkari Result 2-Column Footer Grid */}
@@ -47,6 +51,26 @@ export function Footer({ onOpenPolicy }: FooterProps) {
                   className="text-[#0000CC] hover:text-[#AB183D] hover:underline font-medium"
                 >
                   Rajasthan Vacancy Home
+                </a>
+              </li>
+              <li>
+                <a
+                  href="https://whatsapp.com/channel/0029VbEGx3v6mYPUlPfpXg1V"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-[#15803D] hover:text-[#AB183D] hover:underline font-semibold"
+                >
+                  Join WhatsApp Channel
+                </a>
+              </li>
+              <li>
+                <a
+                  href="https://t.me/rajasthanvacancyonline"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-[#0088cc] hover:text-[#AB183D] hover:underline font-semibold"
+                >
+                  Join Telegram Channel (@rajasthanvacancyonline)
                 </a>
               </li>
               {POLICY_NAV_ITEMS.map((item) => (

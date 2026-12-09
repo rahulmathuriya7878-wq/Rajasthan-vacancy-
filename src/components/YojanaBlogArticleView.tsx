@@ -1,8 +1,9 @@
 import { useState } from 'react';
-import { ArrowRight, BookOpen, ExternalLink, MessageCircle, Send } from 'lucide-react';
+import { ArrowRight, BookOpen, ExternalLink } from 'lucide-react';
 import { VacancyRecord } from '../types/vacancy';
 import { getDiscoverImage } from '../utils/discoverImage';
 import { AdSenseUnit } from './AdSenseUnit';
+import { SocialJoinStrip } from './SocialJoinStrip';
 
 interface YojanaBlogArticleViewProps {
   article: VacancyRecord;
@@ -353,30 +354,11 @@ export function YojanaBlogArticleView({
 
         {/* Social Share / Join Channels + Bottom Ad */}
         <div className="mt-8 pt-6 border-t border-[#E5E0D8] space-y-5">
-          <div className="flex flex-wrap items-center justify-between gap-3 bg-[#FAF8F5] border border-[#E5E0D8] rounded-md p-4">
-            <div className="text-sm text-[#1C1917] font-semibold">
-              राजस्थान सरकारी योजनाओं के नए अपडेट सीधे मोबाइल पर पाएं:
-            </div>
-            <div className="flex flex-wrap items-center gap-2.5">
-              <a
-                href="https://whatsapp.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-md bg-[#25D366] text-white font-bold text-xs sm:text-sm hover:opacity-90 whitespace-nowrap shrink-0"
-              >
-                <MessageCircle className="w-4 h-4 fill-current" aria-hidden="true" />
-                <span>WhatsApp ग्रुप</span>
-              </a>
-              <a
-                href="https://telegram.org"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-md bg-[#0088cc] text-white font-bold text-xs sm:text-sm hover:opacity-90 whitespace-nowrap shrink-0"
-              >
-                <Send className="w-4 h-4 fill-current" aria-hidden="true" />
-                <span>Telegram चैनल</span>
-              </a>
-            </div>
+          <div className="space-y-3">
+            <p className="text-sm sm:text-[15px] text-[#1C1917] font-bold">
+              राजस्थान सरकारी योजनाओं और भर्तियों के ताज़ा अपडेट सीधे मोबाइल पर पाएं:
+            </p>
+            <SocialJoinStrip lang="hi" variant="banner" />
           </div>
 
           <AdSenseUnit

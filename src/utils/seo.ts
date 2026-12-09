@@ -170,7 +170,11 @@ export function applyHomeSeo(
         '@type': 'Organization',
         name: SITE_NAME,
         url: baseUrl,
-        sameAs: ['https://rajasthanvacancy.online/'],
+        sameAs: [
+          'https://rajasthanvacancy.online/',
+          'https://t.me/rajasthanvacancyonline',
+          'https://whatsapp.com/channel/0029VbEGx3v6mYPUlPfpXg1V',
+        ],
       },
       {
         '@type': 'ItemList',
