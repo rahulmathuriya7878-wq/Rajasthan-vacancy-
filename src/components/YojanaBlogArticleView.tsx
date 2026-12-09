@@ -67,6 +67,8 @@ export function YojanaBlogArticleView({
         <PostShareBar
           title={article.title}
           vacancyId={article.id}
+          totalPosts={article.totalPosts}
+          lastDate={article.lastDate}
           lang="hi"
           className="mt-4"
         />

@@ -96,6 +96,8 @@ export function VacancyDetailView({
           <PostShareBar
             title={vacancy.title}
             vacancyId={vacancy.id}
+            totalPosts={vacancy.totalPosts}
+            lastDate={vacancy.lastDate}
             lang="en"
             className="mt-4"
           />

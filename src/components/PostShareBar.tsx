@@ -4,6 +4,8 @@ import { TelegramIcon, WhatsAppIcon } from './SocialJoinStrip';
 interface PostShareBarProps {
   title: string;
   vacancyId: string;
+  totalPosts: string;
+  lastDate: string;
   lang?: 'en' | 'hi';
   className?: string;
 }
@@ -11,6 +13,8 @@ interface PostShareBarProps {
 export function PostShareBar({
   title,
   vacancyId,
+  totalPosts,
+  lastDate,
   lang = 'en',
   className = '',
 }: PostShareBarProps) {
@@ -19,9 +23,15 @@ export function PostShareBar({
       ? `${window.location.origin}${window.location.pathname}?vacancy=${encodeURIComponent(vacancyId)}`
       : `https://rajasthanvacancy.online/?vacancy=${encodeURIComponent(vacancyId)}`;
 
-  const shareMessage = `${title}\n${shareUrl}`;
-  const whatsappShareHref = `https://api.whatsapp.com/send?text=${encodeURIComponent(shareMessage)}`;
-  const telegramShareHref = `https://t.me/share/url?url=${encodeURIComponent(shareUrl)}&text=${encodeURIComponent(title)}`;
+  const shareSummary = [
+    title,
+    `📌 पदों की संख्या / लाभ: ${totalPosts}`,
+    `📅 अंतिम तिथि: ${lastDate}`,
+  ].join('\n');
+
+  const whatsappMessage = `${shareSummary}\n🔗 ${shareUrl}`;
+  const whatsappShareHref = `https://api.whatsapp.com/send?text=${encodeURIComponent(whatsappMessage)}`;
+  const telegramShareHref = `https://t.me/share/url?url=${encodeURIComponent(shareUrl)}&text=${encodeURIComponent(shareSummary)}`;
   const canNativeShare = typeof navigator !== 'undefined' && typeof navigator.share === 'function';
 
   const handleNativeShare = async () => {
@@ -29,7 +39,7 @@ export function PostShareBar({
     try {
       await navigator.share({
         title,
-        text: title,
+        text: shareSummary,
         url: shareUrl,
       });
     } catch {
