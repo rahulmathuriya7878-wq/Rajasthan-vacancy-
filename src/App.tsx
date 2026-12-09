@@ -282,12 +282,20 @@ export default function App() {
             </>
           )}
 
-          <DirectoryColumns
-            vacancies={VACANCIES}
-            activeSection={activeSection}
-            onOpenVacancy={openVacancy}
-            onSelectCategory={handleSelectSection}
-          />
+          {activeSection === 'yojana' ? (
+            <YojanaSection
+              items={yojanaItems}
+              onOpenVacancy={openVacancy}
+              fullView={true}
+            />
+          ) : (
+            <DirectoryColumns
+              vacancies={VACANCIES}
+              activeSection={activeSection}
+              onOpenVacancy={openVacancy}
+              onSelectCategory={handleSelectSection}
+            />
+          )}
 
           {activeSection === 'all' && (
             <>

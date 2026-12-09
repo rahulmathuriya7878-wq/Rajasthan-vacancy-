@@ -39,9 +39,9 @@ const CATEGORY_SEO: Record<VacancyCategory, { title: string; description: string
       'Apply for Rajasthan Admissions, SSO OTR registration, SJED Scholarships, and Nursing/B.Ed entrance forms at Rajasthan Vacancy.',
   },
   yojana: {
-    title: 'Rajasthan Sarkari Yojana 2026 – Govt Schemes & Benefits | Rajasthan Vacancy',
+    title: 'राजस्थान सरकारी योजना ब्लॉग 2026 – पात्रता, लाभ एवं ऑनलाइन आवेदन | Rajasthan Vacancy',
     description:
-      'Explore Rajasthan Sarkari Yojana 2026 schemes including Yuva Sambal, Lado Protsahan, and Kalibai Scooty Yojana eligibility & online forms.',
+      'राजस्थान सरकारी योजना 2026 हिंदी ब्लॉग: मुख्यमंत्री युवा संबल, लाडो प्रोत्साहन, कालीबाई स्कूटी, पालनहार, MAA आयुष्मान एवं किसान सम्मान निधि की पूरी जानकारी।',
   },
 };
 

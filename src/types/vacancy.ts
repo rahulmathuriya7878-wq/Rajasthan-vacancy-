@@ -72,6 +72,26 @@ export interface VacancyFaqItem {
   answer: string;
 }
 
+export type YojanaBlogTopic = 'yuva-shiksha' | 'mahila-balika' | 'kisan-swasthya';
+
+export interface YojanaBlogMeta {
+  topic: YojanaBlogTopic;
+  categoryLabel: string;
+  hindiDate: string;
+  readTime: string;
+  author: string;
+  excerpt: string;
+  benefitSummary: string;
+  departmentHindi: string;
+  beneficiaryHindi: string;
+  applyModeHindi: string;
+  statusHindi: string;
+  introParagraphs: string[];
+  keyBenefits: string[];
+  eligibilityHindi: string[];
+  documentsRequired: string[];
+}
+
 export interface VacancyRecord {
   id: string;
   title: string;
@@ -114,4 +134,5 @@ export interface VacancyRecord {
   howToApply: string[];
   importantLinks: ImportantLinkItem[];
   faqs?: VacancyFaqItem[];
+  blogMeta?: YojanaBlogMeta;
 }

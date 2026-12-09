@@ -4,6 +4,7 @@ import {
 } from 'lucide-react';
 import { VacancyRecord } from '../types/vacancy';
 import { AdSenseUnit } from './AdSenseUnit';
+import { YojanaBlogArticleView } from './YojanaBlogArticleView';
 
 interface VacancyDetailViewProps {
   vacancy: VacancyRecord;
@@ -18,6 +19,16 @@ export function VacancyDetailView({
   latestVacancies,
   onOpenVacancy,
 }: VacancyDetailViewProps) {
+  if (vacancy.category === 'yojana') {
+    const allYojanas = latestVacancies.filter((v) => v.category === 'yojana');
+    return (
+      <YojanaBlogArticleView
+        article={vacancy}
+        allYojanaArticles={allYojanas}
+        onOpenVacancy={onOpenVacancy}
+      />
+    );
+  }
 
   const displayFaqs = vacancy.faqs && vacancy.faqs.length > 0
     ? vacancy.faqs
