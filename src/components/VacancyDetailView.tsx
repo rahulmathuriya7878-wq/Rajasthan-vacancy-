@@ -1,6 +1,7 @@
 import { VacancyRecord } from '../types/vacancy';
 import { AdSenseUnit } from './AdSenseUnit';
 import { YojanaBlogArticleView } from './YojanaBlogArticleView';
+import { PostShareBar } from './PostShareBar';
 import {
   SocialJoinStrip,
   TELEGRAM_CHANNEL_URL,
@@ -91,6 +92,13 @@ export function VacancyDetailView({
               </tr>
             </tbody>
           </table>
+
+          <PostShareBar
+            title={vacancy.title}
+            vacancyId={vacancy.id}
+            lang="en"
+            className="mt-4"
+          />
         </header>
 
         <AdSenseUnit

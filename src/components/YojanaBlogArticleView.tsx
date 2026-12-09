@@ -4,6 +4,7 @@ import { VacancyRecord } from '../types/vacancy';
 import { getDiscoverImage } from '../utils/discoverImage';
 import { AdSenseUnit } from './AdSenseUnit';
 import { SocialJoinStrip } from './SocialJoinStrip';
+import { PostShareBar } from './PostShareBar';
 
 interface YojanaBlogArticleViewProps {
   article: VacancyRecord;
@@ -62,6 +63,13 @@ export function YojanaBlogArticleView({
             <span className="tabular-nums">संदर्भ संख्या: {article.advtNo}</span>
           </div>
         </header>
+
+        <PostShareBar
+          title={article.title}
+          vacancyId={article.id}
+          lang="hi"
+          className="mt-4"
+        />
 
         {/* Hero Editorial Image */}
         <figure className="my-6">
