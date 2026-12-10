@@ -1,7 +1,95 @@
 import { VacancyRecord } from '../types/vacancy';
 
 export const VACANCIES: VacancyRecord[] = [
-  // ==================== 8 FEATURED + LATEST JOBS ====================
+  // ==================== 8 FEATURED + LATEST UPDATES ====================
+  {
+    id: 'ctet-admit-card-2026',
+    title: 'CTET Admit Card 2026 Released (December Session) Hall Ticket Download – सीटेट एडमिट कार्ड जारी',
+    shortTitle: 'CTET Admit Card 2026',
+    featuredSubtitle: 'Exam 12–13 Dec · Hall Ticket Out',
+    featuredColor: '#4C1D95',
+    isFeatured: true,
+    isNew: true,
+    category: 'admit-card',
+    department: 'Education',
+    qualification: 'B.Ed / Professional',
+    postDate: 'December 9, 2026 05:50 PM',
+    lastDate: '13 December 2026',
+    totalPosts: 'Paper I & II',
+    advtNo: 'CBSE/CTET/DEC-2026',
+    shortInfo:
+      'Central Board of Secondary Education (CBSE) has officially released the CTET Admit Card 2026 for the December session on 09 December 2026 at ctet.nic.in. Registered candidates appearing in Paper-I (Primary) and Paper-II (Elementary) offline OMR examinations scheduled on 12 & 13 December 2026 can download their hall ticket using Application Number and Date of Birth.',
+    importantDates: [
+      { label: 'Exam City Intimation Slip', value: 'Released Before Admit Card' },
+      { label: 'CTET Admit Card 2026 Released', value: '09 December 2026', highlight: true },
+      { label: 'CTET December Exam Dates', value: '12 & 13 December 2026 (Offline OMR)', yellowHighlight: true },
+      { label: 'Answer Key & Result Date', value: 'Will Be Updated After Exam' },
+    ],
+    applicationFee: [
+      { category: 'Admit Card / Hall Ticket Download', amount: 'Free (₹ 0/-)' },
+    ],
+    ageLimit: {
+      min: 18,
+      max: 99,
+      asOn: '01 December 2026',
+      relaxationNote: 'There is no upper age limit for appearing in the Central Teacher Eligibility Test (CTET).',
+    },
+    eligibilitySummary: {
+      postLabel: 'CBSE CTET December 2026 (Paper I & Paper II)',
+      bullets: [
+        'Paper-I (Class 1 to 5 Primary Teacher): 12th Pass with at least 50% marks and passed or appearing in final year of 2-year D.El.Ed / BSTC or 4-year B.El.Ed.',
+        'Paper-II (Class 6 to 8 Elementary Teacher): Graduation with D.El.Ed or Graduation (50%+) with B.Ed / 4-year Integrated B.A./B.Sc.B.Ed.',
+        'Exam Mode: Offline Pen-and-Paper (OMR Sheet) across two shifts (Paper-II & Paper-I).',
+      ],
+      importantPoints: [
+        'Carry a clear printed copy of CTET Admit Card 2026 along with original Aadhaar Card / PAN / Voter ID / Passport.',
+        'Verify your candidate name, photograph, exam centre address, reporting time, and paper medium carefully on the hall ticket.',
+      ],
+    },
+    vacancyDetails: [
+      {
+        postName: 'CTET Paper-I (Primary Stage — Class 1 to 5)',
+        totalPosts: '150 Marks / 150 Ques',
+        eligibility: '12th Pass + D.El.Ed / BSTC / B.El.Ed',
+      },
+      {
+        postName: 'CTET Paper-II (Elementary Stage — Class 6 to 8)',
+        totalPosts: '150 Marks / 150 Ques',
+        eligibility: 'Graduate + B.Ed / D.El.Ed / Integrated B.Ed',
+      },
+    ],
+    selectionMode: [
+      'Offline OMR-Based Objective Written Test (150 Questions, 150 Marks, 2 Hours 30 Minutes, No Negative Marking)',
+      'Qualifying Criteria: 60% (90/150) for General Category; 55% (82/150) for SC/ST/OBC/PwD',
+      'CTET Eligibility Certificate Valid for Lifetime via DigiLocker',
+    ],
+    howToApply: [
+      'Visit the official CTET portal ctet.nic.in and scroll to the "Candidate Activity" or "Latest News" section.',
+      'Click on "Download Admit Card: CTET Dec-2026 (Link 1 or Link 2)".',
+      'Enter your CTET Application Number, Date of Birth (or Password), and Security PIN shown on screen.',
+      'Submit the form to view your CTET Admit Card 2026, download the PDF, and take 2 clear printouts for the exam centre.',
+    ],
+    importantLinks: [
+      { label: 'Download CTET Admit Card 2026 (Official)', actionLabel: 'Click Here', url: 'https://ctet.nic.in', kind: 'admit' },
+      { label: 'CTET Admit Card Login Portal (NIC)', actionLabel: 'Click Here', url: 'https://examinationservices.nic.in', kind: 'admit' },
+      { label: 'CBSE CTET Official Website', actionLabel: 'Click Here', url: 'https://ctet.nic.in', kind: 'official' },
+    ],
+    faqs: [
+      {
+        question: 'सीटेट (CTET) दिसंबर 2026 का एडमिट कार्ड कैसे डाउनलोड करें?',
+        answer: 'अभ्यर्थी आधिकारिक वेबसाइट ctet.nic.in पर जाकर Candidate Activity में "Download Admit Card: CTET Dec-2026" लिंक पर क्लिक करें और अपना Application Number व Date of Birth दर्ज करके हॉल टिकट डाउनलोड करें।',
+      },
+      {
+        question: 'CTET December 2026 की परीक्षा किस तारीख को होगी?',
+        answer: 'CBSE द्वारा CTET दिसंबर 2026 परीक्षा का आयोजन 12 और 13 दिसंबर 2026 को ऑफलाइन (OMR आधारित) मोड में किया जाएगा।',
+      },
+      {
+        question: 'परीक्षा केंद्र पर एडमिट कार्ड के साथ क्या ले जाना अनिवार्य है?',
+        answer: 'प्रिंटेड CTET एडमिट कार्ड के साथ एक मूल फोटो पहचान पत्र (आधार कार्ड, पैन कार्ड, वोटर आईडी या पासपोर्ट) और नीला/काला बॉल पॉइंट पेन ले जाना अनिवार्य है।',
+      },
+    ],
+    tags: ['CTET 2026', 'CBSE CTET', 'Admit Card', 'Teacher Bharti', 'B.Ed / Professional'],
+  },
   {
     id: 'rajasthan-anganwadi-recruitment-2026',
     title: 'Rajasthan Anganwadi Recruitment 2026 Online Form for 10th & 12th Pass (Worker, Helper & Supervisor Posts) – राजस्थान आंगनवाड़ी भर्ती 2026',
