@@ -5,7 +5,7 @@ const SCRIPT_ID = 'google-adsense-script';
 
 declare global {
   interface Window {
-    adsbygoogle?: unknown[] & { requestNonPersonalizedAds?: number };
+    adsbygoogle?: unknown[] & { requestNonPersonalizedAds?: number; loaded?: boolean };
   }
 }
 
@@ -25,8 +25,8 @@ function getConfiguredClientId(): string {
   return DEFAULT_ADSENSE_CLIENT;
 }
 
-function ensureAdSenseScript(clientId: string) {
-  if (typeof document === 'undefined' || !clientId) return;
+function loadAdSenseScript(clientId: string): Promise<boolean> {
+  if (typeof document === 'undefined' || !clientId) return Promise.resolve(false);
 
   if (!document.querySelector('meta[name="google-adsense-account"]')) {
     const meta = document.createElement('meta');
@@ -35,18 +35,42 @@ function ensureAdSenseScript(clientId: string) {
     document.head.appendChild(meta);
   }
 
-  const hasExistingScript =
-    document.getElementById(SCRIPT_ID) ||
-    document.querySelector('script[src*="pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"]');
+  if (window.adsbygoogle && window.adsbygoogle.loaded) {
+    return Promise.resolve(true);
+  }
 
-  if (!hasExistingScript) {
+  const existing = (document.getElementById(SCRIPT_ID) ||
+    document.querySelector(
+      'script[src*="pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"]'
+    )) as HTMLScriptElement | null;
+
+  if (existing) {
+    if (existing.dataset.loaded === 'true') {
+      return Promise.resolve(true);
+    }
+    return new Promise((resolve) => {
+      existing.addEventListener('load', () => resolve(true), { once: true });
+      existing.addEventListener('error', () => resolve(false), { once: true });
+    });
+  }
+
+  return new Promise((resolve) => {
     const script = document.createElement('script');
     script.id = SCRIPT_ID;
     script.async = true;
     script.crossOrigin = 'anonymous';
     script.src = `https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${encodeURIComponent(clientId)}`;
+    script.addEventListener(
+      'load',
+      () => {
+        script.dataset.loaded = 'true';
+        resolve(true);
+      },
+      { once: true }
+    );
+    script.addEventListener('error', () => resolve(false), { once: true });
     document.head.appendChild(script);
-  }
+  });
 }
 
 export function AdSenseUnit({ slotId, slotName, className = '' }: AdSenseUnitProps) {
@@ -65,7 +89,7 @@ export function AdSenseUnit({ slotId, slotName, className = '' }: AdSenseUnitPro
     if (!clientId || !isLiveConfigured || !insRef.current) return;
 
     const el = insRef.current;
-    const observer = new MutationObserver(() => {
+    const mutationObserver = new MutationObserver(() => {
       const status = el.getAttribute('data-ad-status');
       if (status === 'filled') {
         setAdStatus('filled');
@@ -74,15 +98,43 @@ export function AdSenseUnit({ slotId, slotName, className = '' }: AdSenseUnitPro
       }
     });
 
-    observer.observe(el, {
+    mutationObserver.observe(el, {
       attributes: true,
       attributeFilter: ['data-ad-status'],
     });
 
     let cancelled = false;
-    const initAd = () => {
-      if (cancelled || pushedRef.current) return;
-      ensureAdSenseScript(clientId);
+    let resizeObserver: ResizeObserver | null = null;
+
+    const tryPushAd = async () => {
+      if (cancelled || pushedRef.current || !el.isConnected) return;
+      if (el.getAttribute('data-adsbygoogle-status') === 'done') {
+        pushedRef.current = true;
+        return;
+      }
+
+      const availableWidth = el.getBoundingClientRect().width || el.parentElement?.clientWidth || 0;
+      if (availableWidth < 200) {
+        if (!resizeObserver && typeof ResizeObserver !== 'undefined') {
+          resizeObserver = new ResizeObserver(() => {
+            const width = el.getBoundingClientRect().width || el.parentElement?.clientWidth || 0;
+            if (width >= 200) {
+              resizeObserver?.disconnect();
+              resizeObserver = null;
+              void tryPushAd();
+            }
+          });
+          resizeObserver.observe(el.parentElement || el);
+        }
+        return;
+      }
+
+      const scriptReady = await loadAdSenseScript(clientId);
+      if (cancelled || pushedRef.current || !scriptReady || !el.isConnected) return;
+
+      const finalWidth = el.getBoundingClientRect().width || el.parentElement?.clientWidth || 0;
+      if (finalWidth < 200) return;
+
       try {
         const pref = localStorage.getItem(AD_PREF_KEY);
         const adsbygoogle = (window.adsbygoogle = window.adsbygoogle || []);
@@ -98,9 +150,9 @@ export function AdSenseUnit({ slotId, slotName, className = '' }: AdSenseUnitPro
 
     const scheduleInit = () => {
       if (typeof window.requestIdleCallback === 'function') {
-        window.requestIdleCallback(initAd, { timeout: 2500 });
+        window.requestIdleCallback(() => void tryPushAd(), { timeout: 2500 });
       } else {
-        setTimeout(initAd, 1500);
+        setTimeout(() => void tryPushAd(), 1500);
       }
     };
 
@@ -113,7 +165,8 @@ export function AdSenseUnit({ slotId, slotName, className = '' }: AdSenseUnitPro
     return () => {
       cancelled = true;
       window.removeEventListener('load', scheduleInit);
-      observer.disconnect();
+      resizeObserver?.disconnect();
+      mutationObserver.disconnect();
     };
   }, [clientId, isLiveConfigured, slotName]);
 
@@ -125,15 +178,15 @@ export function AdSenseUnit({ slotId, slotName, className = '' }: AdSenseUnitPro
     <div
       className={
         adStatus === 'filled'
-          ? `max-w-[1400px] mx-auto px-2 sm:px-4 ${className}`
-          : 'max-w-[1400px] mx-auto px-2 sm:px-4 overflow-hidden'
+          ? `w-full max-w-[1400px] mx-auto px-2 sm:px-4 ${className}`
+          : 'w-full max-w-[1400px] mx-auto px-2 sm:px-4 overflow-hidden'
       }
     >
       <div
         className={
           adStatus === 'filled'
-            ? 'bg-white border border-[#E5E0D8] p-2 text-center'
-            : ''
+            ? 'w-full bg-white border border-[#E5E0D8] p-2 text-center'
+            : 'w-full'
         }
       >
         {adStatus === 'filled' && (
@@ -143,7 +196,7 @@ export function AdSenseUnit({ slotId, slotName, className = '' }: AdSenseUnitPro
         )}
         <ins
           ref={insRef}
-          className="adsbygoogle block w-full"
+          className="adsbygoogle block w-full min-h-[1px]"
           data-ad-client={clientId}
           data-ad-slot={resolvedSlot}
           data-ad-format="auto"

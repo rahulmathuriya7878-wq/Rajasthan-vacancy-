@@ -11,7 +11,6 @@
     <meta name="robots" content="index, follow, max-image-preview:large" />
     <meta name="googlebot" content="index, follow, max-image-preview:large" />
     <meta name="bingbot" content="index, follow, max-image-preview:large" />
-    <meta name="theme-color" content="#9B1C1C" />
     <meta name="geo.region" content="IN-RJ" />
     <meta name="geo.placename" content="Jaipur, Rajasthan" />
     <link rel="canonical" href="https://rajasthanvacancy.online/" />
@@ -79,29 +78,49 @@
     <script type="module" src="/src/main.tsx"></script>
     <script>
       (function () {
-        var loaded = false;
-        function loadThirdPartyScripts() {
-          if (loaded) return;
-          loaded = true;
+        var gtmLoaded = false;
+        var adsLoaded = false;
 
-          // Deferred Google Tag Manager (GTM-K2W295VF)
+        function loadGtm() {
+          if (gtmLoaded) return;
+          gtmLoaded = true;
           window.dataLayer = window.dataLayer || [];
           window.dataLayer.push({ 'gtm.start': Date.now(), event: 'gtm.js' });
           var gtm = document.createElement('script');
           gtm.async = true;
           gtm.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-K2W295VF';
           document.head.appendChild(gtm);
+        }
 
-          // Deferred Google AdSense (ca-pub-3176571184961509)
+        function loadAdSense() {
+          if (adsLoaded) return;
+          var viewportWidth = document.documentElement ? document.documentElement.clientWidth : 0;
+          if (viewportWidth < 200 || document.visibilityState === 'hidden') return;
+          adsLoaded = true;
+
           if (!document.querySelector('script[src*="pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"]')) {
             var ad = document.createElement('script');
             ad.id = 'google-adsense-script';
             ad.async = true;
             ad.crossOrigin = 'anonymous';
             ad.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3176571184961509';
+            ad.addEventListener('load', function () {
+              ad.dataset.loaded = 'true';
+            }, { once: true });
             document.head.appendChild(ad);
           }
 
+          window.removeEventListener('resize', loadAdSense);
+          document.removeEventListener('visibilitychange', loadAdSense);
+        }
+
+        function loadThirdPartyScripts() {
+          loadGtm();
+          loadAdSense();
+          if (!adsLoaded) {
+            window.addEventListener('resize', loadAdSense, { passive: true });
+            document.addEventListener('visibilitychange', loadAdSense);
+          }
           window.removeEventListener('pointerdown', loadThirdPartyScripts);
           window.removeEventListener('keydown', loadThirdPartyScripts);
           window.removeEventListener('scroll', loadThirdPartyScripts);
