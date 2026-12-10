@@ -1,2 +1,0 @@
-# Serve SPA routes with HTTP 200 (internal rewrite, no 301/302 redirect error)
-/* /index.html 200
