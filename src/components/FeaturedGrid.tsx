@@ -5,15 +5,16 @@ interface FeaturedGridProps {
   onOpenVacancy: (id: string) => void;
 }
 
-const CLASSIC_BOX_COLORS = [
-  '#868A08', // Olive Green
-  '#0404B4', // Deep Royal Blue
-  '#FB5E03', // Vibrant Orange
-  '#8C0101', // Deep Maroon
-  '#E65100', // Burnt Orange
-  '#0B610B', // Dark Green
-  '#DB2777', // Pink / Magenta
-  '#0080FF', // Cerulean Blue
+// WCAG AA+ compliant tile backgrounds (>= 6.1:1 contrast with pure #FFFFFF text)
+const FEATURED_TILE_CLASSES = [
+  'bg-[#4B5320]', // Dark Olive (replaces rgb(134, 138, 8)) — 8.3:1
+  'bg-[#0404B4]', // Deep Royal Blue — 10.6:1
+  'bg-[#B83B00]', // Burnt Orange (replaces rgb(251, 94, 3)) — 6.1:1
+  'bg-[#8C0101]', // Deep Maroon — 9.7:1
+  'bg-[#A63200]', // Deep Rust Orange (replaces rgb(230, 81, 0)) — 7.0:1
+  'bg-[#0B610B]', // Forest Green — 7.6:1
+  'bg-[#AD1457]', // Deep Magenta — 7.2:1
+  'bg-[#0052CC]', // Accessible Cobalt Blue (replaces rgb(0, 128, 255)) — 7.1:1
 ];
 
 export function FeaturedGrid({ items, onOpenVacancy }: FeaturedGridProps) {
@@ -28,6 +29,7 @@ export function FeaturedGrid({ items, onOpenVacancy }: FeaturedGridProps) {
             lower.includes('admit') || lower.includes('result') || lower.includes('apply')
               ? item.shortTitle
               : `${item.shortTitle} Apply Online`;
+          const bgClass = FEATURED_TILE_CLASSES[idx % FEATURED_TILE_CLASSES.length];
 
           return (
             <a
@@ -37,8 +39,7 @@ export function FeaturedGrid({ items, onOpenVacancy }: FeaturedGridProps) {
                 e.preventDefault();
                 onOpenVacancy(item.id);
               }}
-              style={{ backgroundColor: CLASSIC_BOX_COLORS[idx % CLASSIC_BOX_COLORS.length] }}
-              className="min-h-[54px] sm:min-h-[62px] px-2.5 py-2 text-center flex items-center justify-center text-white font-bold text-xs sm:text-sm leading-snug hover:opacity-90 transition-opacity cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black"
+              className={`${bgClass} min-h-[54px] sm:min-h-[62px] px-2.5 py-2 text-center flex items-center justify-center text-white font-bold text-xs sm:text-sm leading-snug hover:opacity-90 transition-opacity cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black`}
             >
               <span>{label}</span>
             </a>

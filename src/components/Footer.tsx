@@ -68,7 +68,7 @@ export function Footer({ onOpenPolicy }: FooterProps) {
                   href="https://t.me/rajasthanvacancyonline"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-[#0088cc] hover:text-[#AB183D] hover:underline font-semibold"
+                  className="text-[#005580] hover:text-[#AB183D] hover:underline font-semibold"
                 >
                   Join Telegram Channel (@rajasthanvacancyonline)
                 </a>

@@ -59,7 +59,7 @@ export function PostShareBar({
         target="_blank"
         rel="noopener noreferrer"
         aria-label={isHindi ? 'WhatsApp पर शेयर करें' : 'Share on WhatsApp'}
-        className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-md bg-[#16A34A] hover:bg-[#15803D] text-white font-bold text-xs transition-colors whitespace-nowrap shrink-0"
+        className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-md bg-[#15803D] hover:bg-[#166534] text-white font-bold text-xs transition-colors whitespace-nowrap shrink-0"
       >
         <WhatsAppIcon className="w-4 h-4 shrink-0" />
         <span>WhatsApp</span>
@@ -70,7 +70,7 @@ export function PostShareBar({
         target="_blank"
         rel="noopener noreferrer"
         aria-label={isHindi ? 'Telegram पर शेयर करें' : 'Share on Telegram'}
-        className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-md bg-[#0284C7] hover:bg-[#0369A1] text-white font-bold text-xs transition-colors whitespace-nowrap shrink-0"
+        className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-md bg-[#005580] hover:bg-[#075985] text-white font-bold text-xs transition-colors whitespace-nowrap shrink-0"
       >
         <TelegramIcon className="w-4 h-4 shrink-0" />
         <span>Telegram</span>

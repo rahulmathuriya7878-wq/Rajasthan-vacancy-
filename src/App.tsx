@@ -6,14 +6,21 @@ import { Navbar, NavSectionId } from './components/Navbar';
 import { HeaderTicker } from './components/HeaderTicker';
 import { FeaturedGrid } from './components/FeaturedGrid';
 import { DirectoryColumns } from './components/DirectoryColumns';
-import { YojanaSection } from './components/YojanaSection';
 import { HomeFaqSection } from './components/HomeFaqSection';
-import { PopularTagsBar, TagResultsView } from './components/TagSection';
 import type { NotifyStatus } from './components/NotificationPrompt';
 import { AdSenseUnit } from './components/AdSenseUnit';
 import { Footer } from './components/Footer';
 import { applyHomeSeo, applyPolicySeo, applyVacancySeo } from './utils/seo';
 
+const YojanaSection = lazy(() =>
+  import('./components/YojanaSection').then((m) => ({ default: m.YojanaSection }))
+);
+const PopularTagsBar = lazy(() =>
+  import('./components/TagSection').then((m) => ({ default: m.PopularTagsBar }))
+);
+const TagResultsView = lazy(() =>
+  import('./components/TagSection').then((m) => ({ default: m.TagResultsView }))
+);
 const VacancyDetailView = lazy(() =>
   import('./components/VacancyDetailView').then((m) => ({ default: m.VacancyDetailView }))
 );
@@ -338,13 +345,15 @@ export default function App() {
       ) : (
         <main id="top" className="flex-1">
           {activeTag ? (
-            <TagResultsView
-              tag={activeTag}
-              vacancies={VACANCIES}
-              onOpenVacancy={openVacancy}
-              onSelectTag={openTag}
-              onClearTag={goHome}
-            />
+            <Suspense fallback={null}>
+              <TagResultsView
+                tag={activeTag}
+                vacancies={VACANCIES}
+                onOpenVacancy={openVacancy}
+                onSelectTag={openTag}
+                onClearTag={goHome}
+              />
+            </Suspense>
           ) : (
             <>
               <h1 className="sr-only">
@@ -363,11 +372,13 @@ export default function App() {
               )}
 
               {activeSection === 'yojana' ? (
-                <YojanaSection
-                  items={yojanaItems}
-                  onOpenVacancy={openVacancy}
-                  fullView={true}
-                />
+                <Suspense fallback={null}>
+                  <YojanaSection
+                    items={yojanaItems}
+                    onOpenVacancy={openVacancy}
+                    fullView={true}
+                  />
+                </Suspense>
               ) : (
                 <DirectoryColumns
                   vacancies={VACANCIES}
@@ -379,12 +390,14 @@ export default function App() {
 
               {activeSection === 'all' && (
                 <>
-                  <YojanaSection
-                    items={yojanaItems}
-                    onOpenVacancy={openVacancy}
-                    onSelectCategory={handleSelectSection}
-                  />
-                  <PopularTagsBar vacancies={VACANCIES} onSelectTag={openTag} />
+                  <Suspense fallback={null}>
+                    <YojanaSection
+                      items={yojanaItems}
+                      onOpenVacancy={openVacancy}
+                      onSelectCategory={handleSelectSection}
+                    />
+                    <PopularTagsBar vacancies={VACANCIES} onSelectTag={openTag} />
+                  </Suspense>
                   <HomeFaqSection />
                   <AdSenseUnit
                     slotId={import.meta.env.VITE_ADSENSE_SLOT_HOME_BOTTOM}

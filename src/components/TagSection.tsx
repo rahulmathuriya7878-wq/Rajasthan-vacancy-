@@ -25,7 +25,7 @@ export function PopularTagsBar({ vacancies, onSelectTag }: PopularTagsBarProps) 
   return (
     <section
       aria-labelledby="popular-tags-heading"
-      className="max-w-[1200px] mx-auto px-3 sm:px-6 pt-5 pb-2"
+      className="max-w-[1200px] mx-auto px-3 sm:px-6 pt-5 pb-2 cv-auto"
     >
       <div className="bg-white border border-[#E5E0D8] rounded-md p-4 sm:p-5">
         <div className="flex items-center justify-between gap-3 pb-3 mb-3.5 border-b border-[#E5E0D8]">

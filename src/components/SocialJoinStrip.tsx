@@ -49,7 +49,7 @@ export function SocialJoinStrip({
           href={WHATSAPP_CHANNEL_URL}
           target="_blank"
           rel="noopener noreferrer"
-          className="group inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-gradient-to-r from-[#15803D] to-[#22C55E] text-white font-bold text-xs sm:text-sm shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all duration-150 whitespace-nowrap shrink-0"
+          className="group inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-gradient-to-r from-[#14532D] to-[#15803D] text-white font-bold text-xs sm:text-sm shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all duration-150 whitespace-nowrap shrink-0"
         >
           <WhatsAppIcon className="w-4 h-4 shrink-0" />
           <span>{isHindi ? 'WhatsApp चैनल जुड़ें' : 'Join WhatsApp Channel'}</span>
@@ -60,7 +60,7 @@ export function SocialJoinStrip({
           href={TELEGRAM_CHANNEL_URL}
           target="_blank"
           rel="noopener noreferrer"
-          className="group inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-gradient-to-r from-[#0369A1] to-[#0088CC] text-white font-bold text-xs sm:text-sm shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all duration-150 whitespace-nowrap shrink-0"
+          className="group inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-gradient-to-r from-[#075985] to-[#005580] text-white font-bold text-xs sm:text-sm shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all duration-150 whitespace-nowrap shrink-0"
         >
           <TelegramIcon className="w-4 h-4 shrink-0" />
           <span>{isHindi ? 'Telegram चैनल जुड़ें' : 'Join Telegram Channel'}</span>
@@ -80,7 +80,7 @@ export function SocialJoinStrip({
         href={WHATSAPP_CHANNEL_URL}
         target="_blank"
         rel="noopener noreferrer"
-        className="group relative overflow-hidden rounded-lg bg-gradient-to-r from-[#14532D] via-[#15803D] to-[#22C55E] text-white px-4 py-3.5 sm:px-5 sm:py-4 flex items-center justify-between gap-3 shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#15803D]"
+        className="group relative overflow-hidden rounded-lg bg-gradient-to-r from-[#14532D] via-[#166534] to-[#15803D] text-white px-4 py-3.5 sm:px-5 sm:py-4 flex items-center justify-between gap-3 shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#15803D]"
       >
         <div className="flex items-center gap-3.5 min-w-0">
           <div className="w-11 h-11 rounded-lg bg-white/15 border border-white/25 flex items-center justify-center shrink-0">
@@ -90,7 +90,7 @@ export function SocialJoinStrip({
             <div className="font-display text-sm sm:text-base font-bold leading-tight truncate">
               {isHindi ? 'WhatsApp चैनल से जुड़ें' : 'Join WhatsApp Channel'}
             </div>
-            <p className="text-[11px] sm:text-xs text-white/90 mt-0.5 truncate">
+            <p className="text-[11px] sm:text-xs text-white mt-0.5 truncate">
               {isHindi
                 ? 'भर्ती, रिजल्ट व योजना अपडेट सीधे व्हाट्सएप पर पाएं'
                 : 'Instant Rajasthan job, admit card & result alerts'}
@@ -109,7 +109,7 @@ export function SocialJoinStrip({
         href={TELEGRAM_CHANNEL_URL}
         target="_blank"
         rel="noopener noreferrer"
-        className="group relative overflow-hidden rounded-lg bg-gradient-to-r from-[#075985] via-[#0284C7] to-[#0088CC] text-white px-4 py-3.5 sm:px-5 sm:py-4 flex items-center justify-between gap-3 shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0284C7]"
+        className="group relative overflow-hidden rounded-lg bg-gradient-to-r from-[#0C4A6E] via-[#075985] to-[#005580] text-white px-4 py-3.5 sm:px-5 sm:py-4 flex items-center justify-between gap-3 shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#005580]"
       >
         <div className="flex items-center gap-3.5 min-w-0">
           <div className="w-11 h-11 rounded-lg bg-white/15 border border-white/25 flex items-center justify-center shrink-0">

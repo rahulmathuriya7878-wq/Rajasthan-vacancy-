@@ -62,10 +62,7 @@ export function AdSenseUnit({ slotId, slotName, className = '' }: AdSenseUnitPro
   const isLiveConfigured = Boolean(clientId && resolvedSlot);
 
   useEffect(() => {
-    if (!clientId) return;
-    ensureAdSenseScript(clientId);
-
-    if (!isLiveConfigured || !insRef.current) return;
+    if (!clientId || !isLiveConfigured || !insRef.current) return;
 
     const el = insRef.current;
     const observer = new MutationObserver(() => {
@@ -82,7 +79,10 @@ export function AdSenseUnit({ slotId, slotName, className = '' }: AdSenseUnitPro
       attributeFilter: ['data-ad-status'],
     });
 
-    if (!pushedRef.current) {
+    let cancelled = false;
+    const initAd = () => {
+      if (cancelled || pushedRef.current) return;
+      ensureAdSenseScript(clientId);
       try {
         const pref = localStorage.getItem(AD_PREF_KEY);
         const adsbygoogle = (window.adsbygoogle = window.adsbygoogle || []);
@@ -94,9 +94,27 @@ export function AdSenseUnit({ slotId, slotName, className = '' }: AdSenseUnitPro
       } catch {
         setAdStatus('unfilled');
       }
+    };
+
+    const scheduleInit = () => {
+      if (typeof window.requestIdleCallback === 'function') {
+        window.requestIdleCallback(initAd, { timeout: 2500 });
+      } else {
+        setTimeout(initAd, 1500);
+      }
+    };
+
+    if (document.readyState === 'complete') {
+      scheduleInit();
+    } else {
+      window.addEventListener('load', scheduleInit, { once: true });
     }
 
-    return () => observer.disconnect();
+    return () => {
+      cancelled = true;
+      window.removeEventListener('load', scheduleInit);
+      observer.disconnect();
+    };
   }, [clientId, isLiveConfigured, slotName]);
 
   if (!isLiveConfigured || adStatus === 'unfilled') {

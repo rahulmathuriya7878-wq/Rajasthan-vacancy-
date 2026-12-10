@@ -63,8 +63,8 @@ export function Navbar({
 
   return (
     <header className="relative">
-      {/* Light Blue Brand Banner */}
-      <div className="bg-[#2196F3] text-white">
+      {/* High-Contrast Royal Blue Brand Banner (WCAG AA 5.75:1) */}
+      <div className="bg-[#1565C0] text-white">
         <div className="max-w-[1400px] mx-auto px-3 sm:px-6 py-4 sm:py-5 flex items-center justify-center sm:justify-start gap-4 sm:gap-6">
           {/* Emblem Seal Logo */}
           <a
@@ -82,8 +82,8 @@ export function Navbar({
               className="w-16 h-16 sm:w-20 sm:h-20 drop-shadow-sm"
               aria-hidden="true"
             >
-              <circle cx="50" cy="50" r="46" fill="#E3F2FD" stroke="#1976D2" strokeWidth="3" strokeDasharray="3 2" />
-              <circle cx="50" cy="50" r="35" fill="#FFFFFF" stroke="#2196F3" strokeWidth="2" />
+              <circle cx="50" cy="50" r="46" fill="#E3F2FD" stroke="#0D47A1" strokeWidth="3" strokeDasharray="3 2" />
+              <circle cx="50" cy="50" r="35" fill="#FFFFFF" stroke="#1565C0" strokeWidth="2" />
               <text
                 x="50"
                 y="46"
@@ -99,7 +99,7 @@ export function Navbar({
                 x="50"
                 y="62"
                 textAnchor="middle"
-                fill="#2196F3"
+                fill="#1565C0"
                 fontSize="13.5"
                 fontWeight="900"
                 fontFamily="system-ui, sans-serif"
@@ -120,10 +120,10 @@ export function Navbar({
               }}
               className="block focus-visible:outline-2 focus-visible:outline-white"
             >
-              <span className="block font-display text-2xl sm:text-4xl font-extrabold tracking-wide uppercase leading-none">
+              <span className="block font-display text-2xl sm:text-4xl font-extrabold tracking-wide uppercase leading-none text-white">
                 RAJASTHAN VACANCY
               </span>
-              <span className="block text-xs sm:text-sm font-bold tracking-wider uppercase text-white/95 mt-1.5">
+              <span className="block text-xs sm:text-sm font-bold tracking-wider uppercase text-white mt-1.5">
                 WWW.RAJASTHANVACANCY.ONLINE
               </span>
             </a>
@@ -220,7 +220,7 @@ export function Navbar({
                   onClick={() => handleNavClick(item.id)}
                   className={`px-2 py-2 text-center text-xs font-bold rounded transition-colors whitespace-nowrap cursor-pointer ${
                     isActive
-                      ? 'bg-[#2196F3] text-white'
+                      ? 'bg-[#1565C0] text-white'
                       : 'bg-[#27272A] text-white hover:bg-[#3F3F46]'
                   }`}
                 >
@@ -243,7 +243,7 @@ export function Navbar({
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder="Search Rajasthan Jobs, Admit Card, Result, Syllabus..."
-                  className="w-full h-9 pl-9 pr-3 text-sm bg-[#FAF8F5] border border-[#D6D0C4] rounded focus:outline-none focus:border-[#2196F3]"
+                  className="w-full h-9 pl-9 pr-3 text-sm bg-[#FAF8F5] border border-[#D6D0C4] rounded focus:outline-none focus:border-[#1565C0]"
                 />
               </div>
 
@@ -261,7 +261,7 @@ export function Navbar({
                             setSearchOpen(false);
                             setSearchQuery('');
                           }}
-                          className="w-full text-left px-3 py-2 text-xs sm:text-sm font-medium text-[#0000CC] hover:text-[#2196F3] hover:bg-[#FAF8F5] cursor-pointer"
+                          className="w-full text-left px-3 py-2 text-xs sm:text-sm font-medium text-[#0000CC] hover:text-[#1565C0] hover:bg-[#FAF8F5] cursor-pointer"
                         >
                           • {item.title}
                         </button>
