@@ -1,7 +1,8 @@
 import { useState } from 'react';
-import { ArrowRight, BookOpen, ExternalLink } from 'lucide-react';
+import { ArrowRight, BookOpen, ExternalLink, Tag } from 'lucide-react';
 import { VacancyRecord } from '../types/vacancy';
 import { getDiscoverImage } from '../utils/discoverImage';
+import { getVacancyTags } from '../utils/tags';
 import { AdSenseUnit } from './AdSenseUnit';
 import { SocialJoinStrip } from './SocialJoinStrip';
 import { PostShareBar } from './PostShareBar';
@@ -10,16 +11,19 @@ interface YojanaBlogArticleViewProps {
   article: VacancyRecord;
   allYojanaArticles: VacancyRecord[];
   onOpenVacancy: (id: string) => void;
+  onSelectTag?: (tag: string) => void;
 }
 
 export function YojanaBlogArticleView({
   article,
   allYojanaArticles,
   onOpenVacancy,
+  onSelectTag,
 }: YojanaBlogArticleViewProps) {
   const [imgFailed, setImgFailed] = useState(false);
   const img = getDiscoverImage(article);
   const meta = article.blogMeta;
+  const articleTags = getVacancyTags(article);
 
   const relatedYojanas = allYojanaArticles
     .filter((item) => item.id !== article.id)
@@ -364,6 +368,33 @@ export function YojanaBlogArticleView({
 
         {/* Social Share / Join Channels + Bottom Ad */}
         <div className="mt-8 pt-6 border-t border-[#E5E0D8] space-y-5">
+          {articleTags.length > 0 && (
+            <section
+              aria-label="लेख टैग्स"
+              className="p-3.5 sm:p-4 border border-[#E5E0D8] bg-[#FAF8F5] rounded-md"
+            >
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-[#1C1917] mr-1">
+                  <Tag className="w-3.5 h-3.5 text-[#14532D]" aria-hidden="true" />
+                  <span>टैग्स :</span>
+                </span>
+                {articleTags.map((tag) => (
+                  <a
+                    key={tag}
+                    href={`?tag=${encodeURIComponent(tag)}`}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      onSelectTag?.(tag);
+                    }}
+                    className="rounded border border-[#D6D0C4] bg-white hover:border-[#14532D] hover:bg-[#ECFDF5] hover:text-[#14532D] text-[#44403C] text-xs font-medium px-2.5 py-1 whitespace-nowrap transition-colors cursor-pointer"
+                  >
+                    #{tag}
+                  </a>
+                ))}
+              </div>
+            </section>
+          )}
+
           <div className="space-y-3">
             <p className="text-sm sm:text-[15px] text-[#1C1917] font-bold">
               राजस्थान सरकारी योजनाओं और भर्तियों के ताज़ा अपडेट सीधे मोबाइल पर पाएं:

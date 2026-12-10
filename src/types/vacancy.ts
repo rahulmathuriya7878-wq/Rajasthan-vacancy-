@@ -135,4 +135,5 @@ export interface VacancyRecord {
   importantLinks: ImportantLinkItem[];
   faqs?: VacancyFaqItem[];
   blogMeta?: YojanaBlogMeta;
+  tags?: string[];
 }

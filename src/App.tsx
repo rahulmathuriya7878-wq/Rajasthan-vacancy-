@@ -8,6 +8,7 @@ import { FeaturedGrid } from './components/FeaturedGrid';
 import { DirectoryColumns } from './components/DirectoryColumns';
 import { YojanaSection } from './components/YojanaSection';
 import { HomeFaqSection } from './components/HomeFaqSection';
+import { PopularTagsBar, TagResultsView } from './components/TagSection';
 import type { NotifyStatus } from './components/NotificationPrompt';
 import { AdSenseUnit } from './components/AdSenseUnit';
 import { Footer } from './components/Footer';
@@ -86,9 +87,26 @@ function readInitialSection(): VacancyCategory | 'all' {
   return 'all';
 }
 
+function readInitialTag(): string | null {
+  const params = new URLSearchParams(window.location.search);
+  const queryTag = params.get('tag')?.trim();
+  if (queryTag) return queryTag;
+  const hash = window.location.hash;
+  if (hash.startsWith('#tag=')) {
+    try {
+      const decoded = decodeURIComponent(hash.slice('#tag='.length)).trim();
+      return decoded || null;
+    } catch {
+      return null;
+    }
+  }
+  return null;
+}
+
 export default function App() {
   const [route, setRoute] = useState<ActiveRoute>(readInitialRoute);
   const [activeSection, setActiveSection] = useState<VacancyCategory | 'all'>(readInitialSection);
+  const [activeTag, setActiveTag] = useState<string | null>(readInitialTag);
   const [notifyStatus, setNotifyStatus] = useState<NotifyStatus>(readInitialNotifyStatus);
   const [notifyPromptOpen, setNotifyPromptOpen] = useState<boolean>(false);
   const [notifyToast, setNotifyToast] = useState<string | null>(null);
@@ -103,6 +121,7 @@ export default function App() {
     const syncFromUrl = () => {
       setRoute(readInitialRoute());
       setActiveSection(readInitialSection());
+      setActiveTag(readInitialTag());
     };
     window.addEventListener('hashchange', syncFromUrl);
     window.addEventListener('popstate', syncFromUrl);
@@ -169,20 +188,33 @@ export default function App() {
   };
 
   const openVacancy = (id: string) => {
+    setActiveTag(null);
     setRoute({ kind: 'vacancy', id });
     window.history.pushState(null, '', `${window.location.pathname}?vacancy=${encodeURIComponent(id)}`);
     window.scrollTo(0, 0);
   };
 
   const openPolicy = (pageId: PolicyPageId) => {
+    setActiveTag(null);
     setRoute({ kind: 'policy', pageId });
     window.history.pushState(null, '', `${window.location.pathname}?page=${encodeURIComponent(pageId)}`);
+    window.scrollTo(0, 0);
+  };
+
+  const openTag = (tag: string) => {
+    const clean = tag.trim();
+    if (!clean) return;
+    setRoute({ kind: 'home' });
+    setActiveSection('all');
+    setActiveTag(clean);
+    window.history.pushState(null, '', `${window.location.pathname}?tag=${encodeURIComponent(clean)}`);
     window.scrollTo(0, 0);
   };
 
   const goHome = () => {
     setRoute({ kind: 'home' });
     setActiveSection('all');
+    setActiveTag(null);
     window.history.pushState(null, '', window.location.pathname);
     window.scrollTo(0, 0);
   };
@@ -190,6 +222,7 @@ export default function App() {
   const handleSelectSection = (section: NavSectionId) => {
     setRoute({ kind: 'home' });
     setActiveSection(section);
+    setActiveTag(null);
     const nextUrl =
       section === 'all'
         ? window.location.pathname
@@ -234,9 +267,9 @@ export default function App() {
     } else if (route.kind === 'policy') {
       applyPolicySeo(route.pageId);
     } else {
-      applyHomeSeo(activeSection, VACANCIES);
+      applyHomeSeo(activeSection, VACANCIES, activeTag || undefined);
     }
-  }, [route, activeSection, selectedVacancy]);
+  }, [route, activeSection, activeTag, selectedVacancy]);
 
   return (
     <div className="min-h-screen flex flex-col bg-[#F8F7F4] text-[#1C1917]">
@@ -265,6 +298,7 @@ export default function App() {
               relatedVacancies={relatedVacancies}
               latestVacancies={VACANCIES}
               onOpenVacancy={openVacancy}
+              onSelectTag={openTag}
             />
           </Suspense>
         </div>
@@ -286,49 +320,62 @@ export default function App() {
         </div>
       ) : (
         <main id="top" className="flex-1">
-          <h1 className="sr-only">
-            Rajasthan Vacancy — Sarkari Job, Admit Card, Result &amp; Sarkari Yojana Portal
-          </h1>
-
-          {activeSection === 'all' && (
-            <>
-              <FeaturedGrid items={featuredItems} onOpenVacancy={openVacancy} />
-              <AdSenseUnit
-                slotId={import.meta.env.VITE_ADSENSE_SLOT_HOME}
-                slotName="Homepage Top Banner"
-                className="pt-4"
-              />
-            </>
-          )}
-
-          {activeSection === 'yojana' ? (
-            <YojanaSection
-              items={yojanaItems}
+          {activeTag ? (
+            <TagResultsView
+              tag={activeTag}
+              vacancies={VACANCIES}
               onOpenVacancy={openVacancy}
-              fullView={true}
+              onSelectTag={openTag}
+              onClearTag={goHome}
             />
           ) : (
-            <DirectoryColumns
-              vacancies={VACANCIES}
-              activeSection={activeSection}
-              onOpenVacancy={openVacancy}
-              onSelectCategory={handleSelectSection}
-            />
-          )}
-
-          {activeSection === 'all' && (
             <>
-              <YojanaSection
-                items={yojanaItems}
-                onOpenVacancy={openVacancy}
-                onSelectCategory={handleSelectSection}
-              />
-              <HomeFaqSection />
-              <AdSenseUnit
-                slotId={import.meta.env.VITE_ADSENSE_SLOT_HOME_BOTTOM}
-                slotName="Homepage Bottom Banner"
-                className="pt-4"
-              />
+              <h1 className="sr-only">
+                Rajasthan Vacancy — Sarkari Job, Admit Card, Result &amp; Sarkari Yojana Portal
+              </h1>
+
+              {activeSection === 'all' && (
+                <>
+                  <FeaturedGrid items={featuredItems} onOpenVacancy={openVacancy} />
+                  <AdSenseUnit
+                    slotId={import.meta.env.VITE_ADSENSE_SLOT_HOME}
+                    slotName="Homepage Top Banner"
+                    className="pt-4"
+                  />
+                </>
+              )}
+
+              {activeSection === 'yojana' ? (
+                <YojanaSection
+                  items={yojanaItems}
+                  onOpenVacancy={openVacancy}
+                  fullView={true}
+                />
+              ) : (
+                <DirectoryColumns
+                  vacancies={VACANCIES}
+                  activeSection={activeSection}
+                  onOpenVacancy={openVacancy}
+                  onSelectCategory={handleSelectSection}
+                />
+              )}
+
+              {activeSection === 'all' && (
+                <>
+                  <YojanaSection
+                    items={yojanaItems}
+                    onOpenVacancy={openVacancy}
+                    onSelectCategory={handleSelectSection}
+                  />
+                  <PopularTagsBar vacancies={VACANCIES} onSelectTag={openTag} />
+                  <HomeFaqSection />
+                  <AdSenseUnit
+                    slotId={import.meta.env.VITE_ADSENSE_SLOT_HOME_BOTTOM}
+                    slotName="Homepage Bottom Banner"
+                    className="pt-4"
+                  />
+                </>
+              )}
             </>
           )}
         </main>

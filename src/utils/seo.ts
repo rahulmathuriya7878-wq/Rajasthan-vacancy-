@@ -1,11 +1,16 @@
 import { VacancyCategory, VacancyRecord } from '../types/vacancy';
 import { PolicyPageId } from '../types/policy';
 import { HOME_FAQS } from '../components/HomeFaqSection';
+import { getVacancyTags, matchesVacancyTag } from './tags';
+import { getDiscoverImage } from './discoverImage';
 
 const SITE_NAME = 'Rajasthan Vacancy';
 const DEFAULT_TITLE = 'Rajasthan Vacancy 2026 – Govt Jobs, Admit Card, Result';
 const DEFAULT_DESCRIPTION =
   'Apply for Rajasthan Govt Jobs, RPSC, RSSB, Police, High Court, REET Admit Cards, Results, Answer Keys & Sarkari Yojana at Rajasthan Vacancy.';
+const DEFAULT_OG_IMAGE_PATH = '/images/discover/rajasthan-jobs.jpg';
+const DEFAULT_OG_IMAGE_ALT =
+  'Rajasthan Vacancy 2026 – Govt Jobs, Admit Card, Result & Sarkari Yojana';
 
 const CATEGORY_SEO: Record<VacancyCategory, { title: string; description: string }> = {
   jobs: {
@@ -89,6 +94,40 @@ function setMetaTag(attr: 'name' | 'property', key: string, content: string) {
   el.content = content;
 }
 
+function removeMetaTag(attr: 'name' | 'property', key: string) {
+  if (typeof document === 'undefined') return;
+  const el = document.querySelector<HTMLMetaElement>(`meta[${attr}="${key}"]`);
+  if (el) el.remove();
+}
+
+function setDocumentLangAndLocale(isHindi: boolean) {
+  if (typeof document === 'undefined') return;
+  document.documentElement.lang = isHindi ? 'hi' : 'en';
+  setMetaTag('property', 'og:locale', isHindi ? 'hi_IN' : 'en_IN');
+}
+
+function applySocialImageMeta(
+  imageUrl: string,
+  imageAlt: string,
+  width = 960,
+  height = 540
+) {
+  setMetaTag('property', 'og:image', imageUrl);
+  setMetaTag('property', 'og:image:width', String(width));
+  setMetaTag('property', 'og:image:height', String(height));
+  setMetaTag('property', 'og:image:alt', imageAlt);
+  setMetaTag('name', 'twitter:card', 'summary_large_image');
+  setMetaTag('name', 'twitter:image', imageUrl);
+  setMetaTag('name', 'twitter:image:alt', imageAlt);
+}
+
+function clearArticleMetaTags() {
+  removeMetaTag('property', 'article:published_time');
+  removeMetaTag('property', 'article:modified_time');
+  removeMetaTag('property', 'article:section');
+  removeMetaTag('property', 'article:tag');
+}
+
 function setCanonical(url: string) {
   if (typeof document === 'undefined') return;
   let link = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
@@ -127,18 +166,49 @@ function toIsoDate(raw: string): string | undefined {
 
 export function applyHomeSeo(
   activeSection: VacancyCategory | 'all',
-  vacancies: VacancyRecord[]
+  vacancies: VacancyRecord[],
+  activeTag?: string
 ) {
   const baseUrl = `${window.location.origin}${window.location.pathname}`;
-  const canonicalUrl =
-    activeSection === 'all' ? baseUrl : `${baseUrl}?category=${encodeURIComponent(activeSection)}`;
-  const meta =
-    activeSection === 'all'
+  const trimmedTag = activeTag?.trim();
+  const canonicalUrl = trimmedTag
+    ? `${baseUrl}?tag=${encodeURIComponent(trimmedTag)}`
+    : activeSection === 'all'
+      ? baseUrl
+      : `${baseUrl}?category=${encodeURIComponent(activeSection)}`;
+
+  const meta = trimmedTag
+    ? {
+        title: `${trimmedTag} – Rajasthan Vacancy 2026 Updates | ${SITE_NAME}`,
+        description: `Latest Rajasthan Govt Jobs, Admit Cards, Results & Sarkari Yojana updates tagged with ${trimmedTag} at ${SITE_NAME}.`,
+      }
+    : activeSection === 'all'
       ? { title: DEFAULT_TITLE, description: DEFAULT_DESCRIPTION }
       : CATEGORY_SEO[activeSection];
 
+  const keywords = trimmedTag
+    ? `${trimmedTag}, Rajasthan Vacancy 2026, Rajasthan Govt Jobs, RPSC, RSSB, Sarkari Yojana`
+    : 'Rajasthan Vacancy 2026, RPSC, RSSB, Rajasthan Police, REET, Sarkari Result, Rajasthan Sarkari Yojana';
+
+  const isHindiSection = !trimmedTag && activeSection === 'yojana';
+  const sectionImagePath =
+    !trimmedTag && activeSection === 'yojana'
+      ? '/images/discover/yojana-yuva-sambal.jpg'
+      : !trimmedTag &&
+          (activeSection === 'result' ||
+            activeSection === 'admit-card' ||
+            activeSection === 'answer-key' ||
+            activeSection === 'admission')
+        ? '/images/discover/exam-result.jpg'
+        : DEFAULT_OG_IMAGE_PATH;
+  const socialImageUrl = `${window.location.origin}${sectionImagePath}`;
+
+  clearArticleMetaTags();
+  setDocumentLangAndLocale(isHindiSection);
   document.title = meta.title;
   setMetaTag('name', 'description', meta.description);
+  setMetaTag('name', 'keywords', keywords);
+  setMetaTag('name', 'robots', 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1');
   setMetaTag('property', 'og:type', 'website');
   setMetaTag('property', 'og:title', meta.title);
   setMetaTag('property', 'og:description', meta.description);
@@ -146,10 +216,12 @@ export function applyHomeSeo(
   setMetaTag('property', 'og:site_name', SITE_NAME);
   setMetaTag('name', 'twitter:title', meta.title);
   setMetaTag('name', 'twitter:description', meta.description);
+  applySocialImageMeta(socialImageUrl, meta.title);
   setCanonical(canonicalUrl);
 
-  const visibleList =
-    activeSection === 'all'
+  const visibleList = trimmedTag
+    ? vacancies.filter((v) => matchesVacancyTag(v, trimmedTag)).slice(0, 12)
+    : activeSection === 'all'
       ? vacancies.slice(0, 12)
       : vacancies.filter((v) => v.category === activeSection).slice(0, 12);
 
@@ -170,6 +242,7 @@ export function applyHomeSeo(
         '@type': 'Organization',
         name: SITE_NAME,
         url: baseUrl,
+        logo: `${window.location.origin}${DEFAULT_OG_IMAGE_PATH}`,
         sameAs: [
           'https://rajasthanvacancy.online/',
           'https://t.me/rajasthanvacancyonline',
@@ -186,7 +259,7 @@ export function applyHomeSeo(
           url: `${baseUrl}?vacancy=${v.id}`,
         })),
       },
-      ...(activeSection === 'all'
+      ...(!trimmedTag && activeSection === 'all'
         ? [
             {
               '@type': 'FAQPage',
@@ -210,21 +283,36 @@ export function applyVacancySeo(vacancy: VacancyRecord) {
   const canonicalUrl = `${baseUrl}?vacancy=${vacancy.id}`;
   const title = `${vacancy.shortTitle} (${vacancy.totalPosts}) | ${SITE_NAME}`;
   const description = clampDescription(vacancy.shortInfo);
+  const postTags = getVacancyTags(vacancy);
+  const discoverImage = getDiscoverImage(vacancy);
+  const socialImageUrl = `${window.location.origin}${discoverImage.src}`;
+  const datePosted = toIsoDate(vacancy.postDate) || '2026-12-09';
+  const validThrough = toIsoDate(vacancy.lastDate);
+  const categoryName = CATEGORY_SEO[vacancy.category]?.title.split('–')[0].trim() || 'Updates';
 
+  setDocumentLangAndLocale(vacancy.category === 'yojana');
   document.title = title;
   setMetaTag('name', 'description', description);
+  setMetaTag('name', 'keywords', postTags.join(', '));
+  setMetaTag('name', 'robots', 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1');
   setMetaTag('property', 'og:type', 'article');
   setMetaTag('property', 'og:title', title);
   setMetaTag('property', 'og:description', description);
   setMetaTag('property', 'og:url', canonicalUrl);
   setMetaTag('property', 'og:site_name', SITE_NAME);
+  setMetaTag('property', 'article:published_time', `${datePosted}T00:00:00+05:30`);
+  setMetaTag('property', 'article:modified_time', `${datePosted}T00:00:00+05:30`);
+  setMetaTag('property', 'article:section', categoryName);
+  setMetaTag('property', 'article:tag', postTags.slice(0, 6).join(', '));
   setMetaTag('name', 'twitter:title', title);
   setMetaTag('name', 'twitter:description', description);
+  applySocialImageMeta(
+    socialImageUrl,
+    discoverImage.alt,
+    discoverImage.width,
+    discoverImage.height
+  );
   setCanonical(canonicalUrl);
-
-  const datePosted = toIsoDate(vacancy.postDate) || '2026-12-09';
-  const validThrough = toIsoDate(vacancy.lastDate);
-  const categoryName = CATEGORY_SEO[vacancy.category]?.title.split('–')[0].trim() || 'Updates';
 
   const faqs =
     vacancy.faqs && vacancy.faqs.length > 0
@@ -266,8 +354,21 @@ export function applyVacancySeo(vacancy: VacancyRecord) {
           '@type': 'NewsArticle',
           headline: vacancy.title,
           description,
-          datePublished: datePosted,
-          dateModified: datePosted,
+          keywords: postTags.join(', '),
+          mainEntityOfPage: {
+            '@type': 'WebPage',
+            '@id': canonicalUrl,
+          },
+          image: [
+            {
+              '@type': 'ImageObject',
+              url: socialImageUrl,
+              width: discoverImage.width,
+              height: discoverImage.height,
+            },
+          ],
+          datePublished: `${datePosted}T00:00:00+05:30`,
+          dateModified: `${datePosted}T00:00:00+05:30`,
           author: {
             '@type': 'Organization',
             name: SITE_NAME,
@@ -275,6 +376,10 @@ export function applyVacancySeo(vacancy: VacancyRecord) {
           publisher: {
             '@type': 'Organization',
             name: SITE_NAME,
+            logo: {
+              '@type': 'ImageObject',
+              url: `${window.location.origin}${DEFAULT_OG_IMAGE_PATH}`,
+            },
           },
         };
 
@@ -314,9 +419,14 @@ export function applyPolicySeo(pageId: PolicyPageId) {
   const baseUrl = `${window.location.origin}${window.location.pathname}`;
   const canonicalUrl = `${baseUrl}?page=${pageId}`;
   const meta = POLICY_SEO[pageId];
+  const socialImageUrl = `${window.location.origin}${DEFAULT_OG_IMAGE_PATH}`;
 
+  clearArticleMetaTags();
+  setDocumentLangAndLocale(false);
   document.title = meta.title;
   setMetaTag('name', 'description', meta.description);
+  setMetaTag('name', 'keywords', 'Rajasthan Vacancy, Privacy Policy, Disclaimer, Terms, Contact');
+  setMetaTag('name', 'robots', 'index, follow');
   setMetaTag('property', 'og:type', 'website');
   setMetaTag('property', 'og:title', meta.title);
   setMetaTag('property', 'og:description', meta.description);
@@ -324,6 +434,7 @@ export function applyPolicySeo(pageId: PolicyPageId) {
   setMetaTag('property', 'og:site_name', SITE_NAME);
   setMetaTag('name', 'twitter:title', meta.title);
   setMetaTag('name', 'twitter:description', meta.description);
+  applySocialImageMeta(socialImageUrl, DEFAULT_OG_IMAGE_ALT);
   setCanonical(canonicalUrl);
 
   setJsonLd({

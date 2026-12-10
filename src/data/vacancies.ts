@@ -85,6 +85,7 @@ export const VACANCIES: VacancyRecord[] = [
         answer: 'ऑनलाइन आवेदन 15 जनवरी 2027 तक स्वीकार किए जाएंगे।',
       },
     ],
+    tags: ['Anganwadi Bharti 2026', '10th Pass', '12th Pass', 'WCD Rajasthan', 'Rajasthan Govt Jobs', 'SSO Portal'],
   },
   {
     id: 'rssb-sanganak-recruitment-2026',
@@ -175,6 +176,7 @@ export const VACANCIES: VacancyRecord[] = [
         answer: 'अभ्यर्थी की न्यूनतम आयु 18 वर्ष और अधिकतम आयु 40 वर्ष निर्धारित है (आरक्षित वर्गों को नियमानुसार ऊपरी आयु सीमा में छूट देय है)।',
       },
     ],
+    tags: ['RSSB Sanganak 2026', 'RSSB', 'Graduate', 'RS-CIT', 'Rajasthan Govt Jobs', 'SSO Portal'],
   },
   {
     id: 'rajasthan-police-si-2027',
@@ -269,6 +271,7 @@ export const VACANCIES: VacancyRecord[] = [
       { label: 'Check Syllabus & Exam Pattern', actionLabel: 'Click Here', url: 'https://rpsc.rajasthan.gov.in/syllabus', kind: 'syllabus' },
       { label: 'RPSC Official Website', actionLabel: 'Click Here', url: 'https://rpsc.rajasthan.gov.in', kind: 'official' },
     ],
+    tags: ['Rajasthan Police', 'RPSC', 'Graduate', 'Sub Inspector', 'Rajasthan Govt Jobs', 'SSO Portal'],
   },
   {
     id: 'rssb-patwari-2026',
@@ -332,6 +335,7 @@ export const VACANCIES: VacancyRecord[] = [
       { label: 'Download Official Notification', actionLabel: 'Click Here', url: 'https://rssb.rajasthan.gov.in', kind: 'notification' },
       { label: 'Check Syllabus', actionLabel: 'Click Here', url: 'https://rssb.rajasthan.gov.in/syllabus', kind: 'syllabus' },
     ],
+    tags: ['RSSB', 'Patwari 2026', 'Graduate', 'RS-CIT', 'CET Graduate', 'Rajasthan Govt Jobs'],
   },
   {
     id: 'raj-police-constable-2026',
@@ -375,6 +379,7 @@ export const VACANCIES: VacancyRecord[] = [
       { label: 'Apply Online (SSO Portal)', actionLabel: 'Click Here', url: 'https://sso.rajasthan.gov.in', kind: 'apply' },
       { label: 'Rajasthan Police Official Site', actionLabel: 'Click Here', url: 'https://police.rajasthan.gov.in', kind: 'official' },
     ],
+    tags: ['Rajasthan Police', '12th Pass', 'CET 12th', 'Rajasthan Govt Jobs', 'SSO Portal'],
   },
   {
     id: 'rssb-pashu-parichar-admit-2026',
@@ -407,6 +412,7 @@ export const VACANCIES: VacancyRecord[] = [
       { label: 'Download Admit Card (SSO)', actionLabel: 'Click Here', url: 'https://sso.rajasthan.gov.in', kind: 'admit' },
       { label: 'RSSB Official Website', actionLabel: 'Click Here', url: 'https://rssb.rajasthan.gov.in', kind: 'official' },
     ],
+    tags: ['RSSB', '10th Pass', 'Pashu Parichar', 'Admit Card', 'SSO Portal'],
   },
   {
     id: 'reet-2026-admit-card',
@@ -438,6 +444,7 @@ export const VACANCIES: VacancyRecord[] = [
     importantLinks: [
       { label: 'Check Exam City & Admit Card', actionLabel: 'Click Here', url: 'https://rajeduboard.rajasthan.gov.in', kind: 'admit' },
     ],
+    tags: ['REET 2026', 'BSER Ajmer', 'Admit Card', 'Teacher Bharti', 'B.Ed / Professional'],
   },
   {
     id: 'rssb-cet-12th-result-2026',
@@ -467,6 +474,7 @@ export const VACANCIES: VacancyRecord[] = [
       { label: 'Download Score Card (SSO)', actionLabel: 'Click Here', url: 'https://sso.rajasthan.gov.in', kind: 'result' },
       { label: 'RSSB Official Website', actionLabel: 'Click Here', url: 'https://rssb.rajasthan.gov.in', kind: 'official' },
     ],
+    tags: ['RSSB', '12th Pass', 'CET 12th', 'Rajasthan Result', 'SSO Portal'],
   },
   {
     id: 'rpsc-ras-pre-result-2026',
@@ -495,6 +503,7 @@ export const VACANCIES: VacancyRecord[] = [
     importantLinks: [
       { label: 'Download RAS Pre Result PDF', actionLabel: 'Click Here', url: 'https://rpsc.rajasthan.gov.in', kind: 'result' },
     ],
+    tags: ['RPSC', 'RAS 2026', 'Graduate', 'Rajasthan Result', 'SSO Portal'],
   },
   {
     id: 'high-court-ldc-2026',
@@ -525,6 +534,7 @@ export const VACANCIES: VacancyRecord[] = [
     ],
     howToApply: ['Apply online at hcraj.nic.in -> Recruitment Section.'],
     importantLinks: [{ label: 'Apply Online (HCRAJ Portal)', actionLabel: 'Click Here', url: 'https://hcraj.nic.in', kind: 'apply' }],
+    tags: ['High Court', 'LDC Bharti', 'Graduate', 'Rajasthan Govt Jobs'],
   },
 
   // ==================== MORE LATEST JOBS ====================
@@ -1007,6 +1017,7 @@ export const VACANCIES: VacancyRecord[] = [
         'आवेदक के नाम से SBI या जन आधार से जुड़ा सक्रिय बैंक खाता',
       ],
     },
+    tags: ['Sarkari Yojana', 'युवा संबल योजना', 'बेरोजगारी भत्ता', 'Graduate', 'SSO Portal'],
   },
   {
     id: 'lado-protsahan-yojana-2026',
@@ -1095,6 +1106,7 @@ export const VACANCIES: VacancyRecord[] = [
         'विद्यालय / महाविद्यालय प्रवेश प्रमाण पत्र (आगामी किश्तों के समय)',
       ],
     },
+    tags: ['Sarkari Yojana', 'लाडो प्रोत्साहन योजना', 'महिला एवं बालिका', 'WCD Rajasthan', 'DBT Scheme'],
   },
   {
     id: 'kalibai-scooty-yojana-2026',
@@ -1182,6 +1194,7 @@ export const VACANCIES: VacancyRecord[] = [
         'मूल निवास प्रमाण पत्र एवं पासपोर्ट साइज फोटो',
       ],
     },
+    tags: ['Sarkari Yojana', 'कालीबाई स्कूटी योजना', '12th Pass', 'छात्रवृत्ति', 'SSO Portal'],
   },
   {
     id: 'palanhar-yojana-2026',
@@ -1267,6 +1280,7 @@ export const VACANCIES: VacancyRecord[] = [
         'मूल निवास प्रमाण पत्र एवं आधार सीडेड बैंक खाता',
       ],
     },
+    tags: ['Sarkari Yojana', 'पालनहार योजना', 'छात्र एवं युवा', 'E-Mitra', 'DBT Scheme'],
   },
   {
     id: 'maa-ayushman-yojana-2026',
@@ -1354,6 +1368,7 @@ export const VACANCIES: VacancyRecord[] = [
         'सक्रिय मोबाइल नंबर एवं पासपोर्ट फोटो',
       ],
     },
+    tags: ['Sarkari Yojana', 'MAA आयुष्मान योजना', 'स्वास्थ्य बीमा', 'Jan Aadhaar', 'SSO Portal'],
   },
   {
     id: 'cm-kisan-samman-nidhi-raj-2026',
@@ -1438,5 +1453,6 @@ export const VACANCIES: VacancyRecord[] = [
         'PM-Kisan पंजीकरण संख्या एवं मोबाइल नंबर',
       ],
     },
+    tags: ['Sarkari Yojana', 'किसान सम्मान निधि', 'किसान एवं स्वास्थ्य', 'DBT Scheme', 'Jan Aadhaar'],
   },
 ];

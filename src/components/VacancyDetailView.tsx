@@ -1,4 +1,6 @@
+import { Tag } from 'lucide-react';
 import { VacancyRecord } from '../types/vacancy';
+import { getVacancyTags } from '../utils/tags';
 import { AdSenseUnit } from './AdSenseUnit';
 import { YojanaBlogArticleView } from './YojanaBlogArticleView';
 import { PostShareBar } from './PostShareBar';
@@ -15,6 +17,7 @@ interface VacancyDetailViewProps {
   relatedVacancies: VacancyRecord[];
   latestVacancies: VacancyRecord[];
   onOpenVacancy: (id: string) => void;
+  onSelectTag?: (tag: string) => void;
 }
 
 export function VacancyDetailView({
@@ -22,6 +25,7 @@ export function VacancyDetailView({
   relatedVacancies,
   latestVacancies,
   onOpenVacancy,
+  onSelectTag,
 }: VacancyDetailViewProps) {
   if (vacancy.category === 'yojana') {
     const allYojanas = latestVacancies.filter((v) => v.category === 'yojana');
@@ -30,9 +34,12 @@ export function VacancyDetailView({
         article={vacancy}
         allYojanaArticles={allYojanas}
         onOpenVacancy={onOpenVacancy}
+        onSelectTag={onSelectTag}
       />
     );
   }
+
+  const postTags = getVacancyTags(vacancy);
 
   const displayFaqs = vacancy.faqs && vacancy.faqs.length > 0
     ? vacancy.faqs
@@ -564,6 +571,34 @@ export function VacancyDetailView({
             </div>
           </section>
         </article>
+
+        {/* Post Tags */}
+        {postTags.length > 0 && (
+          <section
+            aria-label="Post Tags"
+            className="mt-4 p-3.5 sm:p-4 border border-[#E5E0D8] bg-[#FAF8F5] rounded-md"
+          >
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-[#1C1917] mr-1">
+                <Tag className="w-3.5 h-3.5 text-[#9B1C1C]" aria-hidden="true" />
+                <span>Tags :</span>
+              </span>
+              {postTags.map((tag) => (
+                <a
+                  key={tag}
+                  href={`?tag=${encodeURIComponent(tag)}`}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onSelectTag?.(tag);
+                  }}
+                  className="rounded border border-[#D6D0C4] bg-white hover:border-[#9B1C1C] hover:bg-[#FEF2F2] hover:text-[#9B1C1C] text-[#44403C] text-xs font-medium px-2.5 py-1 whitespace-nowrap transition-colors cursor-pointer"
+                >
+                  #{tag}
+                </a>
+              ))}
+            </div>
+          </section>
+        )}
 
         {/* Bottom Portal Social Buttons + Disclaimer */}
         <div className="mt-6 text-center space-y-4">
