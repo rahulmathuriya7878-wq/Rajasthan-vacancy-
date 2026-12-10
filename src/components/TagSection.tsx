@@ -47,7 +47,7 @@ export function PopularTagsBar({ vacancies, onSelectTag }: PopularTagsBarProps) 
           {popularTags.map(({ tag, count }) => (
             <a
               key={tag}
-              href={`?tag=${encodeURIComponent(tag)}`}
+              href={`/?tag=${encodeURIComponent(tag)}`}
               onClick={(e) => {
                 e.preventDefault();
                 onSelectTag(tag);
@@ -148,7 +148,7 @@ export function TagResultsView({
 
                   <h2 className="font-display text-[15px] sm:text-base font-bold leading-snug">
                     <a
-                      href={`?vacancy=${item.id}`}
+                      href={`/${item.id}/`}
                       onClick={(e) => {
                         e.preventDefault();
                         onOpenVacancy(item.id);
@@ -196,7 +196,7 @@ export function TagResultsView({
                   </div>
 
                   <a
-                    href={`?vacancy=${item.id}`}
+                    href={`/${item.id}/`}
                     onClick={(e) => {
                       e.preventDefault();
                       onOpenVacancy(item.id);

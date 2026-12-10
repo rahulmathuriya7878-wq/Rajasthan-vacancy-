@@ -20,8 +20,8 @@ export function PostShareBar({
 }: PostShareBarProps) {
   const shareUrl =
     typeof window !== 'undefined'
-      ? `${window.location.origin}${window.location.pathname}?vacancy=${encodeURIComponent(vacancyId)}`
-      : `https://rajasthanvacancy.online/?vacancy=${encodeURIComponent(vacancyId)}`;
+      ? `${window.location.origin.replace(/\/+$/, '')}/${encodeURIComponent(vacancyId)}/`
+      : `https://rajasthanvacancy.online/${encodeURIComponent(vacancyId)}/`;
 
   const shareSummary = [
     title,

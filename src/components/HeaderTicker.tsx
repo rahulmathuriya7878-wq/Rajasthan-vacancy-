@@ -29,7 +29,7 @@ export function HeaderTicker({ items, onOpenVacancy }: HeaderTickerProps) {
                 {items.map((item, idx) => (
                   <span key={`${dup}-${item.id}`} className="inline-flex items-center gap-4 shrink-0">
                     <a
-                      href={`?vacancy=${item.id}`}
+                      href={`/${item.id}/`}
                       tabIndex={dup === 1 ? -1 : 0}
                       onClick={(e) => {
                         e.preventDefault();

@@ -381,7 +381,7 @@ export function YojanaBlogArticleView({
                 {articleTags.map((tag) => (
                   <a
                     key={tag}
-                    href={`?tag=${encodeURIComponent(tag)}`}
+                    href={`/?tag=${encodeURIComponent(tag)}`}
                     onClick={(e) => {
                       e.preventDefault();
                       onSelectTag?.(tag);
@@ -423,7 +423,7 @@ export function YojanaBlogArticleView({
                   return (
                     <a
                       key={item.id}
-                      href={`?vacancy=${item.id}`}
+                      href={`/${item.id}/`}
                       onClick={(e) => {
                         e.preventDefault();
                         onOpenVacancy(item.id);

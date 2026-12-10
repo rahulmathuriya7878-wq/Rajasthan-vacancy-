@@ -128,6 +128,31 @@ function clearArticleMetaTags() {
   removeMetaTag('property', 'article:tag');
 }
 
+const INDEX_ROBOTS_DIRECTIVE = 'index, follow, max-image-preview:large';
+
+function setIndexableRobots(directive = INDEX_ROBOTS_DIRECTIVE) {
+  if (typeof document === 'undefined') return;
+  document
+    .querySelectorAll<HTMLMetaElement>('meta[name="robots"], meta[name="googlebot"], meta[name="bingbot"]')
+    .forEach((el) => {
+      if (el.content.toLowerCase().includes('noindex')) {
+        el.content = directive;
+      }
+    });
+  setMetaTag('name', 'robots', directive);
+  setMetaTag('name', 'googlebot', directive);
+  setMetaTag('name', 'bingbot', directive);
+}
+
+function getSiteOrigin(): string {
+  if (typeof window === 'undefined') return 'https://rajasthanvacancy.online';
+  const host = window.location.hostname.toLowerCase();
+  if (host === 'rajasthanvacancy.online' || host === 'www.rajasthanvacancy.online') {
+    return 'https://rajasthanvacancy.online';
+  }
+  return window.location.origin.replace(/\/+$/, '');
+}
+
 function setCanonical(url: string) {
   if (typeof document === 'undefined') return;
   let link = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
@@ -169,13 +194,14 @@ export function applyHomeSeo(
   vacancies: VacancyRecord[],
   activeTag?: string
 ) {
-  const baseUrl = `${window.location.origin}${window.location.pathname}`;
+  const origin = getSiteOrigin();
+  const homeUrl = `${origin}/`;
   const trimmedTag = activeTag?.trim();
   const canonicalUrl = trimmedTag
-    ? `${baseUrl}?tag=${encodeURIComponent(trimmedTag)}`
+    ? `${origin}/?tag=${encodeURIComponent(trimmedTag)}`
     : activeSection === 'all'
-      ? baseUrl
-      : `${baseUrl}?category=${encodeURIComponent(activeSection)}`;
+      ? homeUrl
+      : `${origin}/?category=${encodeURIComponent(activeSection)}`;
 
   const meta = trimmedTag
     ? {
@@ -201,14 +227,14 @@ export function applyHomeSeo(
             activeSection === 'admission')
         ? '/images/discover/exam-result.jpg'
         : DEFAULT_OG_IMAGE_PATH;
-  const socialImageUrl = `${window.location.origin}${sectionImagePath}`;
+  const socialImageUrl = `${origin}${sectionImagePath}`;
 
   clearArticleMetaTags();
   setDocumentLangAndLocale(isHindiSection);
   document.title = meta.title;
   setMetaTag('name', 'description', meta.description);
   setMetaTag('name', 'keywords', keywords);
-  setMetaTag('name', 'robots', 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1');
+  setIndexableRobots();
   setMetaTag('property', 'og:type', 'website');
   setMetaTag('property', 'og:title', meta.title);
   setMetaTag('property', 'og:description', meta.description);
@@ -231,18 +257,18 @@ export function applyHomeSeo(
       {
         '@type': 'WebSite',
         name: SITE_NAME,
-        url: baseUrl,
+        url: homeUrl,
         potentialAction: {
           '@type': 'SearchAction',
-          target: `${baseUrl}?q={search_term_string}`,
+          target: `${origin}/?q={search_term_string}`,
           'query-input': 'required name=search_term_string',
         },
       },
       {
         '@type': 'Organization',
         name: SITE_NAME,
-        url: baseUrl,
-        logo: `${window.location.origin}${DEFAULT_OG_IMAGE_PATH}`,
+        url: homeUrl,
+        logo: `${origin}${DEFAULT_OG_IMAGE_PATH}`,
         sameAs: [
           'https://rajasthanvacancy.online/',
           'https://t.me/rajasthanvacancyonline',
@@ -256,7 +282,7 @@ export function applyHomeSeo(
           '@type': 'ListItem',
           position: idx + 1,
           name: v.title,
-          url: `${baseUrl}?vacancy=${v.id}`,
+          url: `${origin}/${encodeURIComponent(v.id)}/`,
         })),
       },
       ...(!trimmedTag && activeSection === 'all'
@@ -279,13 +305,14 @@ export function applyHomeSeo(
 }
 
 export function applyVacancySeo(vacancy: VacancyRecord) {
-  const baseUrl = `${window.location.origin}${window.location.pathname}`;
-  const canonicalUrl = `${baseUrl}?vacancy=${vacancy.id}`;
+  const origin = getSiteOrigin();
+  const homeUrl = `${origin}/`;
+  const canonicalUrl = `${origin}/${encodeURIComponent(vacancy.id)}/`;
   const title = `${vacancy.shortTitle} (${vacancy.totalPosts}) | ${SITE_NAME}`;
   const description = clampDescription(vacancy.shortInfo);
   const postTags = getVacancyTags(vacancy);
   const discoverImage = getDiscoverImage(vacancy);
-  const socialImageUrl = `${window.location.origin}${discoverImage.src}`;
+  const socialImageUrl = `${origin}${discoverImage.src}`;
   const datePosted = toIsoDate(vacancy.postDate) || '2026-12-09';
   const validThrough = toIsoDate(vacancy.lastDate);
   const categoryName = CATEGORY_SEO[vacancy.category]?.title.split('–')[0].trim() || 'Updates';
@@ -294,7 +321,7 @@ export function applyVacancySeo(vacancy: VacancyRecord) {
   document.title = title;
   setMetaTag('name', 'description', description);
   setMetaTag('name', 'keywords', postTags.join(', '));
-  setMetaTag('name', 'robots', 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1');
+  setIndexableRobots();
   setMetaTag('property', 'og:type', 'article');
   setMetaTag('property', 'og:title', title);
   setMetaTag('property', 'og:description', description);
@@ -378,7 +405,7 @@ export function applyVacancySeo(vacancy: VacancyRecord) {
             name: SITE_NAME,
             logo: {
               '@type': 'ImageObject',
-              url: `${window.location.origin}${DEFAULT_OG_IMAGE_PATH}`,
+              url: `${origin}${DEFAULT_OG_IMAGE_PATH}`,
             },
           },
         };
@@ -390,12 +417,12 @@ export function applyVacancySeo(vacancy: VacancyRecord) {
       {
         '@type': 'BreadcrumbList',
         itemListElement: [
-          { '@type': 'ListItem', position: 1, name: 'Home', item: baseUrl },
+          { '@type': 'ListItem', position: 1, name: 'Home', item: homeUrl },
           {
             '@type': 'ListItem',
             position: 2,
             name: categoryName,
-            item: `${baseUrl}?category=${vacancy.category}`,
+            item: `${origin}/?category=${vacancy.category}`,
           },
           { '@type': 'ListItem', position: 3, name: vacancy.shortTitle, item: canonicalUrl },
         ],
@@ -416,17 +443,17 @@ export function applyVacancySeo(vacancy: VacancyRecord) {
 }
 
 export function applyPolicySeo(pageId: PolicyPageId) {
-  const baseUrl = `${window.location.origin}${window.location.pathname}`;
-  const canonicalUrl = `${baseUrl}?page=${pageId}`;
+  const origin = getSiteOrigin();
+  const canonicalUrl = `${origin}/${encodeURIComponent(pageId)}/`;
   const meta = POLICY_SEO[pageId];
-  const socialImageUrl = `${window.location.origin}${DEFAULT_OG_IMAGE_PATH}`;
+  const socialImageUrl = `${origin}${DEFAULT_OG_IMAGE_PATH}`;
 
   clearArticleMetaTags();
   setDocumentLangAndLocale(false);
   document.title = meta.title;
   setMetaTag('name', 'description', meta.description);
   setMetaTag('name', 'keywords', 'Rajasthan Vacancy, Privacy Policy, Disclaimer, Terms, Contact');
-  setMetaTag('name', 'robots', 'index, follow');
+  setIndexableRobots();
   setMetaTag('property', 'og:type', 'website');
   setMetaTag('property', 'og:title', meta.title);
   setMetaTag('property', 'og:description', meta.description);

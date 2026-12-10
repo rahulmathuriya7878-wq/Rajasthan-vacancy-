@@ -157,7 +157,7 @@ export function YojanaSection({
               {leadStory && (
                 <article className="border-b border-[#E7E2D8] pb-6">
                   <a
-                    href={`?vacancy=${leadStory.id}`}
+                    href={`/${leadStory.id}/`}
                     onClick={(e) => {
                       e.preventDefault();
                       onOpenVacancy(leadStory.id);
@@ -222,7 +222,7 @@ export function YojanaSection({
                   {secondaryStories.map((scheme) => (
                     <article key={scheme.id} className="flex flex-col">
                       <a
-                        href={`?vacancy=${scheme.id}`}
+                        href={`/${scheme.id}/`}
                         onClick={(e) => {
                           e.preventDefault();
                           onOpenVacancy(scheme.id);

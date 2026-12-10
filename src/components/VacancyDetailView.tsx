@@ -534,7 +534,7 @@ export function VacancyDetailView({
                   {bottomLatest.map((item) => (
                     <li key={item.id}>
                       <a
-                        href={`?vacancy=${item.id}`}
+                        href={`/${item.id}/`}
                         onClick={(e) => {
                           e.preventDefault();
                           onOpenVacancy(item.id);
@@ -555,7 +555,7 @@ export function VacancyDetailView({
                   {bottomRelated.map((item) => (
                     <li key={item.id}>
                       <a
-                        href={`?vacancy=${item.id}`}
+                        href={`/${item.id}/`}
                         onClick={(e) => {
                           e.preventDefault();
                           onOpenVacancy(item.id);
@@ -586,7 +586,7 @@ export function VacancyDetailView({
               {postTags.map((tag) => (
                 <a
                   key={tag}
-                  href={`?tag=${encodeURIComponent(tag)}`}
+                  href={`/?tag=${encodeURIComponent(tag)}`}
                   onClick={(e) => {
                     e.preventDefault();
                     onSelectTag?.(tag);

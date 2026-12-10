@@ -75,13 +75,16 @@ export function Footer({ onOpenPolicy }: FooterProps) {
               </li>
               {POLICY_NAV_ITEMS.map((item) => (
                 <li key={item.id}>
-                  <button
-                    type="button"
-                    onClick={() => onOpenPolicy(item.id)}
+                  <a
+                    href={`/${item.id}/`}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      onOpenPolicy(item.id);
+                    }}
                     className="text-[#0000CC] hover:text-[#AB183D] hover:underline font-medium cursor-pointer text-left"
                   >
                     {item.label}
-                  </button>
+                  </a>
                 </li>
               ))}
             </ul>

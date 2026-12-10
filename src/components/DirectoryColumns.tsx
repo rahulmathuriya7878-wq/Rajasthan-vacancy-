@@ -59,7 +59,7 @@ function DirectoryBox({
           {visibleItems.map((item) => (
             <li key={item.id} className="text-[#1C1917] leading-snug">
               <a
-                href={`?vacancy=${item.id}`}
+                href={`/${item.id}/`}
                 onClick={(e) => {
                   e.preventDefault();
                   onOpenVacancy(item.id);

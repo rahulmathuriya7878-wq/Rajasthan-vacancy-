@@ -52,6 +52,16 @@ const VALID_CATEGORIES: VacancyCategory[] = [
 ];
 
 function readInitialRoute(): ActiveRoute {
+  const pathname = window.location.pathname.replace(/^\/+|\/+$/g, '');
+  if (pathname) {
+    if (VACANCIES.some((v) => v.id === pathname)) {
+      return { kind: 'vacancy', id: pathname };
+    }
+    if (POLICY_NAV_ITEMS.some((p) => p.id === pathname)) {
+      return { kind: 'policy', pageId: pathname as PolicyPageId };
+    }
+  }
+
   const params = new URLSearchParams(window.location.search);
   const queryVacancy = params.get('vacancy');
   if (queryVacancy && VACANCIES.some((v) => v.id === queryVacancy)) {
@@ -119,6 +129,16 @@ export default function App() {
 
   useEffect(() => {
     const syncFromUrl = () => {
+      const params = new URLSearchParams(window.location.search);
+      const legacyVacancy = params.get('vacancy')?.trim();
+      if (legacyVacancy && /^[a-z0-9-]+$/i.test(legacyVacancy)) {
+        window.history.replaceState(null, '', `/${encodeURIComponent(legacyVacancy)}/`);
+      } else {
+        const legacyPage = params.get('page')?.trim();
+        if (legacyPage && /^[a-z0-9-]+$/i.test(legacyPage)) {
+          window.history.replaceState(null, '', `/${encodeURIComponent(legacyPage)}/`);
+        }
+      }
       setRoute(readInitialRoute());
       setActiveSection(readInitialSection());
       setActiveTag(readInitialTag());
@@ -190,14 +210,14 @@ export default function App() {
   const openVacancy = (id: string) => {
     setActiveTag(null);
     setRoute({ kind: 'vacancy', id });
-    window.history.pushState(null, '', `${window.location.pathname}?vacancy=${encodeURIComponent(id)}`);
+    window.history.pushState(null, '', `/${encodeURIComponent(id)}/`);
     window.scrollTo(0, 0);
   };
 
   const openPolicy = (pageId: PolicyPageId) => {
     setActiveTag(null);
     setRoute({ kind: 'policy', pageId });
-    window.history.pushState(null, '', `${window.location.pathname}?page=${encodeURIComponent(pageId)}`);
+    window.history.pushState(null, '', `/${encodeURIComponent(pageId)}/`);
     window.scrollTo(0, 0);
   };
 
@@ -207,7 +227,7 @@ export default function App() {
     setRoute({ kind: 'home' });
     setActiveSection('all');
     setActiveTag(clean);
-    window.history.pushState(null, '', `${window.location.pathname}?tag=${encodeURIComponent(clean)}`);
+    window.history.pushState(null, '', `/?tag=${encodeURIComponent(clean)}`);
     window.scrollTo(0, 0);
   };
 
@@ -215,7 +235,7 @@ export default function App() {
     setRoute({ kind: 'home' });
     setActiveSection('all');
     setActiveTag(null);
-    window.history.pushState(null, '', window.location.pathname);
+    window.history.pushState(null, '', '/');
     window.scrollTo(0, 0);
   };
 
@@ -223,10 +243,7 @@ export default function App() {
     setRoute({ kind: 'home' });
     setActiveSection(section);
     setActiveTag(null);
-    const nextUrl =
-      section === 'all'
-        ? window.location.pathname
-        : `${window.location.pathname}?category=${encodeURIComponent(section)}`;
+    const nextUrl = section === 'all' ? '/' : `/?category=${encodeURIComponent(section)}`;
     window.history.pushState(null, '', nextUrl);
     window.scrollTo(0, 0);
   };

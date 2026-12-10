@@ -68,7 +68,7 @@ export function Navbar({
         <div className="max-w-[1400px] mx-auto px-3 sm:px-6 py-4 sm:py-5 flex items-center justify-center sm:justify-start gap-4 sm:gap-6">
           {/* Emblem Seal Logo */}
           <a
-            href="#top"
+            href="/"
             onClick={(e) => {
               e.preventDefault();
               handleNavClick('all');
@@ -112,7 +112,7 @@ export function Navbar({
           {/* Brand Title & Website URL */}
           <div className="min-w-0">
             <a
-              href="#top"
+              href="/"
               onClick={(e) => {
                 e.preventDefault();
                 handleNavClick('all');
