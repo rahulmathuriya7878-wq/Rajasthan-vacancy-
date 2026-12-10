@@ -80,7 +80,7 @@ export function PostShareBar({
         <button
           type="button"
           onClick={handleNativeShare}
-          className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-md bg-[#1565C0] hover:bg-[#0D47A1] text-white font-bold text-xs transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+          className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-md bg-[#9B1C1C] hover:bg-[#7F1D1D] text-white font-bold text-xs transition-colors whitespace-nowrap shrink-0 cursor-pointer"
         >
           <Share2 className="w-4 h-4 shrink-0" aria-hidden="true" />
           <span>{isHindi ? 'शेयर' : 'Share'}</span>
