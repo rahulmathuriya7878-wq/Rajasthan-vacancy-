@@ -72,7 +72,7 @@ export interface VacancyFaqItem {
   answer: string;
 }
 
-export type YojanaBlogTopic = 'yuva-shiksha' | 'mahila-balika' | 'kisan-swasthya';
+type YojanaBlogTopic = 'yuva-shiksha' | 'mahila-balika' | 'kisan-swasthya';
 
 export interface YojanaBlogMeta {
   topic: YojanaBlogTopic;

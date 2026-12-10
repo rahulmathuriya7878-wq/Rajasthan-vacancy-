@@ -1,6 +1,6 @@
 import { VacancyRecord } from '../types/vacancy';
 
-export interface DiscoverImageInfo {
+interface DiscoverImageInfo {
   src: string;
   alt: string;
   caption: string;

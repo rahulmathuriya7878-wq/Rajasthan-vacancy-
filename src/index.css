@@ -17,10 +17,6 @@
   }
 }
 
-.tabular-nums {
-  font-variant-numeric: tabular-nums;
-}
-
 @keyframes ticker-scroll {
   0% {
     transform: translateX(0%);
