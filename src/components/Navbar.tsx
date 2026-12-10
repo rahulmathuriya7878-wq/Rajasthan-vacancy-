@@ -236,7 +236,7 @@ export function Navbar({
           <div className="bg-white text-[#1C1917] border-b border-[#D6D0C4] px-3 py-3">
             <div className="max-w-[800px] mx-auto space-y-2">
               <div className="relative">
-                <Search className="w-4 h-4 text-[#78716C] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+                <Search className="w-4 h-4 text-[#57534E] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
                 <input
                   type="text"
                   autoFocus

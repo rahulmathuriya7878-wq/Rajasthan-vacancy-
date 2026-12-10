@@ -51,7 +51,7 @@ function DirectoryBox({
       </div>
 
       {items.length === 0 ? (
-        <div className="p-4 sm:p-6 text-center text-xs sm:text-sm text-[#78716C]">
+        <div className="p-4 sm:p-6 text-center text-xs sm:text-sm text-[#57534E]">
           No notices in {config.title}.
         </div>
       ) : (

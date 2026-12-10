@@ -73,7 +73,7 @@
       }
     </script>
   </head>
-  <body class="bg-[#F8F7F4] text-[#1C1917] antialiased selection:bg-[#9B1C1C]/15 selection:text-[#9B1C1C]">
+  <body class="bg-[#F8F7F4] text-[#1C1917] antialiased selection:bg-[#1565C0]/15 selection:text-[#0D47A1]">
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
     <script>
@@ -92,10 +92,28 @@
           document.head.appendChild(gtm);
         }
 
+        function isAllowedAdHost() {
+          var host = (window.location.hostname || '').toLowerCase();
+          if (!host) return false;
+          if (
+            host === 'localhost' ||
+            host === '127.0.0.1' ||
+            host === '0.0.0.0' ||
+            host.endsWith('.run.app') ||
+            host.endsWith('.webcontainer.io') ||
+            host.endsWith('.stackblitz.io') ||
+            host.endsWith('.local')
+          ) {
+            return false;
+          }
+          return true;
+        }
+
         function loadAdSense() {
-          if (adsLoaded) return;
-          var viewportWidth = document.documentElement ? document.documentElement.clientWidth : 0;
-          if (viewportWidth < 200 || document.visibilityState === 'hidden') return;
+          if (adsLoaded || !isAllowedAdHost()) return;
+          var docWidth = document.documentElement ? document.documentElement.clientWidth : 0;
+          var bodyWidth = document.body ? document.body.getBoundingClientRect().width : 0;
+          if (docWidth < 200 || bodyWidth < 200 || document.visibilityState !== 'visible') return;
           adsLoaded = true;
 
           if (!document.querySelector('script[src*="pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"]')) {
@@ -117,7 +135,7 @@
         function loadThirdPartyScripts() {
           loadGtm();
           loadAdSense();
-          if (!adsLoaded) {
+          if (!adsLoaded && isAllowedAdHost()) {
             window.addEventListener('resize', loadAdSense, { passive: true });
             document.addEventListener('visibilitychange', loadAdSense);
           }

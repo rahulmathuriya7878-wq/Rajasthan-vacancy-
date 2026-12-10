@@ -80,7 +80,7 @@ export function PolicyPageView({
                   onClick={() => onSelectPage(item.id)}
                   className={`w-full text-left px-4 py-3 text-sm transition-colors cursor-pointer ${
                     active
-                      ? 'bg-[#FAF8F5] text-[#9B1C1C] font-semibold'
+                      ? 'bg-[#EFF6FF] text-[#0D47A1] font-semibold'
                       : 'text-[#44403C] hover:bg-[#FAF8F5] hover:text-[#1C1917]'
                   }`}
                 >
@@ -96,7 +96,7 @@ export function PolicyPageView({
           {pageId === 'privacy-policy' && (
             <div className="space-y-5 max-w-prose">
               <div className="pb-4 border-b border-[#EFECE6]">
-                <p className="text-xs font-medium text-[#9B1C1C]">Last Updated: December 2026</p>
+                <p className="text-xs font-medium text-[#1565C0]">Last Updated: December 2026</p>
                 <h1 className="font-display text-2xl sm:text-3xl font-bold text-[#1C1917] mt-1">
                   Privacy Policy
                 </h1>
@@ -164,7 +164,7 @@ export function PolicyPageView({
                     onClick={() => handlePreferenceChange('non-personalized')}
                     className={`px-3.5 py-2 text-xs font-semibold rounded-md border cursor-pointer transition-colors ${
                       adPreference === 'non-personalized'
-                        ? 'bg-[#9B1C1C] text-white border-[#9B1C1C]'
+                        ? 'bg-[#0D47A1] text-white border-[#0D47A1]'
                         : 'bg-white text-[#44403C] border-[#D6D0C4] hover:bg-[#EFECE6]'
                     }`}
                   >
@@ -202,7 +202,7 @@ export function PolicyPageView({
           {pageId === 'disclaimer' && (
             <div className="space-y-5 max-w-prose">
               <div className="pb-4 border-b border-[#EFECE6]">
-                <p className="text-xs font-medium text-[#9B1C1C]">Official Notice Disclaimer</p>
+                <p className="text-xs font-medium text-[#1565C0]">Official Notice Disclaimer</p>
                 <h1 className="font-display text-2xl sm:text-3xl font-bold text-[#1C1917] mt-1">
                   Disclaimer
                 </h1>
@@ -238,7 +238,7 @@ export function PolicyPageView({
           {pageId === 'terms' && (
             <div className="space-y-5 max-w-prose">
               <div className="pb-4 border-b border-[#EFECE6]">
-                <p className="text-xs font-medium text-[#9B1C1C]">User Agreement</p>
+                <p className="text-xs font-medium text-[#1565C0]">User Agreement</p>
                 <h1 className="font-display text-2xl sm:text-3xl font-bold text-[#1C1917] mt-1">
                   Terms &amp; Conditions
                 </h1>
@@ -274,7 +274,7 @@ export function PolicyPageView({
           {pageId === 'about-us' && (
             <div className="space-y-5 max-w-prose">
               <div className="pb-4 border-b border-[#EFECE6]">
-                <p className="text-xs font-medium text-[#9B1C1C]">Publisher Overview</p>
+                <p className="text-xs font-medium text-[#1565C0]">Publisher Overview</p>
                 <h1 className="font-display text-2xl sm:text-3xl font-bold text-[#1C1917] mt-1">
                   About Rajasthan Vacancy
                 </h1>
@@ -306,7 +306,7 @@ export function PolicyPageView({
           {pageId === 'contact-us' && (
             <div className="space-y-6 max-w-prose">
               <div className="pb-4 border-b border-[#EFECE6]">
-                <p className="text-xs font-medium text-[#9B1C1C]">Publisher Support &amp; Corrections</p>
+                <p className="text-xs font-medium text-[#1565C0]">Publisher Support &amp; Corrections</p>
                 <h1 className="font-display text-2xl sm:text-3xl font-bold text-[#1C1917] mt-1">
                   Contact Us
                 </h1>
@@ -318,7 +318,7 @@ export function PolicyPageView({
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 p-4 bg-[#FAF8F5] border border-[#E5E0D8] rounded-lg text-xs sm:text-sm">
                 <div className="flex items-start gap-2.5">
-                  <Mail className="w-4 h-4 text-[#9B1C1C] shrink-0 mt-0.5" aria-hidden="true" />
+                  <Mail className="w-4 h-4 text-[#1565C0] shrink-0 mt-0.5" aria-hidden="true" />
                   <div>
                     <p className="font-semibold text-[#1C1917]">Editorial &amp; Compliance Email</p>
                     <p className="text-[#57534E]">support@rajasthanvacancy.online</p>
@@ -364,7 +364,7 @@ export function PolicyPageView({
                         value={contactName}
                         onChange={(e) => setContactName(e.target.value)}
                         placeholder="Your name"
-                        className="w-full h-10 px-3 text-sm bg-[#F8F7F4] border border-[#D6D0C4] rounded-lg focus:outline-none focus:border-[#9B1C1C]"
+                        className="w-full h-10 px-3 text-sm bg-[#F8F7F4] border border-[#D6D0C4] rounded-lg focus:outline-none focus:border-[#1565C0]"
                       />
                     </div>
                     <div>
@@ -378,7 +378,7 @@ export function PolicyPageView({
                         value={contactEmail}
                         onChange={(e) => setContactEmail(e.target.value)}
                         placeholder="you@example.com"
-                        className="w-full h-10 px-3 text-sm bg-[#F8F7F4] border border-[#D6D0C4] rounded-lg focus:outline-none focus:border-[#9B1C1C]"
+                        className="w-full h-10 px-3 text-sm bg-[#F8F7F4] border border-[#D6D0C4] rounded-lg focus:outline-none focus:border-[#1565C0]"
                       />
                     </div>
                   </div>
@@ -391,7 +391,7 @@ export function PolicyPageView({
                       id="contact-subject"
                       value={contactSubject}
                       onChange={(e) => setContactSubject(e.target.value)}
-                      className="w-full h-10 px-3 text-sm bg-[#F8F7F4] border border-[#D6D0C4] rounded-lg focus:outline-none focus:border-[#9B1C1C]"
+                      className="w-full h-10 px-3 text-sm bg-[#F8F7F4] border border-[#D6D0C4] rounded-lg focus:outline-none focus:border-[#1565C0]"
                     >
                       <option>Vacancy Correction / Update</option>
                       <option>Privacy / GDPR / Cookie Request</option>
@@ -411,13 +411,13 @@ export function PolicyPageView({
                       value={contactMessage}
                       onChange={(e) => setContactMessage(e.target.value)}
                       placeholder="Describe the recruitment notice, link, or policy inquiry..."
-                      className="w-full p-3 text-sm bg-[#F8F7F4] border border-[#D6D0C4] rounded-lg focus:outline-none focus:border-[#9B1C1C]"
+                      className="w-full p-3 text-sm bg-[#F8F7F4] border border-[#D6D0C4] rounded-lg focus:outline-none focus:border-[#1565C0]"
                     />
                   </div>
 
                   <button
                     type="submit"
-                    className="px-5 py-2.5 text-sm font-semibold text-white bg-[#9B1C1C] hover:bg-[#7F1D1D] rounded-lg transition-colors cursor-pointer"
+                    className="px-5 py-2.5 text-sm font-semibold text-white bg-[#1565C0] hover:bg-[#0D47A1] rounded-lg transition-colors cursor-pointer"
                   >
                     Submit Message
                   </button>
@@ -429,7 +429,7 @@ export function PolicyPageView({
           {pageId === 'dmca' && (
             <div className="space-y-5 max-w-prose">
               <div className="pb-4 border-b border-[#EFECE6]">
-                <p className="text-xs font-medium text-[#9B1C1C]">Copyright Compliance</p>
+                <p className="text-xs font-medium text-[#1565C0]">Copyright Compliance</p>
                 <h1 className="font-display text-2xl sm:text-3xl font-bold text-[#1C1917] mt-1">
                   DMCA &amp; Copyright Policy
                 </h1>

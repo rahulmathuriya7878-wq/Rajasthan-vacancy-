@@ -173,7 +173,7 @@ export function YojanaBlogArticleView({
                     <th className="py-2.5 px-4 bg-[#FAF8F5] font-semibold text-[#1C1917] border-r border-[#E5E0D8]">
                       वर्तमान स्थिति / अंतिम तिथि
                     </th>
-                    <td className="py-2.5 px-4 font-semibold text-[#9B1C1C]">
+                    <td className="py-2.5 px-4 font-semibold text-[#14532D]">
                       {meta?.statusHindi || article.lastDate}
                     </td>
                   </tr>
@@ -316,7 +316,7 @@ export function YojanaBlogArticleView({
                     className="grid grid-cols-1 sm:grid-cols-2 px-4 py-2.5 text-sm bg-[#FAF8F5]"
                   >
                     <span className="font-semibold text-[#1C1917]">{d.label}</span>
-                    <span className={d.highlight ? 'font-bold text-[#9B1C1C]' : 'text-[#292524]'}>
+                    <span className={d.highlight ? 'font-bold text-[#14532D]' : 'text-[#292524]'}>
                       {d.value}
                     </span>
                   </div>
@@ -332,7 +332,7 @@ export function YojanaBlogArticleView({
                       href={link.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 font-bold text-[#14532D] hover:text-[#9B1C1C] underline whitespace-nowrap shrink-0"
+                      className="inline-flex items-center gap-1.5 font-bold text-[#14532D] hover:text-[#0D47A1] underline whitespace-nowrap shrink-0"
                     >
                       <span>{link.actionLabel}</span>
                       <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />

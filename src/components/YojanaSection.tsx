@@ -121,7 +121,7 @@ export function YojanaSection({
           <div className="px-4 sm:px-6 py-3 bg-[#FAF8F5] border-b border-[#E5E0D8] flex justify-end">
             <div className="relative w-full md:w-80">
               <Search
-                className="w-4 h-4 text-[#78716C] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"
+                className="w-4 h-4 text-[#57534E] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"
                 aria-hidden="true"
               />
               <input
@@ -130,7 +130,7 @@ export function YojanaSection({
                 onChange={(e) => setSearchText(e.target.value)}
                 placeholder="योजना खोजें (जैसे: स्कूटी, लाडो, किसान)..."
                 aria-label="राजस्थान सरकारी योजना खोजें"
-                className="w-full h-9 pl-9 pr-3 text-xs sm:text-sm bg-white border border-[#D6D0C4] rounded-md text-[#1C1917] placeholder:text-[#78716C] focus:outline-none focus:border-[#14532D]"
+                className="w-full h-9 pl-9 pr-3 text-xs sm:text-sm bg-white border border-[#D6D0C4] rounded-md text-[#1C1917] placeholder:text-[#57534E] focus:outline-none focus:border-[#14532D]"
               />
             </div>
           </div>

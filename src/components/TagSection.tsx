@@ -30,7 +30,7 @@ export function PopularTagsBar({ vacancies, onSelectTag }: PopularTagsBarProps) 
       <div className="bg-white border border-[#E5E0D8] rounded-md p-4 sm:p-5">
         <div className="flex items-center justify-between gap-3 pb-3 mb-3.5 border-b border-[#E5E0D8]">
           <div className="flex items-center gap-2">
-            <Tag className="w-4 h-4 text-[#9B1C1C]" aria-hidden="true" />
+            <Tag className="w-4 h-4 text-[#1565C0]" aria-hidden="true" />
             <h2
               id="popular-tags-heading"
               className="font-display text-base sm:text-lg font-bold text-[#1C1917]"
@@ -52,10 +52,10 @@ export function PopularTagsBar({ vacancies, onSelectTag }: PopularTagsBarProps) 
                 e.preventDefault();
                 onSelectTag(tag);
               }}
-              className="inline-flex items-center gap-1.5 rounded border border-[#D6D0C4] bg-[#FAF8F5] hover:border-[#9B1C1C] hover:bg-[#FEF2F2] hover:text-[#9B1C1C] text-[#1C1917] text-xs sm:text-[13px] font-medium px-2.5 py-1.5 whitespace-nowrap transition-colors cursor-pointer"
+              className="inline-flex items-center gap-1.5 rounded border border-[#D6D0C4] bg-[#FAF8F5] hover:border-[#1565C0] hover:bg-[#EFF6FF] hover:text-[#0D47A1] text-[#1C1917] text-xs sm:text-[13px] font-medium px-2.5 py-1.5 whitespace-nowrap transition-colors cursor-pointer"
             >
               <span>#{tag}</span>
-              <span className="text-[11px] text-[#78716C] tabular-nums">({count})</span>
+              <span className="text-[11px] text-[#57534E] tabular-nums">({count})</span>
             </a>
           ))}
         </div>
@@ -96,20 +96,20 @@ export function TagResultsView({
                 e.preventDefault();
                 onClearTag();
               }}
-              className="hover:text-[#9B1C1C] hover:underline font-medium cursor-pointer"
+              className="hover:text-[#0D47A1] hover:underline font-medium cursor-pointer"
             >
               Home
             </a>
             <span aria-hidden="true">/</span>
             <span>Tag</span>
             <span aria-hidden="true">/</span>
-            <span className="font-semibold text-[#9B1C1C]">#{tag}</span>
+            <span className="font-semibold text-[#0D47A1]">#{tag}</span>
           </div>
           <h1
             id="tag-archive-heading"
             className="font-display text-xl sm:text-2xl font-bold text-[#1C1917] flex items-center gap-2"
           >
-            <Tag className="w-5 h-5 text-[#9B1C1C] shrink-0" aria-hidden="true" />
+            <Tag className="w-5 h-5 text-[#1565C0] shrink-0" aria-hidden="true" />
             <span>
               #{tag}{' '}
               <span className="text-sm sm:text-base font-medium text-[#57534E]">
@@ -122,7 +122,7 @@ export function TagResultsView({
         <button
           type="button"
           onClick={onClearTag}
-          className="inline-flex items-center gap-1.5 self-start sm:self-auto rounded border border-[#D6D0C4] bg-[#FAF8F5] hover:border-[#9B1C1C] hover:text-[#9B1C1C] text-[#1C1917] text-xs sm:text-sm font-semibold px-3 py-2 cursor-pointer transition-colors"
+          className="inline-flex items-center gap-1.5 self-start sm:self-auto rounded border border-[#D6D0C4] bg-[#FAF8F5] hover:border-[#1565C0] hover:bg-[#EFF6FF] hover:text-[#0D47A1] text-[#1C1917] text-xs sm:text-sm font-semibold px-3 py-2 cursor-pointer transition-colors"
         >
           <ArrowLeft className="w-4 h-4" aria-hidden="true" />
           <span>Back to Home</span>
@@ -136,11 +136,11 @@ export function TagResultsView({
             return (
               <article
                 key={item.id}
-                className="bg-white border border-[#E5E0D8] hover:border-[#9B1C1C] rounded-md p-4 flex flex-col justify-between gap-3 transition-colors"
+                className="bg-white border border-[#E5E0D8] hover:border-[#1565C0] rounded-md p-4 flex flex-col justify-between gap-3 transition-colors"
               >
                 <div className="space-y-2">
                   <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[#57534E]">
-                    <span className="rounded border border-[#E5E0D8] bg-[#FAF8F5] text-[#9B1C1C] font-semibold px-2 py-0.5">
+                    <span className="rounded border border-[#BFDBFE] bg-[#EFF6FF] text-[#0D47A1] font-semibold px-2 py-0.5">
                       {CATEGORY_DISPLAY[item.category]}
                     </span>
                     <span className="tabular-nums">{item.postDate}</span>
@@ -153,7 +153,7 @@ export function TagResultsView({
                         e.preventDefault();
                         onOpenVacancy(item.id);
                       }}
-                      className="text-[#1C1917] hover:text-[#9B1C1C] hover:underline cursor-pointer"
+                      className="text-[#1C1917] hover:text-[#0D47A1] hover:underline cursor-pointer"
                     >
                       {item.title}
                     </a>
@@ -185,8 +185,8 @@ export function TagResultsView({
                           onClick={() => onSelectTag(t)}
                           className={`rounded border text-[11px] px-2 py-0.5 whitespace-nowrap cursor-pointer transition-colors ${
                             isCurrent
-                              ? 'border-[#9B1C1C] bg-[#FEF2F2] text-[#9B1C1C] font-semibold'
-                              : 'border-[#E5E0D8] bg-[#FAF8F5] text-[#57534E] hover:border-[#9B1C1C] hover:text-[#9B1C1C]'
+                              ? 'border-[#1565C0] bg-[#EFF6FF] text-[#0D47A1] font-semibold'
+                              : 'border-[#E5E0D8] bg-[#FAF8F5] text-[#57534E] hover:border-[#1565C0] hover:bg-[#EFF6FF] hover:text-[#0D47A1]'
                           }`}
                         >
                           #{t}
@@ -201,7 +201,7 @@ export function TagResultsView({
                       e.preventDefault();
                       onOpenVacancy(item.id);
                     }}
-                    className="inline-flex items-center gap-1 text-xs font-bold text-[#9B1C1C] hover:underline whitespace-nowrap cursor-pointer"
+                    className="inline-flex items-center gap-1 text-xs font-bold text-[#0D47A1] hover:underline whitespace-nowrap cursor-pointer"
                   >
                     <span>View Details</span>
                     <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
@@ -222,7 +222,7 @@ export function TagResultsView({
                 key={suggested}
                 type="button"
                 onClick={() => onSelectTag(suggested)}
-                className="rounded border border-[#D6D0C4] bg-[#FAF8F5] hover:border-[#9B1C1C] hover:text-[#9B1C1C] text-xs font-medium px-2.5 py-1.5 cursor-pointer transition-colors"
+                className="rounded border border-[#D6D0C4] bg-[#FAF8F5] hover:border-[#1565C0] hover:bg-[#EFF6FF] hover:text-[#0D47A1] text-xs font-medium px-2.5 py-1.5 cursor-pointer transition-colors"
               >
                 #{suggested}
               </button>

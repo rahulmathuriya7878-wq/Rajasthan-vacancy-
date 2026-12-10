@@ -25,8 +25,25 @@ function getConfiguredClientId(): string {
   return DEFAULT_ADSENSE_CLIENT;
 }
 
+function isAllowedAdHost(): boolean {
+  if (typeof window === 'undefined') return false;
+  const host = (window.location.hostname || '').toLowerCase();
+  if (!host) return false;
+  return !(
+    host === 'localhost' ||
+    host === '127.0.0.1' ||
+    host === '0.0.0.0' ||
+    host.endsWith('.run.app') ||
+    host.endsWith('.webcontainer.io') ||
+    host.endsWith('.stackblitz.io') ||
+    host.endsWith('.local')
+  );
+}
+
 function loadAdSenseScript(clientId: string): Promise<boolean> {
-  if (typeof document === 'undefined' || !clientId) return Promise.resolve(false);
+  if (typeof document === 'undefined' || !clientId || !isAllowedAdHost()) {
+    return Promise.resolve(false);
+  }
 
   if (!document.querySelector('meta[name="google-adsense-account"]')) {
     const meta = document.createElement('meta');
@@ -83,7 +100,7 @@ export function AdSenseUnit({ slotId, slotName, className = '' }: AdSenseUnitPro
     slotId?.trim() ||
     (import.meta.env.VITE_ADSENSE_DEFAULT_SLOT as string | undefined)?.trim() ||
     '';
-  const isLiveConfigured = Boolean(clientId && resolvedSlot);
+  const isLiveConfigured = Boolean(clientId && resolvedSlot && isAllowedAdHost());
 
   useEffect(() => {
     if (!clientId || !isLiveConfigured || !insRef.current) return;
@@ -113,12 +130,16 @@ export function AdSenseUnit({ slotId, slotName, className = '' }: AdSenseUnitPro
         return;
       }
 
-      const availableWidth = el.getBoundingClientRect().width || el.parentElement?.clientWidth || 0;
-      if (availableWidth < 200) {
+      const hasRenderedWidth = (node: HTMLElement) =>
+        node.offsetWidth >= 200 &&
+        node.getBoundingClientRect().width >= 200 &&
+        node.getClientRects().length > 0 &&
+        document.visibilityState === 'visible';
+
+      if (!hasRenderedWidth(el)) {
         if (!resizeObserver && typeof ResizeObserver !== 'undefined') {
           resizeObserver = new ResizeObserver(() => {
-            const width = el.getBoundingClientRect().width || el.parentElement?.clientWidth || 0;
-            if (width >= 200) {
+            if (hasRenderedWidth(el)) {
               resizeObserver?.disconnect();
               resizeObserver = null;
               void tryPushAd();
@@ -132,8 +153,7 @@ export function AdSenseUnit({ slotId, slotName, className = '' }: AdSenseUnitPro
       const scriptReady = await loadAdSenseScript(clientId);
       if (cancelled || pushedRef.current || !scriptReady || !el.isConnected) return;
 
-      const finalWidth = el.getBoundingClientRect().width || el.parentElement?.clientWidth || 0;
-      if (finalWidth < 200) return;
+      if (!hasRenderedWidth(el)) return;
 
       try {
         const pref = localStorage.getItem(AD_PREF_KEY);
@@ -190,7 +210,7 @@ export function AdSenseUnit({ slotId, slotName, className = '' }: AdSenseUnitPro
         }
       >
         {adStatus === 'filled' && (
-          <p className="text-[10px] uppercase tracking-wider text-[#78716C] mb-1">
+          <p className="text-[10px] uppercase tracking-wider text-[#57534E] mb-1">
             Advertisement
           </p>
         )}

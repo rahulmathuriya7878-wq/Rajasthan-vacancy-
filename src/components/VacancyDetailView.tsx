@@ -71,17 +71,17 @@ export function VacancyDetailView({
           <table className="w-full border-collapse">
             <tbody>
               <tr>
-                <td className="w-[95px] sm:w-[165px] align-top text-center pr-2 sm:pr-4 pb-4 font-serif font-bold text-[#FF0000] text-[13px] sm:text-[15px] leading-snug">
+                <td className="w-[95px] sm:w-[165px] align-top text-center pr-2 sm:pr-4 pb-4 font-serif font-bold text-[#CC0000] text-[13px] sm:text-[15px] leading-snug">
                   Name Of Post :
                 </td>
                 <td className="align-top pb-4">
-                  <h1 className="font-serif text-[21px] sm:text-[26px] font-bold text-[#FF0000] leading-tight">
+                  <h1 className="font-serif text-[21px] sm:text-[26px] font-bold text-[#1C1917] leading-tight">
                     {vacancy.title}
                   </h1>
                 </td>
               </tr>
               <tr>
-                <td className="w-[95px] sm:w-[165px] align-top text-center pr-2 sm:pr-4 pb-4 font-serif font-bold text-[#FF0000] text-[13px] sm:text-[15px] leading-snug">
+                <td className="w-[95px] sm:w-[165px] align-top text-center pr-2 sm:pr-4 pb-4 font-serif font-bold text-[#CC0000] text-[13px] sm:text-[15px] leading-snug">
                   Post Date / Update :
                 </td>
                 <td className="align-top pb-4 font-serif text-sm sm:text-[15px] text-[#1C1917] tabular-nums leading-snug">
@@ -89,7 +89,7 @@ export function VacancyDetailView({
                 </td>
               </tr>
               <tr>
-                <td className="w-[95px] sm:w-[165px] align-top text-center pr-2 sm:pr-4 font-serif font-bold text-[#FF0000] text-[13px] sm:text-[15px] leading-snug">
+                <td className="w-[95px] sm:w-[165px] align-top text-center pr-2 sm:pr-4 pb-4 font-serif font-bold text-[#CC0000] text-[13px] sm:text-[15px] leading-snug">
                   Short Information
                 </td>
                 <td className="align-top font-serif text-[14px] sm:text-[15.5px] text-[#1C1917] leading-relaxed">
@@ -120,10 +120,10 @@ export function VacancyDetailView({
         <article className="border-2 border-[#333333] bg-white text-[#1C1917] shadow-sm">
           {/* Box Top Branded Header */}
           <div className="px-3 py-3 text-center border-b border-[#333333]">
-            <h2 className="font-display text-base sm:text-lg font-bold text-[#D32F2F]">
+            <h2 className="font-display text-base sm:text-lg font-bold text-[#B8008C]">
               {vacancy.shortTitle} ({vacancy.totalPosts} Posts)
             </h2>
-            <p className="text-sm sm:text-base font-bold text-[#008000] mt-0.5">
+            <p className="text-sm sm:text-base font-bold text-[#B8008C] mt-0.5">
               {vacancy.title} : Short Details
             </p>
             <p className="text-sm font-bold text-[#000080] mt-0.5">
@@ -133,7 +133,7 @@ export function VacancyDetailView({
 
           {/* MAROON BAR: Important Dates */}
           <section className="border-b border-[#333333]">
-            <div className="bg-[#660018] text-white text-center font-bold text-sm sm:text-base py-1.5 px-3">
+            <div className="bg-[#AB183D] text-white text-center font-bold text-sm sm:text-base py-1.5 px-3">
               Important Dates
             </div>
             <div className="p-3 sm:px-5 sm:py-3.5">
@@ -146,7 +146,7 @@ export function VacancyDetailView({
                         item.yellowHighlight
                           ? 'bg-[#FFFF00] text-black font-bold px-1'
                           : item.highlight
-                          ? 'text-[#D32F2F] font-bold'
+                          ? 'text-[#CC0000] font-bold'
                           : 'font-bold text-black'
                       }
                     >
@@ -163,7 +163,7 @@ export function VacancyDetailView({
 
           {/* MAROON BAR: Application Fee */}
           <section className="border-b border-[#333333]">
-            <div className="bg-[#660018] text-white text-center font-bold text-sm sm:text-base py-1.5 px-3">
+            <div className="bg-[#AB183D] text-white text-center font-bold text-sm sm:text-base py-1.5 px-3">
               Application Fee
             </div>
             <div className="p-3 sm:px-5 sm:py-3.5 text-sm space-y-2">
@@ -171,7 +171,7 @@ export function VacancyDetailView({
                 {vacancy.applicationFee.map((fee) => (
                   <li key={fee.category}>
                     <span>{fee.category} : </span>
-                    <strong className="text-[#D32F2F] tabular-nums">{fee.amount}</strong>
+                    <strong className="text-[#CC0000] tabular-nums">{fee.amount}</strong>
                   </li>
                 ))}
                 {vacancy.paymentModes && vacancy.paymentModes.length > 0 && (
@@ -211,9 +211,9 @@ export function VacancyDetailView({
             </div>
           </section>
 
-          {/* ORANGE-RED BAR: Total Post */}
+          {/* BURNT ORANGE BAR: Total Post */}
           <section className="border-b border-[#333333]">
-            <div className="bg-[#E64A19] text-white text-center font-bold text-sm sm:text-base py-1.5 px-3">
+            <div className="bg-[#B83B00] text-white text-center font-bold text-sm sm:text-base py-1.5 px-3">
               Total Post
             </div>
             <div className="py-2.5 px-4 text-center font-display text-lg sm:text-xl font-bold text-black tabular-nums">
@@ -319,7 +319,7 @@ export function VacancyDetailView({
               </div>
               {vacancy.physicalStandards.male && (
                 <div>
-                  <div className="py-1.5 text-center font-bold text-[#006400] text-sm border-b border-[#333333]">
+                  <div className="py-1.5 text-center font-bold text-[#14532D] text-sm border-b border-[#333333]">
                     For Male Candidates
                   </div>
                   <table className="w-full text-sm border-collapse text-center">
@@ -344,7 +344,7 @@ export function VacancyDetailView({
               )}
               {vacancy.physicalStandards.female && (
                 <div className="border-t border-[#333333]">
-                  <div className="py-1.5 text-center font-bold text-[#006400] text-sm border-b border-[#333333]">
+                  <div className="py-1.5 text-center font-bold text-[#14532D] text-sm border-b border-[#333333]">
                     For Female Candidates
                   </div>
                   <table className="w-full text-sm border-collapse text-center">
@@ -434,7 +434,7 @@ export function VacancyDetailView({
                 href={WHATSAPP_CHANNEL_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group flex items-center justify-between gap-3 px-4 py-2.5 rounded-lg bg-gradient-to-r from-[#15803D] to-[#22C55E] text-white shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all duration-150"
+                className="group flex items-center justify-between gap-3 px-4 py-2.5 rounded-lg bg-gradient-to-r from-[#14532D] to-[#15803D] text-white shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all duration-150"
               >
                 <div className="flex items-center gap-2.5 min-w-0">
                   <WhatsAppIcon className="w-5 h-5 shrink-0" />
@@ -451,7 +451,7 @@ export function VacancyDetailView({
                 href={TELEGRAM_CHANNEL_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group flex items-center justify-between gap-3 px-4 py-2.5 rounded-lg bg-gradient-to-r from-[#0369A1] to-[#0088CC] text-white shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all duration-150"
+                className="group flex items-center justify-between gap-3 px-4 py-2.5 rounded-lg bg-gradient-to-r from-[#075985] to-[#005580] text-white shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all duration-150"
               >
                 <div className="flex items-center gap-2.5 min-w-0">
                   <TelegramIcon className="w-5 h-5 shrink-0" />
@@ -468,7 +468,7 @@ export function VacancyDetailView({
 
           {/* SOME USEFUL IMPORTANT LINKS (Yellow Table) */}
           <section className="border-b border-[#333333]">
-            <div className="py-2 px-3 text-center font-bold text-sm sm:text-base text-[#D32F2F] border-b border-[#333333]">
+            <div className="py-2 px-3 text-center font-bold text-sm sm:text-base text-[#CC0000] border-b border-[#333333]">
               SOME USEFUL IMPORTANT LINKS
             </div>
             <div className="divide-y divide-[#333333] bg-[#FFF59D]">
@@ -482,7 +482,7 @@ export function VacancyDetailView({
                       href={link.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-[#0000CC] hover:text-[#9B1C1C] hover:underline"
+                      className="text-[#0000CC] hover:text-[#AB183D] hover:underline"
                     >
                       {link.actionLabel}
                     </a>
@@ -518,7 +518,7 @@ export function VacancyDetailView({
             <div className="bg-black text-[#FFFF00] font-bold text-sm sm:text-base py-2 px-3">
               {vacancy.shortTitle} · Total Posts: {vacancy.totalPosts}
             </div>
-            <div className="bg-[#9B1C1C] text-white font-bold text-xs sm:text-sm py-2 px-3">
+            <div className="bg-[#AB183D] text-white font-bold text-xs sm:text-sm py-2 px-3">
               RajasthanVacancy.Online — Official Portal For Rajasthan Govt Jobs, Admit Cards &amp; Results
             </div>
           </section>
@@ -539,7 +539,7 @@ export function VacancyDetailView({
                           e.preventDefault();
                           onOpenVacancy(item.id);
                         }}
-                        className="text-[#0000CC] hover:text-[#9B1C1C] hover:underline font-medium cursor-pointer"
+                        className="text-[#0000CC] hover:text-[#AB183D] hover:underline font-medium cursor-pointer"
                       >
                         {item.title}
                       </a>
@@ -560,7 +560,7 @@ export function VacancyDetailView({
                           e.preventDefault();
                           onOpenVacancy(item.id);
                         }}
-                        className="text-[#0000CC] hover:text-[#9B1C1C] hover:underline font-medium cursor-pointer"
+                        className="text-[#0000CC] hover:text-[#AB183D] hover:underline font-medium cursor-pointer"
                       >
                         {item.title}
                       </a>
@@ -580,7 +580,7 @@ export function VacancyDetailView({
           >
             <div className="flex flex-wrap items-center gap-2">
               <span className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-[#1C1917] mr-1">
-                <Tag className="w-3.5 h-3.5 text-[#9B1C1C]" aria-hidden="true" />
+                <Tag className="w-3.5 h-3.5 text-[#1565C0]" aria-hidden="true" />
                 <span>Tags :</span>
               </span>
               {postTags.map((tag) => (
@@ -591,7 +591,7 @@ export function VacancyDetailView({
                     e.preventDefault();
                     onSelectTag?.(tag);
                   }}
-                  className="rounded border border-[#D6D0C4] bg-white hover:border-[#9B1C1C] hover:bg-[#FEF2F2] hover:text-[#9B1C1C] text-[#44403C] text-xs font-medium px-2.5 py-1 whitespace-nowrap transition-colors cursor-pointer"
+                  className="rounded border border-[#D6D0C4] bg-white hover:border-[#1565C0] hover:bg-[#EFF6FF] hover:text-[#0D47A1] text-[#44403C] text-xs font-medium px-2.5 py-1 whitespace-nowrap transition-colors cursor-pointer"
                 >
                   #{tag}
                 </a>

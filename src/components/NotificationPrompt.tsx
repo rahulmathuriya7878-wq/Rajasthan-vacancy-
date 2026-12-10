@@ -75,7 +75,7 @@ export function NotificationPrompt({
               ? 'You are subscribed to rajasthanvacancy.online updates'
               : 'rajasthanvacancy.online want to notify you about the latest updates'}
           </h2>
-          <p className="mt-1 text-xs sm:text-[13px] text-[#6B7280] leading-normal">
+          <p className="mt-1 text-xs sm:text-[13px] text-[#4B5563] leading-normal">
             {isAlreadyAllowed && latestVacancy
               ? `Latest alert: ${latestVacancy.shortTitle}`
               : 'You can unsubscribe from notifications anytime.'}
@@ -89,14 +89,14 @@ export function NotificationPrompt({
           <button
             type="button"
             onClick={onUnsubscribe}
-            className="py-2.5 px-4 rounded-lg text-sm font-medium text-[#374151] hover:bg-[#F3F4F6] transition-colors cursor-pointer"
+            className="py-2.5 px-4 rounded-lg text-sm font-medium text-[#374151] border border-[#D1D5DB] hover:bg-[#F3F4F6] transition-colors cursor-pointer"
           >
             Unsubscribe
           </button>
           <button
             type="button"
             onClick={onClose}
-            className="py-2.5 px-4 rounded-lg text-sm font-semibold text-white bg-[#007BFF] hover:bg-[#0069D9] transition-colors cursor-pointer"
+            className="py-2.5 px-4 rounded-lg text-sm font-semibold text-white bg-[#1565C0] hover:bg-[#0D47A1] transition-colors cursor-pointer"
           >
             Done
           </button>
@@ -106,14 +106,14 @@ export function NotificationPrompt({
           <button
             type="button"
             onClick={onDeny}
-            className="py-2.5 px-4 rounded-lg text-sm font-medium text-[#374151] hover:bg-[#F3F4F6] transition-colors cursor-pointer"
+            className="py-2.5 px-4 rounded-lg text-sm font-medium text-[#374151] border border-[#D1D5DB] hover:bg-[#F3F4F6] transition-colors cursor-pointer"
           >
             Deny
           </button>
           <button
             type="button"
             onClick={onAllow}
-            className="py-2.5 px-4 rounded-lg text-sm font-semibold text-white bg-[#007BFF] hover:bg-[#0069D9] transition-colors cursor-pointer"
+            className="py-2.5 px-4 rounded-lg text-sm font-semibold text-white bg-[#1565C0] hover:bg-[#0D47A1] transition-colors cursor-pointer"
           >
             Allow
           </button>
@@ -121,7 +121,7 @@ export function NotificationPrompt({
       )}
 
       {/* Subtle Portal Footer */}
-      <div className="mt-3 pt-2 border-t border-[#F3F4F6] text-center text-[11px] text-[#9CA3AF]">
+      <div className="mt-3 pt-2 border-t border-[#E5E7EB] text-center text-[11px] text-[#57534E]">
         Instant Rajasthan Job, Admit Card &amp; Result Alerts
       </div>
     </div>

@@ -20,7 +20,7 @@ const BOARD_LINKS = [
 
 export function Footer({ onOpenPolicy }: FooterProps) {
   return (
-    <footer className="bg-white border-t-2 border-[#D2691E] mt-8 cv-auto">
+    <footer className="bg-white border-t-2 border-[#1565C0] mt-8 cv-auto">
       <div className="max-w-[1400px] mx-auto px-3 sm:px-6 py-7 space-y-6">
         {/* Short About Rajasthan Vacancy Block (Above Quick Links) */}
         <div lang="hi" className="pb-5 border-b border-[#E5E0D8] space-y-3">
@@ -48,7 +48,7 @@ export function Footer({ onOpenPolicy }: FooterProps) {
                   href="https://rajasthanvacancy.online/"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-[#0000CC] hover:text-[#AB183D] hover:underline font-medium"
+                  className="text-[#0000CC] hover:text-[#0D47A1] hover:underline font-medium"
                 >
                   Rajasthan Vacancy Home
                 </a>
@@ -58,7 +58,7 @@ export function Footer({ onOpenPolicy }: FooterProps) {
                   href="https://whatsapp.com/channel/0029VbEGx3v6mYPUlPfpXg1V"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-[#15803D] hover:text-[#AB183D] hover:underline font-semibold"
+                  className="text-[#15803D] hover:text-[#0D47A1] hover:underline font-semibold"
                 >
                   Join WhatsApp Channel
                 </a>
@@ -68,7 +68,7 @@ export function Footer({ onOpenPolicy }: FooterProps) {
                   href="https://t.me/rajasthanvacancyonline"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-[#005580] hover:text-[#AB183D] hover:underline font-semibold"
+                  className="text-[#005580] hover:text-[#0D47A1] hover:underline font-semibold"
                 >
                   Join Telegram Channel (@rajasthanvacancyonline)
                 </a>
@@ -81,7 +81,7 @@ export function Footer({ onOpenPolicy }: FooterProps) {
                       e.preventDefault();
                       onOpenPolicy(item.id);
                     }}
-                    className="text-[#0000CC] hover:text-[#AB183D] hover:underline font-medium cursor-pointer text-left"
+                    className="text-[#0000CC] hover:text-[#0D47A1] hover:underline font-medium cursor-pointer text-left"
                   >
                     {item.label}
                   </a>
@@ -102,7 +102,7 @@ export function Footer({ onOpenPolicy }: FooterProps) {
                     href={board.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-[#0000CC] hover:text-[#AB183D] hover:underline font-medium"
+                    className="text-[#0000CC] hover:text-[#0D47A1] hover:underline font-medium"
                   >
                     {board.label}
                   </a>
@@ -120,7 +120,7 @@ export function Footer({ onOpenPolicy }: FooterProps) {
               href="https://rajasthanvacancy.online/"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-[#AB183D] hover:underline"
+              className="text-[#0D47A1] hover:underline"
             >
               https://rajasthanvacancy.online/
             </a>
@@ -128,7 +128,7 @@ export function Footer({ onOpenPolicy }: FooterProps) {
           <p className="max-w-[900px] mx-auto leading-relaxed">
             <strong>Disclaimer:</strong> Information published on Rajasthan Vacancy regarding exam forms, admit cards, results, answer keys, and syllabus is for immediate reference only. Candidates must verify final dates, fee schedules, and eligibility criteria on the respective official government websites before applying.
           </p>
-          <p className="font-medium text-[#78716C] pt-1">
+          <p className="font-medium text-[#57534E] pt-1">
             © 2026 Rajasthan Vacancy (rajasthanvacancy.online) · All Rights Reserved
           </p>
         </div>
