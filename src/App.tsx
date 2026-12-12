@@ -130,7 +130,7 @@ export default function App() {
 
   useEffect(() => {
     if (notifyStatus !== 'unset') return;
-    const timer = window.setTimeout(() => setNotifyPromptOpen(true), 8000);
+    const timer = window.setTimeout(() => setNotifyPromptOpen(true), 120_000);
     return () => window.clearTimeout(timer);
   }, [notifyStatus]);
 

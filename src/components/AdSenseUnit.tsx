@@ -106,18 +106,21 @@ export function AdSenseUnit({ slotId, slotName, className = '' }: AdSenseUnitPro
     if (!clientId || !isLiveConfigured || !insRef.current) return;
 
     const el = insRef.current;
-    const mutationObserver = new MutationObserver(() => {
+    const syncAdStatus = () => {
       const status = el.getAttribute('data-ad-status');
-      if (status === 'filled') {
-        setAdStatus('filled');
-      } else if (status === 'unfilled') {
+      if (status === 'unfilled') {
         setAdStatus('unfilled');
+      } else if (status === 'filled') {
+        const height = el.getBoundingClientRect().height;
+        setAdStatus(height > 10 ? 'filled' : 'pending');
       }
-    });
+    };
+
+    const mutationObserver = new MutationObserver(syncAdStatus);
 
     mutationObserver.observe(el, {
       attributes: true,
-      attributeFilter: ['data-ad-status'],
+      attributeFilter: ['data-ad-status', 'style'],
     });
 
     let cancelled = false;
@@ -209,14 +212,9 @@ export function AdSenseUnit({ slotId, slotName, className = '' }: AdSenseUnitPro
             : 'w-full'
         }
       >
-        {adStatus === 'filled' && (
-          <p className="text-[10px] uppercase tracking-wider text-[#57534E] mb-1">
-            Advertisement
-          </p>
-        )}
         <ins
           ref={insRef}
-          className="adsbygoogle block w-full min-h-[1px]"
+          className="adsbygoogle block w-full min-h-0"
           data-ad-client={clientId}
           data-ad-slot={resolvedSlot}
           data-ad-format="auto"
