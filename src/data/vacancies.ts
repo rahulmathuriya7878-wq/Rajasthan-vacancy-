@@ -3,6 +3,197 @@ import { VacancyRecord } from '../types/vacancy';
 export const VACANCIES: VacancyRecord[] = [
   // ==================== 8 FEATURED + LATEST UPDATES ====================
   {
+    id: 'upsc-nda-1-recruitment-2026',
+    title: 'UPSC NDA-1 Recruitment 2026 Online Form (394 Posts, 12th Pass) – यूपीएससी एनडीए-1 भर्ती नोटिफिकेशन जारी',
+    shortTitle: 'UPSC NDA-1 Online Form 2026 (394 Posts)',
+    featuredSubtitle: '394 Posts · 12th Pass · Last Date 22 Dec',
+    featuredColor: '#8C0101',
+    isFeatured: true,
+    isNew: true,
+    category: 'jobs',
+    department: 'Central / Railway',
+    qualification: '12th Pass',
+    postDate: 'December 12, 2026 10:00 AM',
+    lastDate: '22 December 2026',
+    totalPosts: '394',
+    advtNo: 'UPSC/NDA-NA-I/2027',
+    shortInfo:
+      'Union Public Service Commission (UPSC) has released the official notification for NDA & NA Examination (I) Recruitment for 394 posts across Army, Navy, Air Force Wings and Indian Naval Academy (10+2 Cadet Entry Scheme). Eligible unmarried 12th Pass (and appearing) male and female candidates can apply online at upsconline.nic.in up to 22 December 2026.',
+    importantDates: [
+      { label: 'Notification Released & Apply Start', value: '10 December 2026' },
+      { label: 'Online Apply Last Date', value: '22 December 2026 (Till 06:00 PM)', highlight: true },
+      { label: 'Fee Payment Last Date', value: '22 December 2026' },
+      { label: 'Written Exam Date', value: 'April 2027 (As per UPSC Calendar)', yellowHighlight: true },
+      { label: 'Admit Card Release', value: 'Before Exam' },
+    ],
+    applicationFee: [
+      { category: 'For General / OBC / EWS (Male)', amount: '₹ 100/-' },
+      { category: 'For SC / ST / Female / Sons of JCOs/NCOs/ORs', amount: 'Free (₹ 0/-)' },
+    ],
+    paymentModes: ['Net Banking', 'Debit Card', 'Credit Card', 'UPI', 'SBI Branch Challan'],
+    feeNote: 'Female candidates, SC/ST candidates, and wards of JCOs/NCOs/ORs are exempted from paying the application fee.',
+    ageLimit: {
+      min: 16,
+      max: 19,
+      asOn: '16.5 to 19.5 Years (As per UPSC NDA-1 Birth Date Window)',
+      relaxationNote: 'Only unmarried male and female candidates fulfilling the exact date of birth window prescribed in the UPSC NDA-1 notification are eligible.',
+    },
+    eligibilitySummary: {
+      postLabel: 'UPSC NDA & NA (I) — 394 Posts (12th Pass)',
+      bullets: [
+        'Army Wing of National Defence Academy: 12th Class pass of the 10+2 pattern of School Education or equivalent examination conducted by a State Education Board or a University.',
+        'Air Force & Naval Wings of NDA and 10+2 Cadet Entry Scheme at Indian Naval Academy (INA): 12th Class pass with Physics, Chemistry and Mathematics conducted by a State Education Board or a University.',
+        'Candidates appearing in Class 12th board examination are also eligible to apply provisionally.',
+      ],
+      importantPoints: [
+        'Both unmarried Male and Female candidates can apply for UPSC NDA-1 Recruitment.',
+        'Complete UPSC One Time Registration (OTR) on upsconline.nic.in before filling the online form.',
+      ],
+    },
+    vacancyDetails: [
+      {
+        postName: 'National Defence Academy (Army, Navy & Air Force Wings) & Indian Naval Academy (10+2 Cadet Entry)',
+        totalPosts: '394',
+        eligibility: '12th Pass (PCM required for Air Force, Navy & INA)',
+      },
+    ],
+    selectionMode: [
+      'Stage I: UPSC Written Examination (900 Marks — Mathematics 300 Marks & General Ability Test 600 Marks)',
+      'Stage II: SSB Interview / Intelligence & Personality Test (900 Marks)',
+      'Document Verification & Medical Examination',
+    ],
+    howToApply: [
+      'Visit the official UPSC application portal upsconline.nic.in and complete One Time Registration (OTR) if not already registered.',
+      'Log in with your OTR ID / Email / Mobile and click on "Apply" next to NDA & NA Examination (I).',
+      'Fill in personal details, Class 12th qualification details, academy preferences, and upload your photograph, signature, and Photo ID.',
+      'Pay the ₹ 100/- application fee (if applicable), submit the form before 22 December 2026, and download the confirmation printout.',
+    ],
+    importantLinks: [
+      { label: 'Apply Online (UPSC OTR Portal)', actionLabel: 'Click Here', url: 'https://upsconline.nic.in', kind: 'apply' },
+      { label: 'Download UPSC NDA-1 Notification PDF', actionLabel: 'Click Here', url: 'https://upsc.gov.in', kind: 'notification' },
+      { label: 'UPSC Official Website', actionLabel: 'Click Here', url: 'https://upsc.gov.in', kind: 'official' },
+    ],
+    faqs: [
+      {
+        question: 'UPSC NDA-1 भर्ती में कुल कितने पद जारी किए गए हैं?',
+        answer: 'संघ लोक सेवा आयोग (UPSC) द्वारा NDA-1 भर्ती का नोटिफिकेशन कुल 394 पदों पर जारी किया गया है।',
+      },
+      {
+        question: 'यूपीएससी एनडीए-1 के लिए शैक्षणिक योग्यता क्या है?',
+        answer: 'आर्मी विंग के लिए किसी भी मान्यता प्राप्त बोर्ड से 12वीं पास होना अनिवार्य है, जबकि एयर फोर्स, नेवी और इंडियन नेवल एकेडमी (10+2 कैडेट एंट्री) के लिए फिजिक्स, केमिस्ट्री और गणित (PCM) के साथ 12वीं पास होना आवश्यक है।',
+      },
+      {
+        question: 'UPSC NDA-1 ऑनलाइन आवेदन की अंतिम तिथि क्या है?',
+        answer: 'UPSC NDA-1 भर्ती के लिए ऑनलाइन आवेदन करने की अंतिम तिथि 22 दिसंबर 2026 है।',
+      },
+      {
+        question: 'यूपीएससी एनडीए-1 के लिए आवेदन शुल्क कितना है?',
+        answer: 'सामान्य, ओबीसी और ईडब्ल्यूएस (पुरुष) वर्ग के लिए आवेदन शुल्क ₹100 है, जबकि महिला, SC, ST तथा JCO/NCO/ORs के पुत्रों के लिए आवेदन निःशुल्क है।',
+      },
+      {
+        question: 'UPSC NDA-1 में चयन प्रक्रिया क्या रहती है?',
+        answer: 'चयन दो चरणों में होता है: पहले 900 अंकों की लिखित परीक्षा (गणित और GAT) आयोजित की जाती है, उसके बाद सफल अभ्यर्थियों का 900 अंकों का SSB इंटरव्यू और मेडिकल परीक्षण होता है।',
+      },
+    ],
+    tags: ['UPSC NDA 2026', 'NDA 1 Notification', '12th Pass', 'Defence Jobs', 'UPSC', 'Central / Railway'],
+  },
+  {
+    id: 'upsc-cds-1-recruitment-2026',
+    title: 'UPSC CDS-1 Recruitment 2026 Online Form (451 Posts, Graduate) – यूपीएससी सीडीएस-1 भर्ती नोटिफिकेशन जारी',
+    shortTitle: 'UPSC CDS-1 Online Form 2026 (451 Posts)',
+    featuredSubtitle: '451 Posts · Graduate · Last Date 22 Dec',
+    featuredColor: '#0404B4',
+    isFeatured: true,
+    isNew: true,
+    category: 'jobs',
+    department: 'Central / Railway',
+    qualification: 'Graduate',
+    postDate: 'December 12, 2026 09:45 AM',
+    lastDate: '22 December 2026',
+    totalPosts: '451',
+    advtNo: 'UPSC/CDS-I/2027',
+    shortInfo:
+      'Union Public Service Commission (UPSC) has released the Combined Defence Services Examination (CDS-I) official notification for 451 posts across IMA, Indian Naval Academy (INA), Air Force Academy (AFA), and Officers Training Academy (OTA). Eligible Graduate / Engineering candidates can apply online through upsconline.nic.in up to 22 December 2026.',
+    importantDates: [
+      { label: 'Notification Released & Apply Start', value: '10 December 2026' },
+      { label: 'Online Apply Last Date', value: '22 December 2026 (Till 06:00 PM)', highlight: true },
+      { label: 'Fee Payment Last Date', value: '22 December 2026' },
+      { label: 'Written Exam Date', value: 'April 2027 (As per UPSC Calendar)', yellowHighlight: true },
+      { label: 'Admit Card Release', value: 'Before Exam' },
+    ],
+    applicationFee: [
+      { category: 'For General / OBC / EWS (Male)', amount: '₹ 200/-' },
+      { category: 'For SC / ST / Female Candidates', amount: 'Free (₹ 0/-)' },
+    ],
+    paymentModes: ['Net Banking', 'Debit Card', 'Credit Card', 'UPI', 'SBI Branch Challan'],
+    feeNote: 'Female candidates as well as SC and ST candidates are exempted from payment of the CDS-1 application fee.',
+    ageLimit: {
+      min: 19,
+      max: 25,
+      asOn: 'IMA/INA/AFA: 20–24 Years · OTA: 20–25 Years',
+      relaxationNote: 'Age eligibility differs across IMA, INA, AFA, and OTA (Men/Women) as detailed in the official UPSC CDS-1 notification.',
+    },
+    eligibilitySummary: {
+      postLabel: 'UPSC CDS-I (IMA, INA, AFA & OTA) — 451 Posts',
+      bullets: [
+        'IMA & Officers Training Academy (OTA): Degree of a recognized University or equivalent.',
+        'Indian Naval Academy (INA): Degree in Engineering from a recognized University / Institution.',
+        'Air Force Academy (AFA): Degree of a recognized University (with Physics and Mathematics at 10+2 level) or Bachelor of Engineering.',
+        'Candidates studying in the final year / semester of their Degree course are also eligible to apply provisionally.',
+      ],
+      importantPoints: [
+        'One Time Registration (OTR) on upsconline.nic.in is mandatory prior to submitting the CDS-1 form.',
+        'Verify academy preferences, photograph, signature, and photo ID carefully before final submission on or before 22 December 2026.',
+      ],
+    },
+    vacancyDetails: [
+      {
+        postName: 'Indian Military Academy (IMA), Indian Naval Academy (INA), Air Force Academy (AFA) & Officers Training Academy (OTA)',
+        totalPosts: '451',
+        eligibility: 'Graduate Degree / Engineering Degree (Academy-wise)',
+      },
+    ],
+    selectionMode: [
+      'Stage I: UPSC Written Examination (IMA/INA/AFA: English, GK & Elementary Mathematics — 300 Marks; OTA: English & GK — 200 Marks)',
+      'Stage II: SSB Interview / Intelligence & Personality Test',
+      'Document Verification & Medical Examination',
+    ],
+    howToApply: [
+      'Open upsconline.nic.in and complete or log in to your UPSC One Time Registration (OTR) profile.',
+      'Select "Combined Defence Services Examination (I)" under Active Notifications and click Apply.',
+      'Enter personal details, graduation qualification, academy preferences (IMA, INA, AFA, OTA), and upload required documents.',
+      'Pay the ₹ 200/- fee (free for Female/SC/ST), submit the application before 22 December 2026, and save the confirmation receipt.',
+    ],
+    importantLinks: [
+      { label: 'Apply Online (UPSC OTR Portal)', actionLabel: 'Click Here', url: 'https://upsconline.nic.in', kind: 'apply' },
+      { label: 'Download UPSC CDS-1 Notification PDF', actionLabel: 'Click Here', url: 'https://upsc.gov.in', kind: 'notification' },
+      { label: 'UPSC Official Website', actionLabel: 'Click Here', url: 'https://upsc.gov.in', kind: 'official' },
+    ],
+    faqs: [
+      {
+        question: 'UPSC CDS-1 भर्ती कितने पदों पर जारी की गई है?',
+        answer: 'UPSC द्वारा CDS-1 भर्ती का नोटिफिकेशन कुल 451 पदों (IMA, INA, AFA एवं OTA) पर जारी किया गया है।',
+      },
+      {
+        question: 'UPSC CDS-1 के लिए आवेदन करने की अंतिम तिथि क्या है?',
+        answer: 'यूपीएससी सीडीएस-1 के लिए ऑनलाइन आवेदन 22 दिसंबर 2026 तक किए जा सकते हैं।',
+      },
+      {
+        question: 'सीडीएस-1 भर्ती के लिए शैक्षणिक योग्यता क्या होनी चाहिए?',
+        answer: 'IMA और OTA के लिए मान्यता प्राप्त विश्वविद्यालय से स्नातक (Graduation) डिग्री, INA के लिए इंजीनियरिंग डिग्री, तथा एयर फोर्स एकेडमी (AFA) के लिए 12वीं में फिजिक्स व गणित के साथ स्नातक अथवा इंजीनियरिंग डिग्री आवश्यक है।',
+      },
+      {
+        question: 'UPSC CDS-1 के लिए आवेदन शुल्क कितना रखा गया है?',
+        answer: 'सामान्य, ओबीसी और ईडब्ल्यूएस पुरुष अभ्यर्थियों के लिए ₹200 शुल्क निर्धारित है, जबकि सभी महिला एवं SC/ST अभ्यर्थियों के लिए आवेदन निःशुल्क है।',
+      },
+      {
+        question: 'CDS-1 में चयन कैसे होता है?',
+        answer: 'चयन UPSC लिखित परीक्षा, SSB इंटरव्यू (व्यक्तित्व व बुद्धिमत्ता परीक्षण) तथा मेडिकल परीक्षा के आधार पर किया जाता है।',
+      },
+    ],
+    tags: ['UPSC CDS 2026', 'CDS 1 Notification', 'Graduate', 'Defence Jobs', 'UPSC', 'Central / Railway'],
+  },
+  {
     id: 'ctet-admit-card-2026',
     title: 'CTET Admit Card 2026 Released (December Session) Hall Ticket Download – सीटेट एडमिट कार्ड जारी',
     shortTitle: 'CTET Admit Card 2026',
